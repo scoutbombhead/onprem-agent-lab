@@ -31,6 +31,9 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
 - Every generator writes its ground truth alongside its data.
 - Docker Compose for all services; everything runs locally.
 - No real client data, ever.
+- Synthetic data is generated with a different model from the one under test.
+- Pin versions (Docker tags, Python packages, models); every eval result records model and settings.
+- New dependency or model → add it with its licence to `docs/licenses.md`.
 
 ## Design rules (non-negotiable; full list and reasons: P1–P11 in docs/project-context.md)
 
@@ -48,10 +51,22 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
 - **All model calls go through one swappable interface**; changing the model = config + an eval run.
 - **Every eval run records** time per item, correction rate, model and settings.
 
+## Development environment (details: section 8 of docs/project-context.md)
+
+- Docker stack runs on a cloud dev VM; the laptop has 8 GB RAM and no GPU.
+  Never start a local LLM larger than ~3B.
+- The LLM is reached through an OpenAI-compatible API configured in `.env`
+  (hosted API for development, vLLM on a rented GPU for eval runs).
+- Secrets only in `.env` (git-ignored). Services are never exposed publicly; use SSH tunnels.
+
 ## How to work with Saud
 
 - This is also a learning project: explain design choices and trade-offs briefly.
 - Show samples (a few rows, one rendered file) before bulk generation or imports.
 - Keep steps small; suggest a commit after each build step.
 - After finishing a step or making a significant decision, update the Status and
-  Decision log sections in `docs/project-context.md`.
+  Decision log sections in `docs/project-context.md`, and add a short dated entry to
+  `docs/devlog.md` (what was done, what failed, what the numbers showed).
+- `README.md` is Saud's public portfolio page for clients and recruiters. When a step
+  is finished, update its Status and Results sections. Claim only what is built and
+  measured; no invented numbers.

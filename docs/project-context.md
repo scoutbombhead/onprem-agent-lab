@@ -4,7 +4,8 @@ Background, decisions and status for onprem-agent-lab, carried over from the
 planning conversations in Claude chat (Nov–Dec 2026). Read this to understand
 *why* the project exists and *why* it is shaped the way it is.
 
-Keep the "Status" and "Decision log" sections up to date as work progresses.
+Keep the "Status" and "Decision log" sections up to date as work progresses,
+and keep README.md (the public portfolio page) in step with what is actually built.
 
 ---
 
@@ -191,12 +192,51 @@ Check every fictional name against the Handelsregister before publishing.
 - Company documents in German; code, comments and READMEs in English.
 - Use only public data and synthetic data. Never put real client data in this repo
   or in prompts; the whole offer is that data stays on the client's premises.
-- Run everything locally on Saud's machine (Docker, local models).
+- Development runs on a cloud dev VM and hosted model APIs (section 8); the product
+  target is a fully local, offline deployment.
 - Commit after each build step.
+- **Honest evaluation:** generate synthetic data with a different model from the one under
+  test; include 15 hand-written orders; report generated and hand-written results separately.
+- **Pin versions:** Docker image tags, Python packages and model versions; every eval result
+  records the model and settings used.
+- **Licences:** the repo is Apache-2.0; every dependency and model with its licence is listed
+  in `docs/licenses.md` (Odoo Community = LGPL, Qwen / gpt-oss = Apache-2.0, Llama = custom licence
+  with conditions, check before use).
+- **Dev log:** `docs/devlog.md`: short dated notes on what was tried, what failed and what
+  the numbers showed. Source material for blog posts, the case study and interviews.
+- **README.md is the public portfolio page** for clients and recruiters: keep its Status and
+  Results sections current, claim only what is built and measured.
 
 ## 8. Working setup
 
-- **Claude Code** (local, in this repo): building, running Docker, generators, evals.
+### Development environment
+
+Saud's laptop (Dell Latitude, i7 11th gen, 8 GB RAM, no dedicated GPU) cannot run a
+useful LLM and struggles with the full Docker stack. Therefore:
+
+| Layer | Where | Notes |
+| --- | --- | --- |
+| Editor, git, SSH | Laptop | Plain Python generators (Kessler steps 1–2) can also run locally |
+| Docker stack (Odoo, Postgres, Qdrant, Keycloak, Langfuse) | Cheap cloud VM (e.g. Hetzner, ~16 GB RAM) | Claude Code runs **on the VM** via SSH / VS Code Remote-SSH, so it can run Docker directly |
+| LLM for daily development | Hosted open-model API, cheapest provider (e.g. OpenRouter, DeepInfra, Together) | OpenAI-compatible; same model family as intended for clients (e.g. Qwen, gpt-oss) |
+| Full evaluation runs | GPU rented by the hour, cheapest provider (e.g. RunPod, Vast.ai) | vLLM with a production-sized model; delete the instance after each run |
+| Offline proof | Tiny model in Ollama, once | Proves the no-internet setup works end to end; not used for eval numbers |
+
+Rules:
+- **Never start a local LLM larger than ~3B on the laptop.**
+- Cheapest non-EU providers are fine **only for synthetic data**. Anything with real
+  client data → client premises or an EU provider under a data-processing agreement.
+- **Before a client demo**, rerun the final evaluation on an EU GPU or an offline box,
+  so the numbers come from the kind of setup being sold.
+- Secrets in `.env` (git-ignored), never committed; spending limits and billing alerts
+  at every provider.
+- Never expose services publicly on the VM: SSH key login only, everything else via SSH tunnel.
+- The cloud setup is for development only; the product target remains an on-premise
+  server with no internet access for the model (P6).
+
+### Tools
+
+- **Claude Code** (in this repo, on the dev VM): building, running Docker, generators, evals.
 - **Claude chat**: research, design discussions, analysing evaluation results,
   writing (compliance pack, posts, case study).
 - Preferred working style:
@@ -204,7 +244,18 @@ Check every fictional name against the Handelsregister before publishing.
   - explain trade-offs at decision points
   - keep steps small and reviewable
 
-## 9. Status
+## 9. Risks to manage
+
+| Risk | Mitigation |
+| --- | --- |
+| Synthetic data flatters the results | Different generator model, hand-written orders, separate reporting (section 7) |
+| Scope creep: every phase can absorb unlimited polish | Time limit per phase (e.g. Kessler data: two weeks of evenings); the spec's eval targets define "done"; ship a first working version before improving |
+| Tools and models change every few weeks | Pin versions; record the model in every result; don't chase every new release |
+| Licence questions from clients' legal departments | `docs/licenses.md` kept from day one |
+| Liability once deployed at clients | Phase 5: professional liability insurance for IT work; contracts stating the system drafts and a person approves (matches P2) |
+| GPU prices are high and volatile (late 2026) | Clients buy hardware only after a pilot proves value; pilots on rented EU GPUs or small unified-memory boxes |
+
+## 10. Status
 
 - [x] Market research and positioning
 - [x] Phase 0: simulated-company approach, Kessler chosen, spec written
@@ -215,7 +266,7 @@ Check every fictional name against the Handelsregister before publishing.
 - [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
 - [ ] Phase 1 platform work
 
-## 10. Decision log
+## 11. Decision log
 
 Add a line for every significant decision (date · decision · reason).
 
@@ -229,5 +280,10 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-02 | Adopt design principles P1–P11 (section 3) | On-premise alone solves only data leaving the company; the package must answer the other barriers |
 | 2026-12-02 | Kessler inbox: 8 prompt-injection orders (now 52 clean / 48 problem); evaluations record time per order and correction rate | Test P5 and P10 from the start |
 | 2026-12-02 | Agent's ERP user can read and create drafts only | P3 |
-| open | Odoo vs ERPNext | Decide in build step 3 |
+| 2026-12-02 | Odoo (Community) as the ERP stand-in | Lighter than ERPNext; fits the dev VM |
+| 2026-12-02 | Dev setup: laptop + cloud VM for Docker + hosted open-model API + hourly GPU for evals (section 8) | Laptop has 8 GB RAM and no GPU |
+| 2026-12-02 | Cheapest providers allowed for synthetic data; EU / on-prem for real data and demo evals | Data is synthetic; demo numbers should match the setup being sold |
+| 2026-12-02 | Synthetic data generated by a different model; 15 hand-written orders; separate reporting | Avoid flattering results |
+| 2026-12-02 | Repo licence Apache-2.0; `docs/licenses.md` for dependencies; `docs/devlog.md` | Portfolio-ready, client legal questions, write-ups |
+| 2026-12-02 | README.md is the public portfolio page | Audience: potential clients and recruiters |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

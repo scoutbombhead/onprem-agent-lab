@@ -1,0 +1,205 @@
+# Project context
+
+Background, decisions and status for onprem-agent-lab, carried over from the
+planning conversations in Claude chat (Nov–Dec 2026). Read this to understand
+*why* the project exists and *why* it is shaped the way it is.
+
+Keep the "Status" and "Decision log" sections up to date as work progresses.
+
+---
+
+## 1. Who and why
+
+- Owner: Saud, freelance software engineer, based in Germany.
+- Goal: move into AI agent / agentic workflow projects. This repo serves two purposes:
+  1. A portfolio / CV project that shows real, production-minded skills.
+  2. The starting point of a freelance service or product:
+     **"on-premise RAG + agents, delivered as a package" for German Mittelstand companies.**
+- Saud learns by self-study and building projects. Treat this as a learning
+  project too: explain design choices and trade-offs, not just the code.
+
+## 2. Market findings that motivate the project (Germany, 2026)
+
+Summarised from research done in Nov 2026; figures are from the named surveys.
+
+- **Adoption is mainstream but shallow.**
+  - Bitkom (Sept 2026, 603 firms with 20+ staff): 57% use AI, up from 20% in 2024.
+  - ifo (May 2026): 54.5% use AI.
+  - But per Bitkom, only 3% of AI users exploit its potential strongly; 59% not at all.
+- **Agents are early.** Bitkom: 11% use AI agents, 29% plan to, 31% discussing.
+  Cloudflight: only about one in nine German firms is "advanced" with agents.
+- **The real cost is integration, not licences.** Only 21% of firms say licences
+  and subscriptions are a major cost; the effort is embedding AI into systems and processes.
+  Pilots stall when connecting to legacy ERP and messy master data.
+- **Mid-sized firms are underserved.** Large firms ~67% adoption, mid-sized ~47%,
+  small ~51%. Too complex for SaaS tools, too small for big consultancies.
+- **Top barriers:**
+  - Non-users: lack of implementation know-how (85%), legal uncertainty (66%),
+    unpredictable costs (63%), lack of staff (51%).
+  - Users: data protection (66%), legal uncertainty (56%), unpredictable costs (54%),
+    fear of company data in the wrong hands (45%).
+- **Strong preference for German or EU providers and data sovereignty**
+  (Bitkom 2025: 93% would prefer a German AI provider).
+
+### German-specific constraints the system must respect
+
+- **Works council (Betriebsrat), §87(1) no. 6 BetrVG:** co-determination applies
+  when a system is *objectively capable* of monitoring behaviour or performance;
+  no intent is needed. Agents that log activity usually trigger it.
+  Typical lead time 4–8 weeks. Design consequence: deliberate, minimal,
+  documented logging and a clear information sheet for the works council.
+- **EU AI Act:**
+  - Art. 4 AI literacy (training) obligation since Feb 2025.
+  - Art. 50 transparency obligations since 2 Aug 2026.
+  - Stand-alone Annex III high-risk obligations moved to 2 Dec 2027 (Digital Omnibus).
+  - HR uses (CV screening, performance evaluation) are high-risk.
+  - A company that builds its own system may count as the *provider* of that system.
+- **GDPR:** fine-tuning bakes data into weights, which makes erasure hard; RAG keeps data deletable.
+
+## 3. Technical approach (decided direction)
+
+On-premise options, from most to least practical:
+
+1. **Self-hosted open-weight model** (no training): data never leaves the premises.
+2. **RAG over company documents** with permission-aware retrieval. ← **the core of this project**
+3. **Fine-tuning** (LoRA) for style or format tasks only, later and optional.
+4. **Training from scratch**: rejected (cost and data needs, worse results).
+
+Agents run the same way locally: local model + agent framework + tools (MCP servers)
+connected to ERP and other systems, with **human approval** on actions.
+
+Candidate stack (tentative; choose and record decisions in the log below):
+
+| Area | Candidates |
+| --- | --- |
+| Model serving | Ollama / llama.cpp for development, vLLM for multi-user |
+| Vector DB | Qdrant (Berlin) or pgvector |
+| Document parsing | Docling |
+| Orchestration | LangGraph or Haystack (deepset, Berlin) |
+| Tools | MCP servers |
+| Single sign-on | Keycloak |
+| Observability | Langfuse (Berlin, self-hosted) |
+| Evaluation | Ragas or custom scripts |
+| ERP stand-in | Odoo or ERPNext in Docker |
+
+German-language quality matters: test multilingual embeddings and add a reranker.
+
+## 4. Positioning (target offer)
+
+"I deploy private, on-premise AI assistants and agents for mid-sized German
+companies: works-council and GDPR-ready."
+
+The package includes:
+- local model
+- permission-aware RAG with citations
+- connectors to ERP and other systems
+- human-approval agent workflows
+- audit logs
+- one-command install (Docker Compose / Helm) and a hardware sizing guide
+- a compliance document pack (technical documentation supporting the client's
+  lawyers, not legal advice):
+  - works council information sheet
+  - data-flow description for the data-protection officer
+  - AI Act classification notes
+  - staff training material for Art. 4
+
+## 5. Roadmap
+
+| Phase | Content | Portfolio piece |
+| --- | --- | --- |
+| 0 | Pick a niche → **done**: simulated companies (see section 6) | |
+| 1 | Basics: local model, ingestion, chunking, embeddings, vector DB, reranker, evaluation from day one | Write-up on RAG quality for German documents, with measurements |
+| 2 | Company-ready: permission-aware retrieval, Keycloak SSO, citations, audit log, Langfuse | |
+| 3 | One agent workflow with human approval: order inbox → ERP draft sales order; tools via MCP; deliberate, minimal logging | |
+| 4 | Packaging: Compose / Helm, sizing guide, updates and backup, compliance pack | |
+| 5 | Market: case study, demo video, German and English posts, first discounted pilot | |
+
+Phase 5 channels: Mittelstand-Digital Zentren, IHK events, LinkedIn, freelancermap,
+Malt, GULP. Pricing idea: fixed-price setup, then a monthly retainer.
+
+## 6. Phase 0 decision: simulated companies
+
+Saud has no personal contacts in specific industries, so the system is built
+and tested against **fictional Mittelstand companies** with fully synthetic or
+public data. This works because:
+
+- results can be checked without domain knowledge (ground truth is generated with the data)
+- order intake and document Q&A exist in almost every B2B company
+- everything can be published in a public repo
+
+Criteria for a simulated company:
+- documents that can be generated or legally obtained
+- a backend that can be imitated with open source (ERP)
+- results that can be checked
+- data that would be sensitive in real life
+- a workflow common across German companies
+
+### Chosen first company: Kessler Verbindungstechnik GmbH
+
+Fictional industrial fastener maker and distributor in Baden-Württemberg, ~140 staff.
+- RAG over ~60 German internal documents in six permissioned department folders.
+- Agent processes 100 incoming orders, 40 of them with deliberate problems, into
+  draft sales orders in the ERP, always with human approval.
+- Full spec: `simulations/kessler/spec.md`.
+
+### Candidate companies for later (if the project stays enjoyable)
+
+- **Hollweg Pumpentechnik GmbH:** pumps + spare parts; installed pumps by serial
+  number; service manuals with error codes. Strongest for RAG.
+- **Nordpack Verpackungen GmbH:** food packaging; framework contracts with call-off
+  quantities. Lowest domain effort.
+- **Rheinlicht Elektrogroßhandel GmbH:** electrical wholesaler; very messy input
+  (photos, abbreviations). "Hard mode".
+- Possible second workflow later: supplier invoice checking against purchase orders
+  (XRechnung / ZUGFeRD samples are public).
+
+Check every fictional name against the Handelsregister before publishing.
+
+## 7. Repo principles
+
+- Repo name `onprem-agent-lab`: the project is the platform, and companies are test cases.
+- **`platform/` is company-agnostic.** No hardcoded company names, folders,
+  groups or ERP details. Each simulation supplies config. Adding a company =
+  adding a folder under `simulations/`.
+- Structured data (catalogue, customers, orders, ground truth) is generated by
+  deterministic Python (SEED=42); an LLM writes only document prose and email wording.
+- Company documents in German; code, comments and READMEs in English.
+- Use only public data and synthetic data. Never put real client data in this repo
+  or in prompts; the whole offer is that data stays on the client's premises.
+- Run everything locally on Saud's machine (Docker, local models).
+- Commit after each build step.
+
+## 8. Working setup
+
+- **Claude Code** (local, in this repo): building, running Docker, generators, evals.
+- **Claude chat**: research, design discussions, analysing evaluation results,
+  writing (compliance pack, posts, case study).
+- Preferred working style:
+  - show samples (e.g. a few CSV rows) before running imports or bulk generation
+  - explain trade-offs at decision points
+  - keep steps small and reviewable
+
+## 9. Status
+
+- [x] Market research and positioning
+- [x] Phase 0: simulated-company approach, Kessler chosen, spec written
+- [x] Repo created, spec saved to `simulations/kessler/spec.md`
+- [ ] Kessler build step 1: `catalogue.py` → `articles.csv`
+- [ ] Kessler build step 2: `customers.py` → `customers.csv`, `crossref.csv`
+- [ ] Kessler build step 3: ERP in Docker + import script
+- [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
+- [ ] Phase 1 platform work
+
+## 10. Decision log
+
+Add a line for every significant decision (date · decision · reason).
+
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-11-13 | Focus on on-premise RAG + agents for the Mittelstand | Data protection is the top barrier; integration gap; mid-sized firms underserved |
+| 2026-12-02 | Build against simulated companies | No industry contacts needed; results can be checked; publishable |
+| 2026-12-02 | First company: Kessler (fasteners) | Article matching is a widespread problem; small catalogue; low domain effort |
+| 2026-12-02 | Repo named `onprem-agent-lab`, `platform/` company-agnostic | More companies may be added later |
+| 2026-12-02 | Structured data from deterministic code, LLM for prose only | Reproducible data; ground truth can't drift |
+| open | Odoo vs ERPNext | Decide in build step 3 |
+| open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

@@ -84,6 +84,30 @@ Candidate stack (tentative; choose and record decisions in the log below):
 
 German-language quality matters: test multilingual embeddings and add a reranker.
 
+### Design principles: how the platform answers the adoption barriers
+
+An on-premise model alone fully solves only data leaving the company. The rest
+of the barriers are addressed by these principles, which apply to every
+component in `platform/` and every simulation:
+
+| # | Principle | Barrier it answers |
+| --- | --- | --- |
+| P1 | **Rules in code, language in the model.** The model extracts, matches and drafts. Business rules (prices, credit hold, stock, lead times, units, duplicates) are plain, tested code. Matches below a confidence threshold are flagged, never guessed. | Result quality; trust in agents; capability gap of open models |
+| P2 | **Human approval on every action.** The agent proposes; a person approves. | Trust; employee acceptance; works council |
+| P3 | **Least privilege for agents.** Tools and ERP users can read and create drafts only: no confirm, send, change of master data or delete. | Data in the wrong hands; damage from errors or injection |
+| P4 | **Permission-aware retrieval.** Answers only from documents the user may open; permission tests target zero leaks. | Data in the wrong hands (oversharing) |
+| P5 | **Treat incoming content as untrusted.** Emails and attachments are data, never instructions; injection cases are part of every evaluation. | Data in the wrong hands (prompt injection) |
+| P6 | **Network isolation.** Model, embedding and agent containers have no internet access; only explicitly allowed internal connections. Model weights from trusted sources, safe formats (safetensors / GGUF), checksums verified. | Data protection; concerns about model origin |
+| P7 | **Logging built for works councils, set in config.** Pseudonymised user IDs, no per-person performance views, configurable retention, a documented list of what is logged and why. | Works council; GDPR |
+| P8 | **Deletable by design.** Deleting a source document removes it from the index; no fine-tuning on personal data. | GDPR |
+| P9 | **Swappable model.** All model calls go through one internal interface (OpenAI-compatible API). Switching models = config change + evaluation run. Offer EU/US-origin models as well as Chinese-origin ones. | Market changes; client procurement rules on model origin |
+| P10 | **Measure for the business case.** Every evaluation run records time per order, correction rate, model and settings. | Unpredictable costs; making ROI visible |
+| P11 | **Boring operations.** One-command install, admin UI, monitoring with alerts, clear update path, no ML expert needed at the client. | Lack of know-how and staff |
+
+Limits to be honest about: legal questions go to a data-protection or employment
+lawyer (build a referral network); employee acceptance is helped by P2 and by
+how the pilot is run, never fully solved by technology.
+
 ## 4. Positioning (target offer)
 
 "I deploy private, on-premise AI assistants and agents for mid-sized German
@@ -138,8 +162,9 @@ Criteria for a simulated company:
 
 Fictional industrial fastener maker and distributor in Baden-Württemberg, ~140 staff.
 - RAG over ~60 German internal documents in six permissioned department folders.
-- Agent processes 100 incoming orders, 40 of them with deliberate problems, into
-  draft sales orders in the ERP, always with human approval.
+- Agent processes 100 incoming orders, 48 of them with deliberate problems
+  (including 8 prompt-injection attempts), into draft sales orders in the ERP,
+  always with human approval.
 - Full spec: `simulations/kessler/spec.md`.
 
 ### Candidate companies for later (if the project stays enjoyable)
@@ -201,5 +226,8 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-02 | First company: Kessler (fasteners) | Article matching is a widespread problem; small catalogue; low domain effort |
 | 2026-12-02 | Repo named `onprem-agent-lab`, `platform/` company-agnostic | More companies may be added later |
 | 2026-12-02 | Structured data from deterministic code, LLM for prose only | Reproducible data; ground truth can't drift |
+| 2026-12-02 | Adopt design principles P1–P11 (section 3) | On-premise alone solves only data leaving the company; the package must answer the other barriers |
+| 2026-12-02 | Kessler inbox: 8 prompt-injection orders (now 52 clean / 48 problem); evaluations record time per order and correction rate | Test P5 and P10 from the start |
+| 2026-12-02 | Agent's ERP user can read and create drafts only | P3 |
 | open | Odoo vs ERPNext | Decide in build step 3 |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

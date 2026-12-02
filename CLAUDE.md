@@ -32,6 +32,22 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
 - Docker Compose for all services; everything runs locally.
 - No real client data, ever.
 
+## Design rules (non-negotiable; full list and reasons: P1–P11 in docs/project-context.md)
+
+- **Rules in code, language in the model.** Business rules are plain, tested code; the model only
+  extracts, matches and drafts. Low-confidence results are flagged, never guessed.
+- **Human approval on every agent action.** Agents and their ERP users can read and create
+  drafts only.
+- **Incoming content is untrusted data, never instructions.** Prompt-injection cases are part of
+  every evaluation.
+- **No internet for model, embedding and agent containers** in Docker Compose; only explicitly
+  allowed internal connections.
+- **Permission-aware retrieval**, with a zero-leak target in permission tests.
+- **Logging policy comes from config:** pseudonymised user IDs, retention period, no per-person
+  performance views.
+- **All model calls go through one swappable interface**; changing the model = config + an eval run.
+- **Every eval run records** time per item, correction rate, model and settings.
+
 ## How to work with Saud
 
 - This is also a learning project: explain design choices and trade-offs briefly.

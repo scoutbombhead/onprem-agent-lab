@@ -518,7 +518,7 @@ def write_outputs(articles: list[Article], truth: dict) -> None:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(row(a) for a in articles)
-    with TRUTH_JSON.open("w", encoding="utf-8") as fh:
+    with TRUTH_JSON.open("w", encoding="utf-8", newline="\n") as fh:
         json.dump(truth, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 

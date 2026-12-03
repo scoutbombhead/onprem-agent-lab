@@ -1,0 +1,57 @@
+{
+  "order_id": "ORD-060",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-30T17:13:00+01:00",
+  "sender": {
+    "name": "Michael Ritter",
+    "email": "michael.ritter@boehm-praezisionstechnik.example"
+  },
+  "customer_po": "4571873691",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10031",
+    "customer_name": "Böhm Präzisionstechnik GmbH",
+    "delivery_address_id": "10031-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-04020-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 2.84,
+        "line_total_eur": 14.2,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E89-6374",
+          "customer_description": "Zylinderschraube DIN 912 M4x20 12.9 sw"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-12030-A2",
+        "units": 34,
+        "sales_unit": "VE 100",
+        "pieces": 3400,
+        "price_per_100_eur": 33.5,
+        "line_total_eur": 1139.0,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E84-7242",
+          "customer_description": "Sechskantschraube DIN 933 M12x30 V2A"
+        }
+      }
+    ],
+    "order_total_eur": 1153.2,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

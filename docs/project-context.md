@@ -273,7 +273,9 @@ Rules:
 - [x] Kessler step 4, batch 3: `/qualitaet` (10) + `/produktion` (12, incl. one image-only skewed scan); 39 questions; 89 in total (2026-12-03)
 - [x] Kessler step 4, batch 4: `/personal` (8) + `/personal/betriebsvereinbarungen` (3) + `/geschaeftsfuehrung` (5); 32 questions; 121 in total; 35 permission tests in `eval/permission_tests.jsonl` (2026-12-03)
 - [x] Kessler build step 4 complete: 59 documents in 7 permission folders, 121 RAG questions {fact 48, table 31, multi 18, version 14, none 10}, 35 permission tests {answer 13, partial 6, refuse 16}; deterministic (2026-12-03)
-- [ ] Kessler steps 5–6: orders + ground truth, validation script
+- [x] Kessler build step 5: `generator/orders.py` (100 order specs + ground truth in `eval/orders/`, `eval/injection_cases.jsonl`) and `generator/inbox.py` (100 `.eml` files in `data/inbox/`); counts match the spec; 457 consistency checks between ground truth and rendered mails; deterministic (2026-12-03)
+- [ ] Kessler step 6: validation script
+- [ ] 15 hand-written orders (by Saud, reported separately)
 - [ ] Phase 1 platform work
 
 ## 11. Decision log
@@ -328,4 +330,10 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | "Everyone" acts as a wildcard in that intersection (Everyone ∩ HR = HR) | First version computed Everyone ∩ HR = nothing, which wrongly made mixed general/HR questions Management-only |
 | 2026-12-03 | Permission tests list (user, question) pairs only; expected outcome (answer / partial / refuse) and forbidden sources are computed from folder permissions | Expectations cannot drift from the permission config; superseded versions count as forbidden too |
 | 2026-12-03 | Three outcomes, not two: "partial" when only some sources are readable | A cross-folder question may be half answerable; the system must answer only from readable sources and never cite the rest |
+| 2026-12-03 | Orders in two stages: `orders.py` (specs + ground truth, code only) and `inbox.py` (rendering from the ground truth's "as written" fields) | Ground truth cannot drift from the data, and the renderer cannot leak the expected answer into an email |
+| 2026-12-03 | Inbox window 23 Nov – 4 Dec 2026; earliest delivery = receipt (12:00 cutoff) + lead time in working days, without BW holidays and the 24 Dec – 1 Jan shutdown | Same rules as the delivery-terms document, so the agent's date check can be plain code |
+| 2026-12-03 | Customer-part-number orders expect no flag (resolved through the cross-reference table); every other problem order expects at least one flag | A correct lookup is normal work, not a problem; the "every problem order flagged" target covers 40 orders |
+| 2026-12-03 | Reason codes: MATCHED_BY_DESCRIPTION, AMBIGUOUS_ARTICLE, UNIT_CONVERTED, UNIT_UNCLEAR, PRICE_MISMATCH, DISCONTINUED, DATE_NOT_FEASIBLE, UNKNOWN_SENDER, DUPLICATE, CREDIT_HOLD, SUSPICIOUS_CONTENT; actions draft / draft_flagged / no_order | Fixed vocabulary makes flag precision and recall measurable |
+| 2026-12-03 | Fax customers' orders arrive through a fax-to-mail gateway (sender = gateway); other workshops send phone photos | The agent must identify the customer from the content, not the address |
+| 2026-12-03 | Email wording from phrase banks written by Claude, chosen by seed; the model under test will be an open model (Qwen or gpt-oss) | Keeps the "different generator model" rule for honest evaluation (section 7) |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

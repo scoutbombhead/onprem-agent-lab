@@ -1,0 +1,84 @@
+{
+  "order_id": "ORD-079",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "fax_scan",
+  "received": "2026-12-02T16:53:00+01:00",
+  "sender": {
+    "name": "Petra Maurer",
+    "email": "petra.maurer@schweisstechnik-gerlach.example"
+  },
+  "customer_po": "92/26",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10049",
+    "customer_name": "Schweißtechnik Gerlach",
+    "delivery_address_id": "10049-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-16-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 18.68,
+        "line_total_eur": 93.4,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantmuttern M16 verz."
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-04-A2",
+        "units": 5,
+        "sales_unit": "VE 500",
+        "pieces": 2500,
+        "price_per_100_eur": 2.78,
+        "line_total_eur": 69.5,
+        "as_written": {
+          "ref": "description",
+          "text": "U-Scheiben für M4 A2"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08040-A4",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 37.76,
+        "line_total_eur": 226.56,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantschr. M8×40 A4"
+        }
+      }
+    ],
+    "order_total_eur": 389.46,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantmuttern M16 verz.' -> KV-934-16-VZ",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'U-Scheiben für M4 A2' -> KV-125-04-A2",
+        "pos": 2
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantschr. M8×40 A4' -> KV-933-08040-A4",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

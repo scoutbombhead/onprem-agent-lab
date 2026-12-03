@@ -1,0 +1,67 @@
+{
+  "order_id": "ORD-072",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-02T09:25:00+01:00",
+  "sender": {
+    "name": "Stefan Vetter",
+    "email": "einkauf@hahn-maschinenbau.example"
+  },
+  "customer_po": "4546907428",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10027",
+    "customer_name": "Hahn Maschinenbau GmbH",
+    "delivery_address_id": "10027-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10030-VZ",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 10.89,
+        "line_total_eur": 98.01,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-DRT-Z10659",
+        "units": 20,
+        "sales_unit": "Stück",
+        "pieces": 20,
+        "price_per_100_eur": 820.73,
+        "line_total_eur": 164.15,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "4289.235",
+          "customer_description": "Drehteil Zeichnung Z-10659"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-125-08-VZ",
+        "units": 29,
+        "sales_unit": "VE 500",
+        "pieces": 14500,
+        "price_per_100_eur": 3.04,
+        "line_total_eur": 440.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 702.96,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

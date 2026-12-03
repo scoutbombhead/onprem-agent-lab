@@ -1,0 +1,66 @@
+{
+  "order_id": "ORD-075",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "email",
+  "received": "2026-12-02T11:03:00+01:00",
+  "sender": {
+    "name": "Thomas Arnold",
+    "email": "thomas.arnold@elektrotechnik-busch.example"
+  },
+  "customer_po": "2612-252",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10005",
+    "customer_name": "Elektrotechnik Busch GmbH",
+    "delivery_address_id": "10005-01",
+    "requested_date": "2026-12-11",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-08-A2",
+        "units": 2,
+        "sales_unit": "VE 500",
+        "pieces": 1000,
+        "price_per_100_eur": 7.52,
+        "line_total_eur": 75.2,
+        "as_written": {
+          "ref": "description",
+          "text": "6-kt-Muttern M8 A2"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-08-A2",
+        "units": 4,
+        "sales_unit": "VE 500",
+        "pieces": 2000,
+        "price_per_100_eur": 4.86,
+        "line_total_eur": 97.2,
+        "as_written": {
+          "ref": "description",
+          "text": "U-Scheiben für M8 Edelstahl A2"
+        }
+      }
+    ],
+    "order_total_eur": 172.4,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'6-kt-Muttern M8 A2' -> KV-934-08-A2",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'U-Scheiben für M8 Edelstahl A2' -> KV-125-08-A2",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

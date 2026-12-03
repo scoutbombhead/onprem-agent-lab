@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-041",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-27T07:14:00+01:00",
+  "sender": {
+    "name": "Michael Ritter",
+    "email": "michael.ritter@boehm-praezisionstechnik.example"
+  },
+  "customer_po": "4527544302",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10031",
+    "customer_name": "Böhm Präzisionstechnik GmbH",
+    "delivery_address_id": "10031-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10100-VZ",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 20.05,
+        "line_total_eur": 180.45,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-10-A2",
+        "units": 32,
+        "sales_unit": "VE 100",
+        "pieces": 3200,
+        "price_per_100_eur": 5.61,
+        "line_total_eur": 179.52,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-08040-A2",
+        "units": 31,
+        "sales_unit": "VE 100",
+        "pieces": 3100,
+        "price_per_100_eur": 17.62,
+        "line_total_eur": 546.22,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 906.19,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

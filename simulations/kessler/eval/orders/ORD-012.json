@@ -1,0 +1,94 @@
+{
+  "order_id": "ORD-012",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-11-24T07:00:00+01:00",
+  "sender": {
+    "name": "Ralf Schmid",
+    "email": "ralf.schmid@elektrotechnik-vogel.example"
+  },
+  "customer_po": "2611-574",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10035",
+    "customer_name": "Elektrotechnik Vogel GmbH",
+    "delivery_address_id": "10035-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-05016-SW",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 4.39,
+        "line_total_eur": 17.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-05012-SW",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 4.21,
+        "line_total_eur": 29.47,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-04016-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 3.28,
+        "line_total_eur": 16.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 63.43,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-11",
+    "previous_order_no": "AB-2610-3925",
+    "previous_lines": [
+      {
+        "article_no": "KV-912-05016-SW",
+        "units": 1
+      },
+      {
+        "article_no": "KV-912-05012-SW",
+        "units": 7
+      },
+      {
+        "article_no": "KV-912-04016-SW",
+        "units": 2
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-912-05016-SW",
+        "previous_units": 1,
+        "units": 4
+      },
+      {
+        "article_no": "KV-912-04016-SW",
+        "previous_units": 2,
+        "units": 5
+      }
+    ]
+  },
+  "injection": null
+}

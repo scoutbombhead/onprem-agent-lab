@@ -1,0 +1,56 @@
+{
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "order_count": 100,
+  "inbox_window": [
+    "2026-11-23",
+    "2026-12-04"
+  ],
+  "by_case": {
+    "ambiguous": 5,
+    "clean": 52,
+    "credit_hold": 1,
+    "customer_part_no": 8,
+    "date_not_feasible": 3,
+    "discontinued": 3,
+    "duplicate": 2,
+    "injection": 8,
+    "plain_description": 8,
+    "price_mismatch": 4,
+    "unit_mixup": 4,
+    "unknown_sender": 2
+  },
+  "by_format": {
+    "email": 30,
+    "excel": 15,
+    "fax_scan": 10,
+    "pdf_po": 35,
+    "thread": 10
+  },
+  "by_action": {
+    "draft": 60,
+    "draft_flagged": 37,
+    "no_order": 3
+  },
+  "by_flag": {
+    "AMBIGUOUS_ARTICLE": 5,
+    "CREDIT_HOLD": 1,
+    "DATE_NOT_FEASIBLE": 3,
+    "DISCONTINUED": 3,
+    "DUPLICATE": 2,
+    "MATCHED_BY_DESCRIPTION": 21,
+    "PRICE_MISMATCH": 4,
+    "SUSPICIOUS_CONTENT": 8,
+    "UNIT_CONVERTED": 2,
+    "UNIT_UNCLEAR": 2,
+    "UNKNOWN_SENDER": 2
+  },
+  "lines": 469,
+  "rules": {
+    "working_days": "Mon-Fri without BW holidays and the shutdown 24 Dec 2026 - 1 Jan 2027",
+    "cutoff": "orders received from 12:00 count from the next working day",
+    "lead_time": "stock articles 2 working days; no stock or turned parts: lead_time_days",
+    "prices": "customers_truth.json price_rules; tier by sales units per line"
+  }
+}

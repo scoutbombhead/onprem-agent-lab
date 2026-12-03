@@ -1,0 +1,41 @@
+{
+  "order_id": "ORD-051",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-11-30T07:16:00+01:00",
+  "sender": {
+    "name": "Jens Novak",
+    "email": "jens.novak@eckert-steuerungstechnik.example"
+  },
+  "customer_po": "2611-122",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10014",
+    "customer_name": "Eckert Steuerungstechnik GmbH",
+    "delivery_address_id": "10014-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06040-SW",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 7.22,
+        "line_total_eur": 57.76,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 57.76,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

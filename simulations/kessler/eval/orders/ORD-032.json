@@ -1,0 +1,66 @@
+{
+  "order_id": "ORD-032",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "fax_scan",
+  "received": "2026-11-26T08:09:00+01:00",
+  "sender": {
+    "name": "Anja Weiß",
+    "email": "anja.weiss@schweisstechnik-zimmer.example"
+  },
+  "customer_po": "67/26",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10038",
+    "customer_name": "Schweißtechnik Zimmer",
+    "delivery_address_id": "10038-01",
+    "requested_date": "2026-12-04",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DUE-10050-ST",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 70.3,
+        "line_total_eur": 70.3,
+        "as_written": {
+          "ref": "description",
+          "text": "Dübel 10 x 50 Metall"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08020-A4",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 24.22,
+        "line_total_eur": 24.22,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantschrauben M8×20 Edelstahl A4"
+        }
+      }
+    ],
+    "order_total_eur": 94.52,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Dübel 10 x 50 Metall' -> KV-DUE-10050-ST",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantschrauben M8×20 Edelstahl A4' -> KV-933-08020-A4",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

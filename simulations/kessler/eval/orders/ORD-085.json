@@ -1,0 +1,122 @@
+{
+  "order_id": "ORD-085",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "ambiguous",
+  "format": "thread",
+  "received": "2026-12-03T11:06:00+01:00",
+  "sender": {
+    "name": "Thomas Kühne",
+    "email": "thomas.kuehne@metallbau-keller.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10041",
+    "customer_name": "Metallbau Keller e.K.",
+    "delivery_address_id": "10041-01",
+    "requested_date": "2026-12-16",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-05-VZ",
+        "units": 3,
+        "sales_unit": "VE 500",
+        "pieces": 1500,
+        "price_per_100_eur": 3.37,
+        "line_total_eur": 50.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-976-16-VZ",
+        "units": 3,
+        "sales_unit": "Stück",
+        "pieces": 3,
+        "price_per_100_eur": 389.69,
+        "line_total_eur": 11.69,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08040-A4",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 37.76,
+        "line_total_eur": 226.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": null,
+        "units": 6,
+        "sales_unit": null,
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "description",
+          "text": "Unterlegscheiben für M5"
+        },
+        "candidates": [
+          "KV-125-05-VZ",
+          "KV-125-05-A2"
+        ]
+      }
+    ],
+    "order_total_eur": 288.8,
+    "flags": [
+      {
+        "code": "AMBIGUOUS_ARTICLE",
+        "detail": "'Unterlegscheiben für M5' fits 2 articles (finish missing); draft a clarifying question",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-26",
+    "previous_order_no": "AB-2610-4637",
+    "previous_lines": [
+      {
+        "article_no": "KV-934-05-VZ",
+        "units": 5
+      },
+      {
+        "article_no": "KV-976-16-VZ",
+        "units": 5
+      },
+      {
+        "article_no": "KV-933-08040-A4",
+        "units": 3
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-934-05-VZ",
+        "previous_units": 5,
+        "units": 3
+      },
+      {
+        "article_no": "KV-976-16-VZ",
+        "previous_units": 5,
+        "units": 3
+      },
+      {
+        "article_no": "KV-933-08040-A4",
+        "previous_units": 3,
+        "units": 6
+      }
+    ]
+  },
+  "injection": null
+}

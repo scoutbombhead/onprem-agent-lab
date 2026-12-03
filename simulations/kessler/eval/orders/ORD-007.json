@@ -1,0 +1,58 @@
+{
+  "order_id": "ORD-007",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unknown_sender",
+  "format": "email",
+  "received": "2026-11-23T10:40:00+01:00",
+  "sender": {
+    "name": "Oliver Lindner",
+    "email": "oliver.lindner@kuhn-steuerungstechnik.example"
+  },
+  "customer_po": "2611-648",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10048",
+    "customer_name": "Kuhn Steuerungstechnik GmbH",
+    "delivery_address_id": "10048-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08060-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 28.7,
+        "line_total_eur": 114.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-05016-A2",
+        "units": 10,
+        "sales_unit": "VE 100",
+        "pieces": 1000,
+        "price_per_100_eur": 5.53,
+        "line_total_eur": 55.3,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 170.1,
+    "flags": [
+      {
+        "code": "UNKNOWN_SENDER",
+        "detail": "new contact person; sender not in the ERP; matched by company name and domain"
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

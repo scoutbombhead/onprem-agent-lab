@@ -1,0 +1,94 @@
+{
+  "order_id": "ORD-028",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-11-25T15:48:00+01:00",
+  "sender": {
+    "name": "Katrin Krüger",
+    "email": "katrin.krueger@peters-praezisionstechnik.example"
+  },
+  "customer_po": "4550109721",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10012",
+    "customer_name": "Peters Präzisionstechnik GmbH",
+    "delivery_address_id": "10012-01",
+    "requested_date": "2026-12-02",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06012-A2",
+        "units": 10,
+        "sales_unit": "VE 100",
+        "pieces": 1000,
+        "price_per_100_eur": 6.55,
+        "line_total_eur": 65.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08060-SW",
+        "units": 19,
+        "sales_unit": "VE 100",
+        "pieces": 1900,
+        "price_per_100_eur": 12.76,
+        "line_total_eur": 242.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-06016-A2",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 7.25,
+        "line_total_eur": 79.75,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 387.69,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-14",
+    "previous_order_no": "AB-2610-5806",
+    "previous_lines": [
+      {
+        "article_no": "KV-912-06012-A2",
+        "units": 7
+      },
+      {
+        "article_no": "KV-933-08060-SW",
+        "units": 19
+      },
+      {
+        "article_no": "KV-912-06016-A2",
+        "units": 10
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-912-06012-A2",
+        "previous_units": 7,
+        "units": 10
+      },
+      {
+        "article_no": "KV-912-06016-A2",
+        "previous_units": 10,
+        "units": 11
+      }
+    ]
+  },
+  "injection": null
+}

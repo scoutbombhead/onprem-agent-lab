@@ -1,0 +1,96 @@
+{
+  "order_id": "ORD-046",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "discontinued",
+  "format": "email",
+  "received": "2026-11-27T12:37:00+01:00",
+  "sender": {
+    "name": "Silke Schmid",
+    "email": "silke.schmid@lorenz-stahl.example"
+  },
+  "customer_po": "92/26",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10008",
+    "customer_name": "Lorenz Stahl- und Metallbau GmbH",
+    "delivery_address_id": "10008-01",
+    "requested_date": "2026-12-03",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DUE-12060-ST",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 105.0,
+        "line_total_eur": 525.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-06-A2",
+        "units": 5,
+        "sales_unit": "VE 500",
+        "pieces": 2500,
+        "price_per_100_eur": 3.98,
+        "line_total_eur": 99.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-934-06-VZ",
+        "units": 1,
+        "sales_unit": "VE 500",
+        "pieces": 500,
+        "price_per_100_eur": 3.94,
+        "line_total_eur": 19.7,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-934-08-A2",
+        "units": 6,
+        "sales_unit": "VE 500",
+        "pieces": 3000,
+        "price_per_100_eur": 8.75,
+        "line_total_eur": 262.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-06020-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 5.61,
+        "line_total_eur": 28.05,
+        "as_written": {
+          "ref": "article_no",
+          "written_article_no": "KV-933-06020-GV"
+        }
+      }
+    ],
+    "order_total_eur": 934.75,
+    "flags": [
+      {
+        "code": "DISCONTINUED",
+        "detail": "KV-933-06020-GV is discontinued; successor KV-933-06020-VZ proposed, needs approval",
+        "pos": 5
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

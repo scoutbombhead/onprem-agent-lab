@@ -1,0 +1,77 @@
+{
+  "order_id": "ORD-001",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-23T06:55:00+01:00",
+  "sender": {
+    "name": "Claudia Demir",
+    "email": "einkauf@maier-maschinenbau.example"
+  },
+  "customer_po": "4530858851",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10013",
+    "customer_name": "Maier Maschinenbau GmbH",
+    "delivery_address_id": "10013-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10025-SW",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 11.46,
+        "line_total_eur": 68.76,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-05016-SW",
+        "units": 19,
+        "sales_unit": "VE 100",
+        "pieces": 1900,
+        "price_per_100_eur": 3.37,
+        "line_total_eur": 64.03,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-16060-A2",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 103.46,
+        "line_total_eur": 827.68,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-05025-VZ",
+        "units": 26,
+        "sales_unit": "VE 100",
+        "pieces": 2600,
+        "price_per_100_eur": 3.2,
+        "line_total_eur": 83.2,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1043.67,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

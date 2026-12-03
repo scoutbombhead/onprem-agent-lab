@@ -1,0 +1,88 @@
+{
+  "order_id": "ORD-063",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "ambiguous",
+  "format": "fax_scan",
+  "received": "2026-12-01T09:16:00+01:00",
+  "sender": {
+    "name": "Silke Öztürk",
+    "email": "silke.oeztuerk@schlosserei-albrecht.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10016",
+    "customer_name": "Schlosserei Albrecht",
+    "delivery_address_id": "10016-01",
+    "requested_date": "2026-12-04",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-12080-SW",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 42.48,
+        "line_total_eur": 254.88,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-05016-VZ",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 4.1,
+        "line_total_eur": 16.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06050-A4",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 23.61,
+        "line_total_eur": 94.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": null,
+        "units": 5,
+        "sales_unit": null,
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "description",
+          "text": "U-Scheiben für M8"
+        },
+        "candidates": [
+          "KV-125-08-VZ",
+          "KV-125-08-A2"
+        ]
+      }
+    ],
+    "order_total_eur": 365.72,
+    "flags": [
+      {
+        "code": "AMBIGUOUS_ARTICLE",
+        "detail": "'U-Scheiben für M8' fits 2 articles (finish missing); draft a clarifying question",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

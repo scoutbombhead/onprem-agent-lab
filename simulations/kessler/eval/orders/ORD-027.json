@@ -1,0 +1,71 @@
+{
+  "order_id": "ORD-027",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-25T14:09:00+01:00",
+  "sender": {
+    "name": "Gabriele Öztürk",
+    "email": "gabriele.oeztuerk@graf-sondermaschinen.example"
+  },
+  "customer_po": "4516570040",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10045",
+    "customer_name": "Graf Sondermaschinen GmbH & Co. KG",
+    "delivery_address_id": "10045-01",
+    "requested_date": "2026-12-09",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06040-A2",
+        "units": 38,
+        "sales_unit": "VE 100",
+        "pieces": 3800,
+        "price_per_100_eur": 9.91,
+        "line_total_eur": 376.58,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E85-6400",
+          "customer_description": "Socket head cap screw ISO 4762 M6x40 stainless A2"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-04020-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 2.81,
+        "line_total_eur": 14.05,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E24-5564",
+          "customer_description": "Socket head cap screw ISO 4762 M4x20 12.9 black"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-05025-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 6.3,
+        "line_total_eur": 31.5,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E55-2697",
+          "customer_description": "Socket head cap screw ISO 4762 M5x25 stainless A2"
+        }
+      }
+    ],
+    "order_total_eur": 422.13,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

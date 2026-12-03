@@ -1,0 +1,61 @@
+{
+  "order_id": "ORD-094",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unit_mixup",
+  "format": "excel",
+  "received": "2026-12-04T10:07:00+01:00",
+  "sender": {
+    "name": "Christian Günther",
+    "email": "christian.guenther@seidel-technischer.example"
+  },
+  "customer_po": "BE-26-81258",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10047",
+    "customer_name": "Seidel Technischer Handel GmbH",
+    "delivery_address_id": "10047-01",
+    "requested_date": "2026-12-17",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08080-VZ",
+        "units": 38,
+        "sales_unit": "VE 100",
+        "pieces": 3800,
+        "price_per_100_eur": 9.56,
+        "line_total_eur": 363.28,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-10050-VZ",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 11.59,
+        "line_total_eur": 34.77,
+        "as_written": {
+          "ref": "article_no",
+          "written_qty": 300,
+          "written_unit": "Stück"
+        }
+      }
+    ],
+    "order_total_eur": 398.05,
+    "flags": [
+      {
+        "code": "UNIT_CONVERTED",
+        "detail": "300 Stück = 3 x VE 100",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

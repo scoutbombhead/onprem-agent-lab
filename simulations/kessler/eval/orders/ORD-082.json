@@ -1,0 +1,79 @@
+{
+  "order_id": "ORD-082",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-03T09:17:00+01:00",
+  "sender": {
+    "name": "Ute Petrović",
+    "email": "ute.petrovic@sauer-maschinenbau.example"
+  },
+  "customer_po": "4565296657",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10024",
+    "customer_name": "Sauer Maschinenbau GmbH",
+    "delivery_address_id": "10024-01",
+    "requested_date": "2027-01-15",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10070-A2",
+        "units": 22,
+        "sales_unit": "VE 100",
+        "pieces": 2200,
+        "price_per_100_eur": 40.68,
+        "line_total_eur": 894.96,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08070-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 12.91,
+        "line_total_eur": 64.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-16040-VZ",
+        "units": 17,
+        "sales_unit": "VE 100",
+        "pieces": 1700,
+        "price_per_100_eur": 25.88,
+        "line_total_eur": 439.96,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-DRT-Z10548",
+        "units": 200,
+        "sales_unit": "Stück",
+        "pieces": 200,
+        "price_per_100_eur": 591.14,
+        "line_total_eur": 1182.28,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "E89-2121",
+          "customer_description": "DREHTEIL ZCHN. Z-10548"
+        }
+      }
+    ],
+    "order_total_eur": 2581.75,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

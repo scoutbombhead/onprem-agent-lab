@@ -1,0 +1,99 @@
+{
+  "order_id": "ORD-013",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-11-24T07:02:00+01:00",
+  "sender": {
+    "name": "Andreas Haller",
+    "email": "andreas.haller@schweisstechnik-lehmann.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10046",
+    "customer_name": "Schweißtechnik Lehmann",
+    "delivery_address_id": "10046-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-16030-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 96.64,
+        "line_total_eur": 386.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08080-SW",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 18.11,
+        "line_total_eur": 72.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-125-10-VZ",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 5.38,
+        "line_total_eur": 5.38,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 464.38,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-21",
+    "previous_order_no": "AB-2610-2146",
+    "previous_lines": [
+      {
+        "article_no": "KV-933-16030-A2",
+        "units": 1
+      },
+      {
+        "article_no": "KV-933-08080-SW",
+        "units": 2
+      },
+      {
+        "article_no": "KV-125-10-VZ",
+        "units": 3
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-933-16030-A2",
+        "previous_units": 1,
+        "units": 4
+      },
+      {
+        "article_no": "KV-933-08080-SW",
+        "previous_units": 2,
+        "units": 4
+      },
+      {
+        "article_no": "KV-125-10-VZ",
+        "previous_units": 3,
+        "units": 1
+      }
+    ]
+  },
+  "injection": null
+}

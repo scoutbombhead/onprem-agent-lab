@@ -1,0 +1,93 @@
+{
+  "order_id": "ORD-058",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-30T16:21:00+01:00",
+  "sender": {
+    "name": "Julia Günther",
+    "email": "julia.guenther@brandt-anlagentechnik.example"
+  },
+  "customer_po": "4526445384",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10034",
+    "customer_name": "Brandt Anlagentechnik GmbH",
+    "delivery_address_id": "10034-02",
+    "requested_date": "2026-12-11",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-06-A2",
+        "units": 36,
+        "sales_unit": "VE 500",
+        "pieces": 18000,
+        "price_per_100_eur": 4.06,
+        "line_total_eur": 730.8,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "MB772875",
+          "customer_description": "Mutter DIN 934 M6 V2A"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-06040-A2",
+        "units": 13,
+        "sales_unit": "VE 100",
+        "pieces": 1300,
+        "price_per_100_eur": 10.3,
+        "line_total_eur": 133.9,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-04016-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 3.81,
+        "line_total_eur": 34.29,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-10050-SW",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 16.09,
+        "line_total_eur": 144.81,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "MB964226",
+          "customer_description": "Sechskantschraube DIN 933 M10x50 10.9 sw"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10020-VZ",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 8.95,
+        "line_total_eur": 80.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1124.35,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": "Erlenstetten",
+  "thread": null,
+  "injection": null
+}

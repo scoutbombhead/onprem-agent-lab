@@ -1,0 +1,53 @@
+{
+  "order_id": "ORD-090",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-12-03T17:25:00+01:00",
+  "sender": {
+    "name": "Daniel Günther",
+    "email": "daniel.guenther@schlosserei-dietrich.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10010",
+    "customer_name": "Schlosserei Dietrich",
+    "delivery_address_id": "10010-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10020-A2",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 27.35,
+        "line_total_eur": 54.7,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-976-12-VZ",
+        "units": 9,
+        "sales_unit": "Stück",
+        "pieces": 9,
+        "price_per_100_eur": 215.49,
+        "line_total_eur": 19.39,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 74.09,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

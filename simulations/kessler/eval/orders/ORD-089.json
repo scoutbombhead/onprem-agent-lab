@@ -1,0 +1,93 @@
+{
+  "order_id": "ORD-089",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-03T16:00:00+01:00",
+  "sender": {
+    "name": "Ute Petrović",
+    "email": "ute.petrovic@sauer-maschinenbau.example"
+  },
+  "customer_po": "4566268745",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10024",
+    "customer_name": "Sauer Maschinenbau GmbH",
+    "delivery_address_id": "10024-01",
+    "requested_date": "2027-01-15",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06040-A4",
+        "units": 18,
+        "sales_unit": "VE 100",
+        "pieces": 1800,
+        "price_per_100_eur": 14.39,
+        "line_total_eur": 259.02,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "E15-6213",
+          "customer_description": "SECHSKANTSCHR. ISO4017 M6X40 A4"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-08020-SW",
+        "units": 39,
+        "sales_unit": "VE 100",
+        "pieces": 3900,
+        "price_per_100_eur": 7.69,
+        "line_total_eur": 299.91,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08060-A4",
+        "units": 23,
+        "sales_unit": "VE 100",
+        "pieces": 2300,
+        "price_per_100_eur": 33.81,
+        "line_total_eur": 777.63,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-DRT-Z10437",
+        "units": 25,
+        "sales_unit": "Stück",
+        "pieces": 25,
+        "price_per_100_eur": 296.54,
+        "line_total_eur": 74.14,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-DRT-Z10622",
+        "units": 20,
+        "sales_unit": "Stück",
+        "pieces": 20,
+        "price_per_100_eur": 587.13,
+        "line_total_eur": 117.43,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "E40-5708",
+          "customer_description": "DREHTEIL ZCHN. Z-10622"
+        }
+      }
+    ],
+    "order_total_eur": 1528.13,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,66 @@
+{
+  "order_id": "ORD-081",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "email",
+  "received": "2026-12-03T07:27:00+01:00",
+  "sender": {
+    "name": "Claudia Beck",
+    "email": "claudia.beck@schreiber-steuerungstechnik.example"
+  },
+  "customer_po": "2612-610",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10025",
+    "customer_name": "Schreiber Steuerungstechnik GmbH",
+    "delivery_address_id": "10025-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06012-SW",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 4.97,
+        "line_total_eur": 9.94,
+        "as_written": {
+          "ref": "description",
+          "text": "Zylinderschrauben Innensechskant M6×12 brüniert"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-05-A2",
+        "units": 10,
+        "sales_unit": "VE 500",
+        "pieces": 5000,
+        "price_per_100_eur": 2.51,
+        "line_total_eur": 125.5,
+        "as_written": {
+          "ref": "description",
+          "text": "Unterlegscheiben für M5 V2A"
+        }
+      }
+    ],
+    "order_total_eur": 135.44,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Zylinderschrauben Innensechskant M6×12 brüniert' -> KV-912-06012-SW",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Unterlegscheiben für M5 V2A' -> KV-125-05-A2",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

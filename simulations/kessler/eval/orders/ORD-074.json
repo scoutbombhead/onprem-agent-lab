@@ -1,0 +1,113 @@
+{
+  "order_id": "ORD-074",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-02T10:40:00+01:00",
+  "sender": {
+    "name": "Stefan Vetter",
+    "email": "einkauf@hahn-maschinenbau.example"
+  },
+  "customer_po": "4569862640",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10027",
+    "customer_name": "Hahn Maschinenbau GmbH",
+    "delivery_address_id": "10027-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06050-VZ",
+        "units": 38,
+        "sales_unit": "VE 100",
+        "pieces": 3800,
+        "price_per_100_eur": 5.62,
+        "line_total_eur": 213.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08070-A2",
+        "units": 22,
+        "sales_unit": "VE 100",
+        "pieces": 2200,
+        "price_per_100_eur": 28.96,
+        "line_total_eur": 637.12,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-16030-VZ",
+        "units": 16,
+        "sales_unit": "VE 100",
+        "pieces": 1600,
+        "price_per_100_eur": 25.26,
+        "line_total_eur": 404.16,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-08035-VZ",
+        "units": 24,
+        "sales_unit": "VE 100",
+        "pieces": 2400,
+        "price_per_100_eur": 7.33,
+        "line_total_eur": 175.92,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-DRT-Z10474",
+        "units": 100,
+        "sales_unit": "Stück",
+        "pieces": 100,
+        "price_per_100_eur": 926.52,
+        "line_total_eur": 926.52,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-933-08020-A4",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 20.14,
+        "line_total_eur": 161.12,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-08030-VZ",
+        "units": 26,
+        "sales_unit": "VE 100",
+        "pieces": 2600,
+        "price_per_100_eur": 7.13,
+        "line_total_eur": 185.38,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 2703.78,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

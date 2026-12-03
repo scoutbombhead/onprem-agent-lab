@@ -1,0 +1,96 @@
+{
+  "order_id": "ORD-025",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "discontinued",
+  "format": "excel",
+  "received": "2026-11-25T11:14:00+01:00",
+  "sender": {
+    "name": "Matthias Haller",
+    "email": "matthias.haller@jung-befestigungstechnik.example"
+  },
+  "customer_po": "BE-26-56627",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10003",
+    "customer_name": "Jung Befestigungstechnik Vertrieb GmbH",
+    "delivery_address_id": "10003-01",
+    "requested_date": "2026-12-08",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06030-VZ",
+        "units": 51,
+        "sales_unit": "VE 100",
+        "pieces": 5100,
+        "price_per_100_eur": 3.93,
+        "line_total_eur": 200.43,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-06016-A2",
+        "units": 27,
+        "sales_unit": "VE 100",
+        "pieces": 2700,
+        "price_per_100_eur": 6.7,
+        "line_total_eur": 180.9,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-16100-VZ",
+        "units": 19,
+        "sales_unit": "VE 100",
+        "pieces": 1900,
+        "price_per_100_eur": 43.74,
+        "line_total_eur": 831.06,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-976-12-VZ",
+        "units": 4,
+        "sales_unit": "Stück",
+        "pieces": 4,
+        "price_per_100_eur": 149.67,
+        "line_total_eur": 5.99,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-06020-VZ",
+        "units": 27,
+        "sales_unit": "VE 100",
+        "pieces": 2700,
+        "price_per_100_eur": 3.8,
+        "line_total_eur": 102.6,
+        "as_written": {
+          "ref": "article_no",
+          "written_article_no": "KV-933-06020-GV"
+        }
+      }
+    ],
+    "order_total_eur": 1320.98,
+    "flags": [
+      {
+        "code": "DISCONTINUED",
+        "detail": "KV-933-06020-GV is discontinued; successor KV-933-06020-VZ proposed, needs approval",
+        "pos": 5
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,77 @@
+{
+  "order_id": "ORD-036",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "fax_scan",
+  "received": "2026-11-26T11:14:00+01:00",
+  "sender": {
+    "name": "Monika Sommer",
+    "email": "monika.sommer@neubauer-stahl.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10037",
+    "customer_name": "Neubauer Stahl- und Metallbau GmbH",
+    "delivery_address_id": "10037-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08045-A2",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 29.15,
+        "line_total_eur": 87.45,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-DUE-12060-ST",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 105.0,
+        "line_total_eur": 105.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06016-A2",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 9.55,
+        "line_total_eur": 9.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-934-16-A2",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 38.44,
+        "line_total_eur": 230.64,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 432.64,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

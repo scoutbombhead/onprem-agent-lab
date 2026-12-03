@@ -1,0 +1,61 @@
+{
+  "order_id": "ORD-061",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unit_mixup",
+  "format": "email",
+  "received": "2026-12-01T07:51:00+01:00",
+  "sender": {
+    "name": "Monika Sommer",
+    "email": "monika.sommer@neubauer-stahl.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10037",
+    "customer_name": "Neubauer Stahl- und Metallbau GmbH",
+    "delivery_address_id": "10037-01",
+    "requested_date": "2026-12-10",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-16040-SW",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 46.27,
+        "line_total_eur": 138.81,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08040-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 26.36,
+        "line_total_eur": 237.24,
+        "as_written": {
+          "ref": "article_no",
+          "written_qty": 900,
+          "written_unit": "Stück"
+        }
+      }
+    ],
+    "order_total_eur": 376.05,
+    "flags": [
+      {
+        "code": "UNIT_CONVERTED",
+        "detail": "900 Stück = 9 x VE 100",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

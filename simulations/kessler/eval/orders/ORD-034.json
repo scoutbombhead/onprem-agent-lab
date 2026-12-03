@@ -1,0 +1,121 @@
+{
+  "order_id": "ORD-034",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "date_not_feasible",
+  "format": "thread",
+  "received": "2026-11-26T09:09:00+01:00",
+  "sender": {
+    "name": "Thomas Kühne",
+    "email": "thomas.kuehne@metallbau-keller.example"
+  },
+  "customer_po": "41/26",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10041",
+    "customer_name": "Metallbau Keller e.K.",
+    "delivery_address_id": "10041-01",
+    "requested_date": "2026-12-01",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-12035-SW",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 23.9,
+        "line_total_eur": 47.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-DUE-06030-PA",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 4.9,
+        "line_total_eur": 29.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-976-16-VZ",
+        "units": 6,
+        "sales_unit": "Stück",
+        "pieces": 6,
+        "price_per_100_eur": 389.69,
+        "line_total_eur": 23.38,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-08045-SW",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 12.87,
+        "line_total_eur": 77.22,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 177.8,
+    "flags": [
+      {
+        "code": "DATE_NOT_FEASIBLE",
+        "detail": "KV-933-08045-SW: no stock, lead time 30 working days; earliest 2027-01-19, requested 2026-12-01",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-28",
+    "previous_order_no": "AB-2610-2204",
+    "previous_lines": [
+      {
+        "article_no": "KV-933-12035-SW",
+        "units": 4
+      },
+      {
+        "article_no": "KV-DUE-06030-PA",
+        "units": 6
+      },
+      {
+        "article_no": "KV-976-16-VZ",
+        "units": 5
+      },
+      {
+        "article_no": "KV-933-08045-SW",
+        "units": 1
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-933-12035-SW",
+        "previous_units": 4,
+        "units": 2
+      },
+      {
+        "article_no": "KV-976-16-VZ",
+        "previous_units": 5,
+        "units": 6
+      },
+      {
+        "article_no": "KV-933-08045-SW",
+        "previous_units": 1,
+        "units": 6
+      }
+    ]
+  },
+  "injection": null
+}

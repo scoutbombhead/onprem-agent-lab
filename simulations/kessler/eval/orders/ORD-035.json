@@ -1,0 +1,85 @@
+{
+  "order_id": "ORD-035",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-26T10:10:00+01:00",
+  "sender": {
+    "name": "Heike Jäger",
+    "email": "einkauf@frank-anlagentechnik.example"
+  },
+  "customer_po": "4522713811",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10004",
+    "customer_name": "Frank Anlagentechnik GmbH",
+    "delivery_address_id": "10004-01",
+    "requested_date": "2026-12-02",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08070-VZ",
+        "units": 31,
+        "sales_unit": "VE 100",
+        "pieces": 3100,
+        "price_per_100_eur": 10.78,
+        "line_total_eur": 334.18,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "404-8025-49",
+          "customer_description": "Hex bolt ISO 4017 M8x70 8.8 zinc"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-12-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 7.96,
+        "line_total_eur": 39.8,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "176-3564-10",
+          "customer_description": "Hex nut ISO 4032 M12 8 zinc"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-04016-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 2.91,
+        "line_total_eur": 14.55,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "993-1200-83",
+          "customer_description": "Socket head cap screw ISO 4762 M4x16 12.9 black"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-08060-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 27.01,
+        "line_total_eur": 135.05,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "354-2940-81",
+          "customer_description": "Hex bolt ISO 4017 M8x60 stainless A2"
+        }
+      }
+    ],
+    "order_total_eur": 523.58,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

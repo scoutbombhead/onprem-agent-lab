@@ -1,0 +1,120 @@
+{
+  "order_id": "ORD-067",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "price_mismatch",
+  "format": "pdf_po",
+  "received": "2026-12-01T12:43:00+01:00",
+  "sender": {
+    "name": "Kerstin Arnold",
+    "email": "einkauf@pohl-praezisionstechnik.example"
+  },
+  "customer_po": "4567265875",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10002",
+    "customer_name": "Pohl Präzisionstechnik GmbH",
+    "delivery_address_id": "10002-01",
+    "requested_date": "2027-01-12",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-04012-A2",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 3.1,
+        "line_total_eur": 34.1,
+        "as_written": {
+          "ref": "article_no",
+          "stated_price_per_100": 2.85
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-12025-A2",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 30.98,
+        "line_total_eur": 340.78,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-DRT-Z10474",
+        "units": 100,
+        "sales_unit": "Stück",
+        "pieces": 100,
+        "price_per_100_eur": 926.52,
+        "line_total_eur": 926.52,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-912-08050-SW",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 12.96,
+        "line_total_eur": 90.72,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-125-05-VZ",
+        "units": 7,
+        "sales_unit": "VE 500",
+        "pieces": 3500,
+        "price_per_100_eur": 2.33,
+        "line_total_eur": 81.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-DRT-Z10622",
+        "units": 100,
+        "sales_unit": "Stück",
+        "pieces": 100,
+        "price_per_100_eur": 542.46,
+        "line_total_eur": 542.46,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-08060-A4",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 38.22,
+        "line_total_eur": 267.54,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 2283.67,
+    "flags": [
+      {
+        "code": "PRICE_MISMATCH",
+        "detail": "order states 2.85, agreed 3.10 EUR per 100",
+        "pos": 1
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

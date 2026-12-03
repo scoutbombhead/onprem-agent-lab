@@ -1,0 +1,77 @@
+{
+  "order_id": "ORD-038",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-11-26T12:18:00+01:00",
+  "sender": {
+    "name": "Gabriele Krüger",
+    "email": "gabriele.krueger@metallbau-thiel.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10009",
+    "customer_name": "Metallbau Thiel",
+    "delivery_address_id": "10009-01",
+    "requested_date": "2026-12-07",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-16100-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 206.34,
+        "line_total_eur": 825.36,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-DUE-06030-PA",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 4.66,
+        "line_total_eur": 13.98,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-125-06-A2",
+        "units": 1,
+        "sales_unit": "VE 500",
+        "pieces": 500,
+        "price_per_100_eur": 3.78,
+        "line_total_eur": 18.9,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-125-05-A2",
+        "units": 2,
+        "sales_unit": "VE 500",
+        "pieces": 1000,
+        "price_per_100_eur": 3.01,
+        "line_total_eur": 30.1,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 888.34,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

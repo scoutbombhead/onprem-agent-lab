@@ -1,0 +1,71 @@
+{
+  "order_id": "ORD-017",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-24T13:42:00+01:00",
+  "sender": {
+    "name": "Julia Günther",
+    "email": "julia.guenther@brandt-anlagentechnik.example"
+  },
+  "customer_po": "4550831043",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10034",
+    "customer_name": "Brandt Anlagentechnik GmbH",
+    "delivery_address_id": "10034-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-06-VZ",
+        "units": 5,
+        "sales_unit": "VE 500",
+        "pieces": 2500,
+        "price_per_100_eur": 3.07,
+        "line_total_eur": 76.75,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "MB925206",
+          "customer_description": "Mutter DIN 934 M6 8 verz."
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-16080-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 139.55,
+        "line_total_eur": 697.75,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "MB517479",
+          "customer_description": "Sechskantschraube DIN 933 M16x80 V2A"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-12030-SW",
+        "units": 34,
+        "sales_unit": "VE 100",
+        "pieces": 3400,
+        "price_per_100_eur": 21.24,
+        "line_total_eur": 722.16,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "MB576805",
+          "customer_description": "Zylinderschraube DIN 912 M12x30 12.9 sw"
+        }
+      }
+    ],
+    "order_total_eur": 1496.66,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

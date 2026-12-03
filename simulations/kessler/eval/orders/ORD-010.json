@@ -1,0 +1,115 @@
+{
+  "order_id": "ORD-010",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-23T17:24:00+01:00",
+  "sender": {
+    "name": "Michael Ritter",
+    "email": "michael.ritter@boehm-praezisionstechnik.example"
+  },
+  "customer_po": "4570655283",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10031",
+    "customer_name": "Böhm Präzisionstechnik GmbH",
+    "delivery_address_id": "10031-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08060-A2",
+        "units": 18,
+        "sales_unit": "VE 100",
+        "pieces": 1800,
+        "price_per_100_eur": 23.61,
+        "line_total_eur": 424.98,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-05020-SW",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 3.8,
+        "line_total_eur": 30.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-10060-SW",
+        "units": 22,
+        "sales_unit": "VE 100",
+        "pieces": 2200,
+        "price_per_100_eur": 16.62,
+        "line_total_eur": 365.64,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-10025-A2",
+        "units": 13,
+        "sales_unit": "VE 100",
+        "pieces": 1300,
+        "price_per_100_eur": 23.08,
+        "line_total_eur": 300.04,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10080-VZ",
+        "units": 40,
+        "sales_unit": "VE 100",
+        "pieces": 4000,
+        "price_per_100_eur": 16.85,
+        "line_total_eur": 674.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-912-06040-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 10.91,
+        "line_total_eur": 54.55,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "E40-9807",
+          "customer_description": "Zylinderschraube DIN 912 M6x40 V2A"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-10035-SW",
+        "units": 40,
+        "sales_unit": "VE 100",
+        "pieces": 4000,
+        "price_per_100_eur": 12.32,
+        "line_total_eur": 492.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 2342.41,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

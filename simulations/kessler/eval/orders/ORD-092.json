@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-092",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-12-04T07:37:00+01:00",
+  "sender": {
+    "name": "Elena Lindner",
+    "email": "elena.lindner@simon-steuerungstechnik.example"
+  },
+  "customer_po": "2612-355",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10030",
+    "customer_name": "Simon Steuerungstechnik GmbH",
+    "delivery_address_id": "10030-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-08-VZ",
+        "units": 7,
+        "sales_unit": "VE 500",
+        "pieces": 3500,
+        "price_per_100_eur": 4.9,
+        "line_total_eur": 171.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-06016-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 8.35,
+        "line_total_eur": 33.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06060-A4",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 24.57,
+        "line_total_eur": 122.85,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 327.75,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-042",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-27T07:50:00+01:00",
+  "sender": {
+    "name": "Anja Brandl",
+    "email": "anja.brandl@hofmann-maschinenbau.example"
+  },
+  "customer_po": "4536592965",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10022",
+    "customer_name": "Hofmann Maschinenbau GmbH",
+    "delivery_address_id": "10022-01",
+    "requested_date": "2027-01-11",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DRT-Z10474",
+        "units": 150,
+        "sales_unit": "Stück",
+        "pieces": 150,
+        "price_per_100_eur": 926.52,
+        "line_total_eur": 1389.78,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-08040-SW",
+        "units": 28,
+        "sales_unit": "VE 100",
+        "pieces": 2800,
+        "price_per_100_eur": 11.35,
+        "line_total_eur": 317.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06025-A4",
+        "units": 20,
+        "sales_unit": "VE 100",
+        "pieces": 2000,
+        "price_per_100_eur": 11.57,
+        "line_total_eur": 231.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1938.98,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

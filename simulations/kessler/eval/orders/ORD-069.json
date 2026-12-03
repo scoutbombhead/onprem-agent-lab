@@ -1,0 +1,99 @@
+{
+  "order_id": "ORD-069",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-12-01T14:14:00+01:00",
+  "sender": {
+    "name": "Sandra Novak",
+    "email": "einkauf@haas-praezisionstechnik.example"
+  },
+  "customer_po": "4557505459",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10043",
+    "customer_name": "Haas Präzisionstechnik GmbH",
+    "delivery_address_id": "10043-01",
+    "requested_date": "2026-12-07",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06050-A2",
+        "units": 20,
+        "sales_unit": "VE 100",
+        "pieces": 2000,
+        "price_per_100_eur": 12.77,
+        "line_total_eur": 255.4,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E77-2862",
+          "customer_description": "SECHSKANTSCHR. ISO4017 M6X50 A2"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-10-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 6.58,
+        "line_total_eur": 32.9,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E48-8504",
+          "customer_description": "U-SCHEIBE ISO7089 M10 A2"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-10030-A4",
+        "units": 22,
+        "sales_unit": "VE 100",
+        "pieces": 2200,
+        "price_per_100_eur": 38.04,
+        "line_total_eur": 836.88,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E47-8433",
+          "customer_description": "SECHSKANTSCHR. ISO4017 M10X30 A4"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-16030-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 79.24,
+        "line_total_eur": 396.2,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E75-2786",
+          "customer_description": "SECHSKANTSCHR. ISO4017 M16X30 A2"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-912-05012-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 5.18,
+        "line_total_eur": 25.9,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E26-7897",
+          "customer_description": "ZYL.SCHR. ISO4762 M5X12 A2"
+        }
+      }
+    ],
+    "order_total_eur": 1547.28,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

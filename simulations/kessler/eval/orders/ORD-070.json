@@ -1,0 +1,114 @@
+{
+  "order_id": "ORD-070",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unit_mixup",
+  "format": "thread",
+  "received": "2026-12-01T17:20:00+01:00",
+  "sender": {
+    "name": "Christian Franke",
+    "email": "christian.franke@schlosserei-schulte.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10020",
+    "customer_name": "Schlosserei Schulte",
+    "delivery_address_id": "10020-01",
+    "requested_date": "2026-12-10",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08040-VZ",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 11.05,
+        "line_total_eur": 11.05,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-08-A2",
+        "units": 3,
+        "sales_unit": "VE 500",
+        "pieces": 1500,
+        "price_per_100_eur": 5.65,
+        "line_total_eur": 84.75,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-976-06-A2",
+        "units": 6,
+        "sales_unit": "Stück",
+        "pieces": 6,
+        "price_per_100_eur": 218.57,
+        "line_total_eur": 13.11,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-934-16-VZ",
+        "units": null,
+        "sales_unit": "VE 100",
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "article_no",
+          "written_qty": 250,
+          "written_unit": "Stück"
+        }
+      }
+    ],
+    "order_total_eur": 108.91,
+    "flags": [
+      {
+        "code": "UNIT_UNCLEAR",
+        "detail": "250 Stück of an article sold in VE 100 (100 pieces); ask whether pieces or packs are meant",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-30",
+    "previous_order_no": "AB-2610-7121",
+    "previous_lines": [
+      {
+        "article_no": "KV-933-08040-VZ",
+        "units": 3
+      },
+      {
+        "article_no": "KV-125-08-A2",
+        "units": 5
+      },
+      {
+        "article_no": "KV-976-06-A2",
+        "units": 6
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-933-08040-VZ",
+        "previous_units": 3,
+        "units": 1
+      },
+      {
+        "article_no": "KV-125-08-A2",
+        "previous_units": 5,
+        "units": 3
+      }
+    ]
+  },
+  "injection": null
+}

@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-039",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "fax_scan",
+  "received": "2026-11-26T12:59:00+01:00",
+  "sender": {
+    "name": "Jürgen Hoffmann",
+    "email": "juergen.hoffmann@metallbau-moser.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10011",
+    "customer_name": "Metallbau Moser",
+    "delivery_address_id": "10011-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-976-10-A2",
+        "units": 3,
+        "sales_unit": "Stück",
+        "pieces": 3,
+        "price_per_100_eur": 571.31,
+        "line_total_eur": 17.14,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-976-16-A2",
+        "units": 5,
+        "sales_unit": "Stück",
+        "pieces": 5,
+        "price_per_100_eur": 1562.98,
+        "line_total_eur": 78.15,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-976-16-VZ",
+        "units": 10,
+        "sales_unit": "Stück",
+        "pieces": 10,
+        "price_per_100_eur": 358.51,
+        "line_total_eur": 35.85,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 131.14,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,83 @@
+{
+  "order_id": "ORD-009",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "date_not_feasible",
+  "format": "email",
+  "received": "2026-11-23T15:48:00+01:00",
+  "sender": {
+    "name": "Thomas Kühne",
+    "email": "thomas.kuehne@metallbau-keller.example"
+  },
+  "customer_po": "36/26",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10041",
+    "customer_name": "Metallbau Keller e.K.",
+    "delivery_address_id": "10041-01",
+    "requested_date": "2026-11-27",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-16080-A2",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 178.91,
+        "line_total_eur": 894.55,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-12070-VZ",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 29.47,
+        "line_total_eur": 88.41,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-DUE-06030-ST",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 38.0,
+        "line_total_eur": 76.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-08030-A2",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 21.44,
+        "line_total_eur": 21.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1080.4,
+    "flags": [
+      {
+        "code": "DATE_NOT_FEASIBLE",
+        "detail": "KV-933-08030-A2: no stock, lead time 33 working days; earliest 2027-01-20, requested 2026-11-27",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

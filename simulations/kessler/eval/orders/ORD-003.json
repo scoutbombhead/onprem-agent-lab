@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-003",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-23T08:14:00+01:00",
+  "sender": {
+    "name": "Michael Schmid",
+    "email": "einkauf@meier-anlagenbau.example"
+  },
+  "customer_po": "4570339827",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10029",
+    "customer_name": "Meier Anlagenbau GmbH",
+    "delivery_address_id": "10029-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10070-VZ",
+        "units": 27,
+        "sales_unit": "VE 100",
+        "pieces": 2700,
+        "price_per_100_eur": 16.87,
+        "line_total_eur": 455.49,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-12025-VZ",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 14.28,
+        "line_total_eur": 114.24,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-08025-A2",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 14.79,
+        "line_total_eur": 162.69,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 732.42,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

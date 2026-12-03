@@ -1,0 +1,102 @@
+{
+  "order_id": "ORD-045",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "email",
+  "received": "2026-11-27T12:22:00+01:00",
+  "sender": {
+    "name": "Kerstin Demir",
+    "email": "kerstin.demir@kuhn-steuerungstechnik.example"
+  },
+  "customer_po": "2611-802",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10048",
+    "customer_name": "Kuhn Steuerungstechnik GmbH",
+    "delivery_address_id": "10048-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08080-A2",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 34.66,
+        "line_total_eur": 207.96,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantschrauben M8×80 V2A"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-08-A2",
+        "units": 6,
+        "sales_unit": "VE 500",
+        "pieces": 3000,
+        "price_per_100_eur": 7.44,
+        "line_total_eur": 223.2,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantmuttern M8 V2A"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-04016-SW",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 3.09,
+        "line_total_eur": 24.72,
+        "as_written": {
+          "ref": "description",
+          "text": "Inbusschrauben M4 x 16 schwarz"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-06050-A4",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 20.07,
+        "line_total_eur": 100.35,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskant-Schrauben M6x50 V4A"
+        }
+      }
+    ],
+    "order_total_eur": 556.23,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantschrauben M8×80 V2A' -> KV-933-08080-A2",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantmuttern M8 V2A' -> KV-934-08-A2",
+        "pos": 2
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Inbusschrauben M4 x 16 schwarz' -> KV-912-04016-SW",
+        "pos": 3
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskant-Schrauben M6x50 V4A' -> KV-933-06050-A4",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

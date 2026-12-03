@@ -1,0 +1,101 @@
+{
+  "order_id": "ORD-098",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-04T13:20:00+01:00",
+  "sender": {
+    "name": "Katrin Krüger",
+    "email": "katrin.krueger@peters-praezisionstechnik.example"
+  },
+  "customer_po": "4574382155",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10012",
+    "customer_name": "Peters Präzisionstechnik GmbH",
+    "delivery_address_id": "10012-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DRT-Z10437",
+        "units": 20,
+        "sales_unit": "Stück",
+        "pieces": 20,
+        "price_per_100_eur": 296.54,
+        "line_total_eur": 59.31,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-10-VZ",
+        "units": 30,
+        "sales_unit": "VE 100",
+        "pieces": 3000,
+        "price_per_100_eur": 6.04,
+        "line_total_eur": 181.2,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-05020-A2",
+        "units": 10,
+        "sales_unit": "VE 100",
+        "pieces": 1000,
+        "price_per_100_eur": 5.81,
+        "line_total_eur": 58.1,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-DRT-Z10474",
+        "units": 150,
+        "sales_unit": "Stück",
+        "pieces": 150,
+        "price_per_100_eur": 926.52,
+        "line_total_eur": 1389.78,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-12120-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 111.34,
+        "line_total_eur": 1002.06,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-933-10070-A2",
+        "units": 20,
+        "sales_unit": "VE 100",
+        "pieces": 2000,
+        "price_per_100_eur": 45.56,
+        "line_total_eur": 911.2,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 3601.65,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

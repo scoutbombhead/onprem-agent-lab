@@ -1,0 +1,121 @@
+{
+  "order_id": "ORD-057",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-11-30T15:55:00+01:00",
+  "sender": {
+    "name": "Ute Petrović",
+    "email": "ute.petrovic@sauer-maschinenbau.example"
+  },
+  "customer_po": "4554499873",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10024",
+    "customer_name": "Sauer Maschinenbau GmbH",
+    "delivery_address_id": "10024-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06030-A2",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 9.88,
+        "line_total_eur": 59.28,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-06025-A2",
+        "units": 38,
+        "sales_unit": "VE 100",
+        "pieces": 3800,
+        "price_per_100_eur": 7.54,
+        "line_total_eur": 286.52,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-12070-SW",
+        "units": 12,
+        "sales_unit": "VE 100",
+        "pieces": 1200,
+        "price_per_100_eur": 26.12,
+        "line_total_eur": 313.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-06040-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 11.27,
+        "line_total_eur": 101.43,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-DRT-Z10585",
+        "units": 200,
+        "sales_unit": "Stück",
+        "pieces": 200,
+        "price_per_100_eur": 773.79,
+        "line_total_eur": 1547.58,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 2308.25,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-31",
+    "previous_order_no": "AB-2610-3852",
+    "previous_lines": [
+      {
+        "article_no": "KV-933-06030-A2",
+        "units": 3
+      },
+      {
+        "article_no": "KV-912-06025-A2",
+        "units": 38
+      },
+      {
+        "article_no": "KV-933-12070-SW",
+        "units": 12
+      },
+      {
+        "article_no": "KV-933-06040-A2",
+        "units": 9
+      },
+      {
+        "article_no": "KV-DRT-Z10585",
+        "units": 200
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-933-06030-A2",
+        "previous_units": 3,
+        "units": 6
+      }
+    ]
+  },
+  "injection": null
+}

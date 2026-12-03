@@ -1,0 +1,84 @@
+{
+  "order_id": "ORD-062",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "email",
+  "received": "2026-12-01T08:13:00+01:00",
+  "sender": {
+    "name": "Ivana Arnold",
+    "email": "ivana.arnold@kramer-steuerungstechnik.example"
+  },
+  "customer_po": "2612-687",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10042",
+    "customer_name": "Kramer Steuerungstechnik GmbH",
+    "delivery_address_id": "10042-01",
+    "requested_date": "2026-12-14",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08045-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 24.78,
+        "line_total_eur": 223.02,
+        "as_written": {
+          "ref": "description",
+          "text": "Schrauben 6-kant M8×45 V2A"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-05012-VZ",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 3.15,
+        "line_total_eur": 18.9,
+        "as_written": {
+          "ref": "description",
+          "text": "Sechskantschr. M5×12 galv. verzinkt"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08080-SW",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 15.39,
+        "line_total_eur": 15.39,
+        "as_written": {
+          "ref": "description",
+          "text": "Schrauben 6-kant M8x80 10.9 schwarz"
+        }
+      }
+    ],
+    "order_total_eur": 257.31,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Schrauben 6-kant M8×45 V2A' -> KV-933-08045-A2",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Sechskantschr. M5×12 galv. verzinkt' -> KV-933-05012-VZ",
+        "pos": 2
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Schrauben 6-kant M8x80 10.9 schwarz' -> KV-933-08080-SW",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

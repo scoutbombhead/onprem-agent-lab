@@ -1,0 +1,149 @@
+{
+  "order_id": "ORD-088",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "excel",
+  "received": "2026-12-03T14:23:00+01:00",
+  "sender": {
+    "name": "Piotr Novak",
+    "email": "piotr.novak@berger-werkzeug.example"
+  },
+  "customer_po": "BE-26-27987",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10039",
+    "customer_name": "Berger Werkzeug- und Industriehandel KG",
+    "delivery_address_id": "10039-01",
+    "requested_date": "2026-12-09",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-08020-A2",
+        "units": 47,
+        "sales_unit": "VE 100",
+        "pieces": 4700,
+        "price_per_100_eur": 16.18,
+        "line_total_eur": 760.46,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08050-SW",
+        "units": 39,
+        "sales_unit": "VE 100",
+        "pieces": 3900,
+        "price_per_100_eur": 9.5,
+        "line_total_eur": 370.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-912-08016-A2",
+        "units": 35,
+        "sales_unit": "VE 100",
+        "pieces": 3500,
+        "price_per_100_eur": 10.62,
+        "line_total_eur": 371.7,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-912-08020-SW",
+        "units": 21,
+        "sales_unit": "VE 100",
+        "pieces": 2100,
+        "price_per_100_eur": 7.19,
+        "line_total_eur": 150.99,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-976-16-A2",
+        "units": 6,
+        "sales_unit": "Stück",
+        "pieces": 6,
+        "price_per_100_eur": 1119.3,
+        "line_total_eur": 67.16,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-933-08040-A2",
+        "units": 33,
+        "sales_unit": "VE 100",
+        "pieces": 3300,
+        "price_per_100_eur": 15.86,
+        "line_total_eur": 523.38,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-10030-VZ",
+        "units": 45,
+        "sales_unit": "VE 100",
+        "pieces": 4500,
+        "price_per_100_eur": 12.68,
+        "line_total_eur": 570.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 8,
+        "article_no": "KV-933-10050-A2",
+        "units": 18,
+        "sales_unit": "VE 100",
+        "pieces": 1800,
+        "price_per_100_eur": 29.17,
+        "line_total_eur": 525.06,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 9,
+        "article_no": "KV-912-06020-A2",
+        "units": 17,
+        "sales_unit": "VE 100",
+        "pieces": 1700,
+        "price_per_100_eur": 6.59,
+        "line_total_eur": 112.03,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 10,
+        "article_no": "KV-933-10040-A2",
+        "units": 29,
+        "sales_unit": "VE 100",
+        "pieces": 2900,
+        "price_per_100_eur": 28.55,
+        "line_total_eur": 827.95,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 4279.83,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

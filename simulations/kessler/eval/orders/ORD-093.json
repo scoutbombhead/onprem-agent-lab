@@ -1,0 +1,53 @@
+{
+  "order_id": "ORD-093",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-12-04T10:06:00+01:00",
+  "sender": {
+    "name": "Ivana Arnold",
+    "email": "ivana.arnold@kramer-steuerungstechnik.example"
+  },
+  "customer_po": "2612-745",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10042",
+    "customer_name": "Kramer Steuerungstechnik GmbH",
+    "delivery_address_id": "10042-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08040-SW",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 10.22,
+        "line_total_eur": 61.32,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-05-VZ",
+        "units": 1,
+        "sales_unit": "VE 500",
+        "pieces": 500,
+        "price_per_100_eur": 2.86,
+        "line_total_eur": 14.3,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 75.62,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,89 @@
+{
+  "order_id": "ORD-091",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-12-04T07:02:00+01:00",
+  "sender": {
+    "name": "Tobias Weiß",
+    "email": "tobias.weiss@schlosserei-fuchs.example"
+  },
+  "customer_po": "77/26",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10050",
+    "customer_name": "Schlosserei Fuchs",
+    "delivery_address_id": "10050-01",
+    "requested_date": "2026-12-16",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-125-08-VZ",
+        "units": 4,
+        "sales_unit": "VE 500",
+        "pieces": 2000,
+        "price_per_100_eur": 4.18,
+        "line_total_eur": 83.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-06020-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 10.68,
+        "line_total_eur": 42.72,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-934-08-VZ",
+        "units": 6,
+        "sales_unit": "VE 500",
+        "pieces": 3000,
+        "price_per_100_eur": 5.5,
+        "line_total_eur": 165.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 291.32,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-23",
+    "previous_order_no": "AB-2610-2526",
+    "previous_lines": [
+      {
+        "article_no": "KV-125-08-VZ",
+        "units": 1
+      },
+      {
+        "article_no": "KV-933-06020-A2",
+        "units": 4
+      },
+      {
+        "article_no": "KV-934-08-VZ",
+        "units": 6
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-125-08-VZ",
+        "previous_units": 1,
+        "units": 4
+      }
+    ]
+  },
+  "injection": null
+}

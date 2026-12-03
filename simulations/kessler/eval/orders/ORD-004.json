@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-004",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-11-23T08:24:00+01:00",
+  "sender": {
+    "name": "Julia Günther",
+    "email": "julia.guenther@brandt-anlagentechnik.example"
+  },
+  "customer_po": "4572552858",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10034",
+    "customer_name": "Brandt Anlagentechnik GmbH",
+    "delivery_address_id": "10034-02",
+    "requested_date": "2026-11-27",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08020-A4",
+        "units": 39,
+        "sales_unit": "VE 100",
+        "pieces": 3900,
+        "price_per_100_eur": 18.3,
+        "line_total_eur": 713.7,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-10060-SW",
+        "units": 16,
+        "sales_unit": "VE 100",
+        "pieces": 1600,
+        "price_per_100_eur": 17.06,
+        "line_total_eur": 272.96,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08040-A4",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 29.45,
+        "line_total_eur": 265.05,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1251.71,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": "Erlenstetten",
+  "thread": null,
+  "injection": null
+}

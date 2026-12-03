@@ -1,0 +1,71 @@
+{
+  "order_id": "ORD-050",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "date_not_feasible",
+  "format": "pdf_po",
+  "received": "2026-11-27T16:48:00+01:00",
+  "sender": {
+    "name": "Kerstin Arnold",
+    "email": "einkauf@pohl-praezisionstechnik.example"
+  },
+  "customer_po": "4520064609",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10002",
+    "customer_name": "Pohl Präzisionstechnik GmbH",
+    "delivery_address_id": "10002-01",
+    "requested_date": "2026-12-03",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-934-16-A2",
+        "units": 26,
+        "sales_unit": "VE 100",
+        "pieces": 2600,
+        "price_per_100_eur": 27.58,
+        "line_total_eur": 717.08,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-10100-VZ",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 20.58,
+        "line_total_eur": 144.06,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-DRT-Z10548",
+        "units": 25,
+        "sales_unit": "Stück",
+        "pieces": 25,
+        "price_per_100_eur": 639.82,
+        "line_total_eur": 159.96,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 1021.1,
+    "flags": [
+      {
+        "code": "DATE_NOT_FEASIBLE",
+        "detail": "KV-DRT-Z10548: no stock, lead time 15 working days; earliest 2026-12-21, requested 2026-12-03",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

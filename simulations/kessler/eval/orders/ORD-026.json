@@ -1,0 +1,88 @@
+{
+  "order_id": "ORD-026",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "ambiguous",
+  "format": "fax_scan",
+  "received": "2026-11-25T13:39:00+01:00",
+  "sender": {
+    "name": "Monika Sommer",
+    "email": "monika.sommer@neubauer-stahl.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10037",
+    "customer_name": "Neubauer Stahl- und Metallbau GmbH",
+    "delivery_address_id": "10037-01",
+    "requested_date": "2026-12-08",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-05010-VZ",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 3.68,
+        "line_total_eur": 11.04,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-976-16-A2",
+        "units": 9,
+        "sales_unit": "Stück",
+        "pieces": 9,
+        "price_per_100_eur": 1562.98,
+        "line_total_eur": 140.67,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-DUE-12060-ST",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 105.0,
+        "line_total_eur": 525.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": null,
+        "units": 5,
+        "sales_unit": null,
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "description",
+          "text": "Muttern M8"
+        },
+        "candidates": [
+          "KV-934-08-VZ",
+          "KV-934-08-A2"
+        ]
+      }
+    ],
+    "order_total_eur": 676.71,
+    "flags": [
+      {
+        "code": "AMBIGUOUS_ARTICLE",
+        "detail": "'Muttern M8' fits 2 articles (finish missing); draft a clarifying question",
+        "pos": 4
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

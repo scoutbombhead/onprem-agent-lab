@@ -1,0 +1,108 @@
+{
+  "order_id": "ORD-096",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "price_mismatch",
+  "format": "pdf_po",
+  "received": "2026-12-04T11:52:00+01:00",
+  "sender": {
+    "name": "Sandra Novak",
+    "email": "einkauf@haas-praezisionstechnik.example"
+  },
+  "customer_po": "4561338023",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10043",
+    "customer_name": "Haas Präzisionstechnik GmbH",
+    "delivery_address_id": "10043-01",
+    "requested_date": "2026-12-15",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06025-SW",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 5.94,
+        "line_total_eur": 53.46,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-06020-VZ",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 4.23,
+        "line_total_eur": 46.53,
+        "as_written": {
+          "ref": "article_no",
+          "stated_price_per_100": 3.81
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06040-A2",
+        "units": 14,
+        "sales_unit": "VE 100",
+        "pieces": 1400,
+        "price_per_100_eur": 11.34,
+        "line_total_eur": 158.76,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-06035-VZ",
+        "units": 29,
+        "sales_unit": "VE 100",
+        "pieces": 2900,
+        "price_per_100_eur": 4.77,
+        "line_total_eur": 138.33,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10060-A4",
+        "units": 25,
+        "sales_unit": "VE 100",
+        "pieces": 2500,
+        "price_per_100_eur": 55.69,
+        "line_total_eur": 1392.25,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-934-16-VZ",
+        "units": 24,
+        "sales_unit": "VE 100",
+        "pieces": 2400,
+        "price_per_100_eur": 14.1,
+        "line_total_eur": 338.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 2127.73,
+    "flags": [
+      {
+        "code": "PRICE_MISMATCH",
+        "detail": "order states 3.81, agreed 4.23 EUR per 100",
+        "pos": 2
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

@@ -1,0 +1,76 @@
+{
+  "order_id": "ORD-023",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "ambiguous",
+  "format": "email",
+  "received": "2026-11-25T09:53:00+01:00",
+  "sender": {
+    "name": "Claudia Beck",
+    "email": "claudia.beck@schreiber-steuerungstechnik.example"
+  },
+  "customer_po": "2611-828",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10025",
+    "customer_name": "Schreiber Steuerungstechnik GmbH",
+    "delivery_address_id": "10025-01",
+    "requested_date": "2026-11-30",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08040-A4",
+        "units": 8,
+        "sales_unit": "VE 100",
+        "pieces": 800,
+        "price_per_100_eur": 32.47,
+        "line_total_eur": 259.76,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-912-04012-SW",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 2.92,
+        "line_total_eur": 20.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": null,
+        "units": 1,
+        "sales_unit": null,
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "description",
+          "text": "Unterlegscheiben für M6"
+        },
+        "candidates": [
+          "KV-125-06-VZ",
+          "KV-125-06-A2"
+        ]
+      }
+    ],
+    "order_total_eur": 280.2,
+    "flags": [
+      {
+        "code": "AMBIGUOUS_ARTICLE",
+        "detail": "'Unterlegscheiben für M6' fits 2 articles (finish missing); draft a clarifying question",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

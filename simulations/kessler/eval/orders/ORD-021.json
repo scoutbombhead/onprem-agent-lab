@@ -1,0 +1,99 @@
+{
+  "order_id": "ORD-021",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-25T06:36:00+01:00",
+  "sender": {
+    "name": "Julia Weiß",
+    "email": "julia.weiss@stein-maschinenbau.example"
+  },
+  "customer_po": "4529907683",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10019",
+    "customer_name": "Stein Maschinenbau GmbH",
+    "delivery_address_id": "10019-01",
+    "requested_date": "2027-01-14",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DRT-Z10585",
+        "units": 100,
+        "sales_unit": "Stück",
+        "pieces": 100,
+        "price_per_100_eur": 773.79,
+        "line_total_eur": 773.79,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E54-7690",
+          "customer_description": "Drehteil Zeichnung Z-10585"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-06030-A4",
+        "units": 35,
+        "sales_unit": "VE 100",
+        "pieces": 3500,
+        "price_per_100_eur": 11.77,
+        "line_total_eur": 411.95,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E45-3973",
+          "customer_description": "Sechskantschraube DIN 933 M6x30 V4A"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-16050-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 34.4,
+        "line_total_eur": 172.0,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E91-9056",
+          "customer_description": "Sechskantschraube DIN 933 M16x50 8.8 verz."
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-12080-VZ",
+        "units": 26,
+        "sales_unit": "VE 100",
+        "pieces": 2600,
+        "price_per_100_eur": 22.0,
+        "line_total_eur": 572.0,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E44-9199",
+          "customer_description": "Sechskantschraube DIN 933 M12x80 8.8 verz."
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10100-A2",
+        "units": 16,
+        "sales_unit": "VE 100",
+        "pieces": 1600,
+        "price_per_100_eur": 53.85,
+        "line_total_eur": 861.6,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "E98-5982",
+          "customer_description": "Sechskantschraube DIN 933 M10x100 V2A"
+        }
+      }
+    ],
+    "order_total_eur": 2791.34,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

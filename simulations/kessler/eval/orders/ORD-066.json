@@ -1,0 +1,70 @@
+{
+  "order_id": "ORD-066",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unknown_sender",
+  "format": "email",
+  "received": "2026-12-01T11:26:00+01:00",
+  "sender": {
+    "name": "Jürgen Hoffmann",
+    "email": "juergen.hoffmann.werkstatt@mailpost.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10011",
+    "customer_name": "Metallbau Moser",
+    "delivery_address_id": "10011-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DUE-10050-PA",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 11.9,
+        "line_total_eur": 71.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-06-A2",
+        "units": 5,
+        "sales_unit": "VE 500",
+        "pieces": 2500,
+        "price_per_100_eur": 5.65,
+        "line_total_eur": 141.25,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-12070-SW",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 37.86,
+        "line_total_eur": 227.16,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 439.81,
+    "flags": [
+      {
+        "code": "UNKNOWN_SENDER",
+        "detail": "private address of the known contact; matched by company name in the signature"
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

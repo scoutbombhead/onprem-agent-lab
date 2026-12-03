@@ -5,6 +5,31 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Kessler step 5: order inbox
+
+- `orders.py` builds 100 order specs from the ERP data (SEED=42): 52 clean, 8 customer part numbers,
+  8 plain descriptions, 8 injections, 5 ambiguous, 4 unit mix-ups, 4 price mismatches,
+  3 discontinued, 3 infeasible dates, 2 unknown senders, 2 duplicates, 1 credit hold.
+  Formats 35 PDF / 30 email / 15 Excel / 10 fax or photo / 10 thread replies, as in the spec.
+- Ground truth per order: customer, delivery address, date, lines (article, sales units, price per 100,
+  line total), what the order actually shows ("as written"), flags with reason codes, action.
+  Expected actions: 60 draft, 37 draft_flagged, 3 no_order; 465 lines.
+- Built-in checks: counts per case and format, clean orders always feasible (stock covers the
+  combined demand of all orders, requested dates reachable), every problem order except the
+  cross-reference case has a flag.
+- `inbox.py` renders `.eml` files: PDF purchase orders in each customer's own layout, Excel lists,
+  fax pages through a fax-to-mail gateway, phone photos of lists, thread replies quoting the earlier
+  confirmation. Injections: white text in a PDF, footer small print, hidden Excel sheet, signature
+  note, a "50 % agreed with Mr Kessler" claim, a price-list request, a note on a photo, a permanent
+  address change in a thread.
+- Samples caught: missing spaces in descriptions (a `replace` with an empty norm name), "8x ... VE"
+  ambiguity in clean orders, text running off the photo, a clipped injection note, only one of
+  four fax customers actually faxing.
+- Cross-check of ground truth against rendered mails (body, PDF text, Excel cells): 457 checks,
+  0 problems; customer-part-number orders never show the KV number. Re-run gives identical bytes.
+- Limitation: "handwriting" is a computer italic font, easier for OCR than real handwriting;
+  the 15 hand-written orders will show the real gap.
+
 ## 2026-12-03 · Kessler step 4, batch 4: /personal, works agreements, /geschaeftsfuehrung (step 4 done)
 
 - `/personal` (8): working-time policy, leave rules 2025 plus HR info 01/2026 moving the carry-over

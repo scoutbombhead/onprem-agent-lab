@@ -1,0 +1,71 @@
+{
+  "order_id": "ORD-080",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-12-02T17:20:00+01:00",
+  "sender": {
+    "name": "Markus Kaiser",
+    "email": "einkauf@baumann-foerdertechnik.example"
+  },
+  "customer_po": "4549608344",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10026",
+    "customer_name": "Baumann Fördertechnik GmbH",
+    "delivery_address_id": "10026-01",
+    "requested_date": "2027-01-14",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-16080-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 48.45,
+        "line_total_eur": 242.25,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "NT-89887",
+          "customer_description": "Hex bolt ISO 4017 M16x80 8.8 zinc"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08060-A4",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 38.71,
+        "line_total_eur": 193.55,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "NT-86435",
+          "customer_description": "Hex bolt ISO 4017 M8x60 stainless A4"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-DRT-Z10437",
+        "units": 20,
+        "sales_unit": "Stück",
+        "pieces": 20,
+        "price_per_100_eur": 296.54,
+        "line_total_eur": 59.31,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "NT-40433",
+          "customer_description": "Turned part drawing Z-10437"
+        }
+      }
+    ],
+    "order_total_eur": 495.11,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

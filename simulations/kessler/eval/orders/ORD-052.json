@@ -1,0 +1,53 @@
+{
+  "order_id": "ORD-052",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-11-30T07:41:00+01:00",
+  "sender": {
+    "name": "Andreas Haller",
+    "email": "andreas.haller@schweisstechnik-lehmann.example"
+  },
+  "customer_po": "35/26",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10046",
+    "customer_name": "Schweißtechnik Lehmann",
+    "delivery_address_id": "10046-01",
+    "requested_date": "2026-12-11",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06035-VZ",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 6.33,
+        "line_total_eur": 18.99,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-10-VZ",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 7.82,
+        "line_total_eur": 46.92,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 65.91,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

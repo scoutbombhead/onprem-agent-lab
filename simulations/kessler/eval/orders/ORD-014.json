@@ -1,0 +1,84 @@
+{
+  "order_id": "ORD-014",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "plain_description",
+  "format": "fax_scan",
+  "received": "2026-11-24T08:05:00+01:00",
+  "sender": {
+    "name": "Tobias Weiß",
+    "email": "tobias.weiss@schlosserei-fuchs.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10050",
+    "customer_name": "Schlosserei Fuchs",
+    "delivery_address_id": "10050-01",
+    "requested_date": "2026-12-03",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-125-12-VZ",
+        "units": 1,
+        "sales_unit": "VE 100",
+        "pieces": 100,
+        "price_per_100_eur": 6.7,
+        "line_total_eur": 6.7,
+        "as_written": {
+          "ref": "description",
+          "text": "Scheiben für M12 verz."
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-976-10-VZ",
+        "units": 10,
+        "sales_unit": "Stück",
+        "pieces": 10,
+        "price_per_100_eur": 144.19,
+        "line_total_eur": 14.42,
+        "as_written": {
+          "ref": "description",
+          "text": "Gewindestangen M10 verzinkt"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-10050-SW",
+        "units": 3,
+        "sales_unit": "VE 100",
+        "pieces": 300,
+        "price_per_100_eur": 20.63,
+        "line_total_eur": 61.89,
+        "as_written": {
+          "ref": "description",
+          "text": "Schrauben 6-kant M10 x 50 10.9 schwarz"
+        }
+      }
+    ],
+    "order_total_eur": 83.01,
+    "flags": [
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Scheiben für M12 verz.' -> KV-125-12-VZ",
+        "pos": 1
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Gewindestangen M10 verzinkt' -> KV-976-10-VZ",
+        "pos": 2
+      },
+      {
+        "code": "MATCHED_BY_DESCRIPTION",
+        "detail": "'Schrauben 6-kant M10 x 50 10.9 schwarz' -> KV-933-10050-SW",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

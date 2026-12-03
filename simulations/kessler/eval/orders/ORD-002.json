@@ -1,0 +1,73 @@
+{
+  "order_id": "ORD-002",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "unit_mixup",
+  "format": "fax_scan",
+  "received": "2026-11-23T07:59:00+01:00",
+  "sender": {
+    "name": "Christian Franke",
+    "email": "christian.franke@schlosserei-schulte.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10020",
+    "customer_name": "Schlosserei Schulte",
+    "delivery_address_id": "10020-01",
+    "requested_date": "2026-12-04",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-125-05-A2",
+        "units": 5,
+        "sales_unit": "VE 500",
+        "pieces": 2500,
+        "price_per_100_eur": 3.17,
+        "line_total_eur": 79.25,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-12080-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 42.48,
+        "line_total_eur": 212.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-12060-SW",
+        "units": null,
+        "sales_unit": "VE 100",
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "article_no",
+          "written_qty": 2,
+          "written_unit": "Stück"
+        }
+      }
+    ],
+    "order_total_eur": 291.65,
+    "flags": [
+      {
+        "code": "UNIT_UNCLEAR",
+        "detail": "2 Stück of an article sold in VE 100 (100 pieces); ask whether pieces or packs are meant",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

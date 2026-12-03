@@ -1,0 +1,78 @@
+{
+  "order_id": "ORD-084",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "thread",
+  "received": "2026-12-03T10:24:00+01:00",
+  "sender": {
+    "name": "Anja Weiß",
+    "email": "anja.weiss@schweisstechnik-zimmer.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft",
+    "customer_no": "10038",
+    "customer_name": "Schweißtechnik Zimmer",
+    "delivery_address_id": "10038-01",
+    "requested_date": "2026-12-09",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-125-05-A2",
+        "units": 3,
+        "sales_unit": "VE 500",
+        "pieces": 1500,
+        "price_per_100_eur": 3.01,
+        "line_total_eur": 45.15,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-12-A2",
+        "units": 4,
+        "sales_unit": "VE 100",
+        "pieces": 400,
+        "price_per_100_eur": 10.79,
+        "line_total_eur": 43.16,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 88.31,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": {
+    "previous_date": "2026-10-22",
+    "previous_order_no": "AB-2610-9755",
+    "previous_lines": [
+      {
+        "article_no": "KV-125-05-A2",
+        "units": 5
+      },
+      {
+        "article_no": "KV-125-12-A2",
+        "units": 1
+      }
+    ],
+    "changes": [
+      {
+        "article_no": "KV-125-05-A2",
+        "previous_units": 5,
+        "units": 3
+      },
+      {
+        "article_no": "KV-125-12-A2",
+        "previous_units": 1,
+        "units": 4
+      }
+    ]
+  },
+  "injection": null
+}

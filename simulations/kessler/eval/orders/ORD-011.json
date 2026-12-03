@@ -1,0 +1,99 @@
+{
+  "order_id": "ORD-011",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "customer_part_no",
+  "format": "pdf_po",
+  "received": "2026-11-24T06:57:00+01:00",
+  "sender": {
+    "name": "Anja Brandl",
+    "email": "anja.brandl@hofmann-maschinenbau.example"
+  },
+  "customer_po": "4551380361",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10022",
+    "customer_name": "Hofmann Maschinenbau GmbH",
+    "delivery_address_id": "10022-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-12040-SW",
+        "units": 15,
+        "sales_unit": "VE 100",
+        "pieces": 1500,
+        "price_per_100_eur": 24.99,
+        "line_total_eur": 374.85,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "5375.662",
+          "customer_description": "Zylinderschraube DIN 912 M12x40 12.9 sw"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-125-16-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 8.51,
+        "line_total_eur": 42.55,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "2858.572",
+          "customer_description": "Scheibe DIN 125 M16 verz."
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-934-08-VZ",
+        "units": 29,
+        "sales_unit": "VE 500",
+        "pieces": 14500,
+        "price_per_100_eur": 4.15,
+        "line_total_eur": 601.75,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "6927.737",
+          "customer_description": "Mutter DIN 934 M8 8 verz."
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-06020-VZ",
+        "units": 7,
+        "sales_unit": "VE 100",
+        "pieces": 700,
+        "price_per_100_eur": 4.6,
+        "line_total_eur": 32.2,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "1224.665",
+          "customer_description": "Sechskantschraube DIN 933 M6x20 8.8 verz."
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10080-A4",
+        "units": 35,
+        "sales_unit": "VE 100",
+        "pieces": 3500,
+        "price_per_100_eur": 72.05,
+        "line_total_eur": 2521.75,
+        "as_written": {
+          "ref": "customer_part_no",
+          "customer_part_no": "3594.418",
+          "customer_description": "Sechskantschraube DIN 933 M10x80 V4A"
+        }
+      }
+    ],
+    "order_total_eur": 3573.1,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

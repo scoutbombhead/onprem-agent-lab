@@ -1,0 +1,125 @@
+{
+  "order_id": "ORD-040",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "excel",
+  "received": "2026-11-26T13:42:00+01:00",
+  "sender": {
+    "name": "Jens Brandl",
+    "email": "jens.brandl@roth-industriebedarf.example"
+  },
+  "customer_po": "BE-26-39135",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10033",
+    "customer_name": "Roth Industriebedarf GmbH",
+    "delivery_address_id": "10033-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10070-A2",
+        "units": 19,
+        "sales_unit": "VE 100",
+        "pieces": 1900,
+        "price_per_100_eur": 42.4,
+        "line_total_eur": 805.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-05020-A2",
+        "units": 15,
+        "sales_unit": "VE 100",
+        "pieces": 1500,
+        "price_per_100_eur": 5.03,
+        "line_total_eur": 75.45,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08016-A2",
+        "units": 13,
+        "sales_unit": "VE 100",
+        "pieces": 1300,
+        "price_per_100_eur": 15.11,
+        "line_total_eur": 196.43,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-08060-VZ",
+        "units": 28,
+        "sales_unit": "VE 100",
+        "pieces": 2800,
+        "price_per_100_eur": 7.77,
+        "line_total_eur": 217.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-06012-A2",
+        "units": 24,
+        "sales_unit": "VE 100",
+        "pieces": 2400,
+        "price_per_100_eur": 6.06,
+        "line_total_eur": 145.44,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-933-06060-A4",
+        "units": 10,
+        "sales_unit": "VE 100",
+        "pieces": 1000,
+        "price_per_100_eur": 19.04,
+        "line_total_eur": 190.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-10040-A4",
+        "units": 18,
+        "sales_unit": "VE 100",
+        "pieces": 1800,
+        "price_per_100_eur": 40.2,
+        "line_total_eur": 723.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 8,
+        "article_no": "KV-933-16120-A2",
+        "units": 14,
+        "sales_unit": "VE 100",
+        "pieces": 1400,
+        "price_per_100_eur": 173.11,
+        "line_total_eur": 2423.54,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 4778.02,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

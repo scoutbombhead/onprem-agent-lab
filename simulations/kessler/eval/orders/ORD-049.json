@@ -1,0 +1,77 @@
+{
+  "order_id": "ORD-049",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-11-27T15:39:00+01:00",
+  "sender": {
+    "name": "Petra Haller",
+    "email": "petra.haller@hartmann-schaltanlagenbau.example"
+  },
+  "customer_po": "2611-365",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10018",
+    "customer_name": "Hartmann Schaltanlagenbau GmbH",
+    "delivery_address_id": "10018-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-06020-A2",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 9.61,
+        "line_total_eur": 19.22,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-934-08-VZ",
+        "units": 9,
+        "sales_unit": "VE 500",
+        "pieces": 4500,
+        "price_per_100_eur": 4.95,
+        "line_total_eur": 222.75,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-934-05-VZ",
+        "units": 7,
+        "sales_unit": "VE 500",
+        "pieces": 3500,
+        "price_per_100_eur": 3.03,
+        "line_total_eur": 106.05,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-934-06-VZ",
+        "units": 1,
+        "sales_unit": "VE 500",
+        "pieces": 500,
+        "price_per_100_eur": 3.55,
+        "line_total_eur": 17.75,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 365.77,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

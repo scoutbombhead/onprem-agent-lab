@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-068",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-12-01T12:59:00+01:00",
+  "sender": {
+    "name": "Dirk Haller",
+    "email": "dirk.haller@horn-elektro.example"
+  },
+  "customer_po": "2612-276",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10021",
+    "customer_name": "Horn Elektro- und Schaltschrankbau GmbH",
+    "delivery_address_id": "10021-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08050-SW",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 11.92,
+        "line_total_eur": 107.28,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-06010-A2",
+        "units": 9,
+        "sales_unit": "VE 100",
+        "pieces": 900,
+        "price_per_100_eur": 7.33,
+        "line_total_eur": 65.97,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-06020-A4",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 12.3,
+        "line_total_eur": 24.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 197.85,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

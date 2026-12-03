@@ -1,0 +1,115 @@
+{
+  "order_id": "ORD-087",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "pdf_po",
+  "received": "2026-12-03T12:58:00+01:00",
+  "sender": {
+    "name": "Markus Kaiser",
+    "email": "einkauf@baumann-foerdertechnik.example"
+  },
+  "customer_po": "4561407440",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10026",
+    "customer_name": "Baumann Fördertechnik GmbH",
+    "delivery_address_id": "10026-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-10060-VZ",
+        "units": 10,
+        "sales_unit": "VE 100",
+        "pieces": 1000,
+        "price_per_100_eur": 14.88,
+        "line_total_eur": 148.8,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-06050-VZ",
+        "units": 27,
+        "sales_unit": "VE 100",
+        "pieces": 2700,
+        "price_per_100_eur": 5.62,
+        "line_total_eur": 151.74,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-10080-A4",
+        "units": 18,
+        "sales_unit": "VE 100",
+        "pieces": 1800,
+        "price_per_100_eur": 69.42,
+        "line_total_eur": 1249.56,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 4,
+        "article_no": "KV-933-10080-SW",
+        "units": 25,
+        "sales_unit": "VE 100",
+        "pieces": 2500,
+        "price_per_100_eur": 22.11,
+        "line_total_eur": 552.75,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 5,
+        "article_no": "KV-933-10025-A4",
+        "units": 11,
+        "sales_unit": "VE 100",
+        "pieces": 1100,
+        "price_per_100_eur": 32.91,
+        "line_total_eur": 362.01,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 6,
+        "article_no": "KV-912-06040-A2",
+        "units": 15,
+        "sales_unit": "VE 100",
+        "pieces": 1500,
+        "price_per_100_eur": 10.44,
+        "line_total_eur": 156.6,
+        "as_written": {
+          "ref": "customer_part_no+article_no",
+          "customer_part_no": "NT-75230",
+          "customer_description": "Socket head cap screw ISO 4762 M6x40 stainless A2"
+        }
+      },
+      {
+        "pos": 7,
+        "article_no": "KV-933-10060-A4",
+        "units": 34,
+        "sales_unit": "VE 100",
+        "pieces": 3400,
+        "price_per_100_eur": 53.65,
+        "line_total_eur": 1824.1,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 4445.56,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

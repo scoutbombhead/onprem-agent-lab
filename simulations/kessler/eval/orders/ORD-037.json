@@ -1,0 +1,41 @@
+{
+  "order_id": "ORD-037",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "fax_scan",
+  "received": "2026-11-26T12:14:00+01:00",
+  "sender": {
+    "name": "Silke Öztürk",
+    "email": "silke.oeztuerk@schlosserei-albrecht.example"
+  },
+  "customer_po": "27/26",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10016",
+    "customer_name": "Schlosserei Albrecht",
+    "delivery_address_id": "10016-01",
+    "requested_date": null,
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-125-10-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 5.38,
+        "line_total_eur": 26.9,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 26.9,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

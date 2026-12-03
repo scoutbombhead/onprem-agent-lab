@@ -1,0 +1,58 @@
+{
+  "order_id": "ORD-030",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "credit_hold",
+  "format": "email",
+  "received": "2026-11-25T16:33:00+01:00",
+  "sender": {
+    "name": "Frank Petrović",
+    "email": "frank.petrovic@metallbau-winkler.example"
+  },
+  "customer_po": "32/26",
+  "expected": {
+    "action": "no_order",
+    "customer_no": "10040",
+    "customer_name": "Metallbau Winkler e.K.",
+    "delivery_address_id": "10040-01",
+    "requested_date": "2026-12-02",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-976-10-VZ",
+        "units": 9,
+        "sales_unit": "Stück",
+        "pieces": 9,
+        "price_per_100_eur": 156.73,
+        "line_total_eur": 14.11,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-DUE-10050-PA",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 11.9,
+        "line_total_eur": 71.4,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 85.51,
+    "flags": [
+      {
+        "code": "CREDIT_HOLD",
+        "detail": "customer on credit hold (überfällige Rechnungen); do not create an order"
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

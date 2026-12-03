@@ -1,0 +1,72 @@
+{
+  "order_id": "ORD-064",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "discontinued",
+  "format": "pdf_po",
+  "received": "2026-12-01T10:28:00+01:00",
+  "sender": {
+    "name": "Michael Ritter",
+    "email": "michael.ritter@boehm-praezisionstechnik.example"
+  },
+  "customer_po": "4563015826",
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10031",
+    "customer_name": "Böhm Präzisionstechnik GmbH",
+    "delivery_address_id": "10031-01",
+    "requested_date": "2026-12-15",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-912-06012-SW",
+        "units": 25,
+        "sales_unit": "VE 100",
+        "pieces": 2500,
+        "price_per_100_eur": 4.04,
+        "line_total_eur": 101.0,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08070-A2",
+        "units": 19,
+        "sales_unit": "VE 100",
+        "pieces": 1900,
+        "price_per_100_eur": 27.86,
+        "line_total_eur": 529.34,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-933-08020-VZ",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 6.39,
+        "line_total_eur": 31.95,
+        "as_written": {
+          "ref": "article_no",
+          "written_article_no": "KV-933-08020-GV"
+        }
+      }
+    ],
+    "order_total_eur": 662.29,
+    "flags": [
+      {
+        "code": "DISCONTINUED",
+        "detail": "KV-933-08020-GV is discontinued; successor KV-933-08020-VZ proposed, needs approval",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

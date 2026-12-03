@@ -1,0 +1,76 @@
+{
+  "order_id": "ORD-019",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "ambiguous",
+  "format": "email",
+  "received": "2026-11-24T16:34:00+01:00",
+  "sender": {
+    "name": "Gabriele Krüger",
+    "email": "gabriele.krueger@metallbau-thiel.example"
+  },
+  "customer_po": null,
+  "expected": {
+    "action": "draft_flagged",
+    "customer_no": "10009",
+    "customer_name": "Metallbau Thiel",
+    "delivery_address_id": "10009-01",
+    "requested_date": "2026-12-09",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-DUE-12060-ST",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 99.75,
+        "line_total_eur": 598.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-08020-VZ",
+        "units": 6,
+        "sales_unit": "VE 100",
+        "pieces": 600,
+        "price_per_100_eur": 7.99,
+        "line_total_eur": 47.94,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": null,
+        "units": 3,
+        "sales_unit": null,
+        "pieces": null,
+        "price_per_100_eur": null,
+        "line_total_eur": null,
+        "as_written": {
+          "ref": "description",
+          "text": "6-kt-Muttern M16"
+        },
+        "candidates": [
+          "KV-934-16-VZ",
+          "KV-934-16-A2"
+        ]
+      }
+    ],
+    "order_total_eur": 646.44,
+    "flags": [
+      {
+        "code": "AMBIGUOUS_ARTICLE",
+        "detail": "'6-kt-Muttern M16' fits 2 articles (finish missing); draft a clarifying question",
+        "pos": 3
+      }
+    ]
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

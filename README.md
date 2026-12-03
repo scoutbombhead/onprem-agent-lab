@@ -154,7 +154,7 @@ A fictional industrial-fastener maker with 140 employees, built as a complete te
 | **Customers** ✅ | 50 B2B customers in four segments, each with its own ordering habits, prices and part numbers, plus four deliberately tricky cases ([generator](simulations/kessler/generator/customers.py)) |
 | **Documents** ✅ | 59 internal documents in German (PDF, Word, Excel and noisy scanned PDFs) in six folders with different access rights, including outdated versions and later corrections. Rendered deterministically from text sources, with 121 checked Q&A pairs and 35 permission tests ([renderer](simulations/kessler/generator/render.py)) |
 | **Users** | 10 test users from managing director to intern, covering every permission case (defined with their groups; SSO accounts follow in Phase 2) |
-| **Order inbox** | 100 orders: 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** |
+| **Order inbox** ✅ | 100 orders as `.eml` files (PDF purchase orders, plain emails, Excel lists, faxes and phone photos, thread replies): 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** (white text in a PDF, a hidden Excel sheet, a note on a fax…). Each order has a ground-truth file with the expected customer, lines, prices, dates, flags and action ([specs](simulations/kessler/generator/orders.py), [rendering](simulations/kessler/generator/inbox.py)) |
 | **ERP** ✅ | Odoo 19 Community in Docker, loaded with the catalogue, stock, customers, price lists and customer part numbers by an idempotent import script that checks every price rule on real draft quotations ([compose](docker/erp/compose.yaml), [import](simulations/kessler/erp/import_odoo.py)) |
 
 All names, companies and data are invented. More simulated companies from other industries may follow.
@@ -200,7 +200,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue, customers, ERP and documents done; order inbox next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete (catalogue, customers, ERP, documents, order inbox); validation script next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |
@@ -222,6 +222,7 @@ onprem-agent-lab/
 
 - **Synthetic data is not real data.** It is designed to be messy, but real customer input will
   surprise. The hand-written orders and separate reporting exist to show this gap honestly.
+  The generated "handwritten" lists use a computer italic font, which is easier to read than real handwriting.
 - **Open models trail the best closed models**, especially at complex multi-step tool use. The
   design compensates by giving the model narrow tasks and leaving decisions to code and people.
 - **Compliance documentation is technical, not legal advice.** It supports data-protection officers

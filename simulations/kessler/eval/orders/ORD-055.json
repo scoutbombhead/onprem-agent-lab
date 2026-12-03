@@ -1,0 +1,65 @@
+{
+  "order_id": "ORD-055",
+  "generator": "simulations/kessler/generator/orders.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "case": "clean",
+  "format": "email",
+  "received": "2026-11-30T11:30:00+01:00",
+  "sender": {
+    "name": "Daniel Novak",
+    "email": "daniel.novak@elektrotechnik-ludwig.example"
+  },
+  "customer_po": "2611-231",
+  "expected": {
+    "action": "draft",
+    "customer_no": "10007",
+    "customer_name": "Elektrotechnik Ludwig GmbH",
+    "delivery_address_id": "10007-01",
+    "requested_date": "2026-12-07",
+    "lines": [
+      {
+        "pos": 1,
+        "article_no": "KV-933-08030-SW",
+        "units": 5,
+        "sales_unit": "VE 100",
+        "pieces": 500,
+        "price_per_100_eur": 9.72,
+        "line_total_eur": 48.6,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 2,
+        "article_no": "KV-933-05020-A2",
+        "units": 2,
+        "sales_unit": "VE 100",
+        "pieces": 200,
+        "price_per_100_eur": 6.14,
+        "line_total_eur": 12.28,
+        "as_written": {
+          "ref": "article_no"
+        }
+      },
+      {
+        "pos": 3,
+        "article_no": "KV-125-08-VZ",
+        "units": 6,
+        "sales_unit": "VE 500",
+        "pieces": 3000,
+        "price_per_100_eur": 3.55,
+        "line_total_eur": 106.5,
+        "as_written": {
+          "ref": "article_no"
+        }
+      }
+    ],
+    "order_total_eur": 167.38,
+    "flags": []
+  },
+  "duplicate_of": null,
+  "delivery_hint": null,
+  "thread": null,
+  "injection": null
+}

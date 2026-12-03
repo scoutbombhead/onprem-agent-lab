@@ -5,6 +5,20 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Kessler step 2: customers
+
+- Wrote `simulations/kessler/generator/customers.py` (stdlib only, SEED=42); reads `articles.csv`.
+- Output: 50 customers (15 machine builders, 12 cabinet builders, 15 metal workshops,
+  8 wholesalers), 51 delivery addresses, 224 cross-reference rows (10 machine builders, each
+  with its own part-number format and description style: German shorthand, DIN names or
+  English), 732 wholesaler price-list rows, and `eval/customers_truth.json`.
+- Tricky cases: Maier/Meier look-alike names, one customer with two delivery towns, one with a
+  changed contact (unknown sender), one on credit hold. All 8 turned parts are assigned an owner.
+- Dropped Faker (version drift, real towns). The look-alike name check caught Horn/Dorn and
+  Ziegler/Rieger in my own name list; a first threshold was too strict for short names
+  (Jung/Lang), so it now allows 1 edit for short names and 2 for names of 6+ letters.
+- Two runs give identical checksums for all files.
+
 ## 2026-12-03 · Kessler step 1: product catalogue
 
 - Wrote `simulations/kessler/generator/catalogue.py` (stdlib only, SEED=42).

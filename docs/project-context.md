@@ -262,7 +262,8 @@ Rules:
 - [x] Repo created, spec saved to `simulations/kessler/spec.md`
 - [x] README reviewed for recruiters and clients; `LICENSE`, `docs/licenses.md`, `docs/devlog.md` added (2026-12-03)
 - [x] Kessler build step 1: `catalogue.py` → `articles.csv` (292 articles) + `eval/catalogue_truth.json` (2026-12-03)
-- [ ] Kessler build step 2: `customers.py` → `customers.csv`, `crossref.csv`
+- [x] Kessler build step 2: `customers.py` → `customers.csv`, `delivery_addresses.csv`, `crossref.csv`, `pricelists.csv` + `eval/customers_truth.json` (2026-12-03)
+- [ ] Check fictional company names against the Handelsregister before wider publication
 - [ ] Kessler build step 3: ERP in Docker + import script
 - [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
 - [ ] Phase 1 platform work
@@ -295,4 +296,8 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Discontinued articles: yellow-chromated (Cr VI) bolts replaced by blue-zinc successors | Realistic reason for discontinuation |
 | 2026-12-03 | EAN-13 with GS1 internal prefix 200 | Cannot collide with real products |
 | 2026-12-03 | Generators use the standard library only; `.gitattributes` forces LF | No new dependencies; output byte-identical on Windows and the Linux VM |
+| 2026-12-03 | Customer generator uses hand-written name lists, not Faker | Faker output changes between versions; it uses real towns and streets; no new dependency |
+| 2026-12-03 | Synthetic email domains use the reserved `.example` TLD | No generated address can ever reach a real person |
+| 2026-12-03 | Price rules: wholesalers → net price list (fallback: list tier price, no discount); others → tier price × (1 − customer discount); turned parts → own price, no discount | Fixed now so orders (step 5) and the agent's price check use the same rule |
+| 2026-12-03 | Generator asserts no accidental look-alike company names | Otherwise the ground truth would miss confusable pairs |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

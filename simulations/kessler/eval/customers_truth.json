@@ -1,0 +1,169 @@
+{
+  "generator": "simulations/kessler/generator/customers.py",
+  "generator_version": "1.0",
+  "seed": 42,
+  "customer_count": 50,
+  "counts_by_segment": {
+    "machine_builder": 15,
+    "wholesaler": 8,
+    "cabinet_builder": 12,
+    "metal_workshop": 15
+  },
+  "tricky_customers": {
+    "similar_names": {
+      "customers": [
+        "10013",
+        "10029"
+      ],
+      "names": [
+        "Maier Maschinenbau GmbH",
+        "Meier Anlagenbau GmbH"
+      ]
+    },
+    "two_delivery_addresses": {
+      "customer_no": "10034",
+      "addresses": [
+        "10034-01",
+        "10034-02"
+      ],
+      "cities": [
+        "Unterhohenberg",
+        "Erlenstetten"
+      ]
+    },
+    "contact_changed": {
+      "customer_no": "10048",
+      "erp_contact": "Kerstin Demir",
+      "erp_email": "kerstin.demir@kuhn-steuerungstechnik.example",
+      "new_contact": "Oliver Lindner",
+      "new_sender_email": "oliver.lindner@kuhn-steuerungstechnik.example"
+    },
+    "credit_hold": {
+      "customer_no": "10040",
+      "reason": "überfällige Rechnungen"
+    }
+  },
+  "crossref": {
+    "customers_with_crossref": [
+      "10004",
+      "10019",
+      "10022",
+      "10024",
+      "10026",
+      "10027",
+      "10031",
+      "10034",
+      "10043",
+      "10045"
+    ],
+    "styles": {
+      "10004": {
+        "part_no_example": "518-8381-98",
+        "description_style": "english"
+      },
+      "10019": {
+        "part_no_example": "E54-7690",
+        "description_style": "din_de"
+      },
+      "10022": {
+        "part_no_example": "4993.567",
+        "description_style": "din_de"
+      },
+      "10024": {
+        "part_no_example": "E40-5708",
+        "description_style": "iso_caps"
+      },
+      "10026": {
+        "part_no_example": "NT-93611",
+        "description_style": "english"
+      },
+      "10027": {
+        "part_no_example": "4289.235",
+        "description_style": "din_de"
+      },
+      "10031": {
+        "part_no_example": "E27-7367",
+        "description_style": "din_de"
+      },
+      "10034": {
+        "part_no_example": "MB171942",
+        "description_style": "din_de"
+      },
+      "10043": {
+        "part_no_example": "E47-8433",
+        "description_style": "iso_caps"
+      },
+      "10045": {
+        "part_no_example": "E44-6062",
+        "description_style": "english"
+      }
+    },
+    "turned_part_owner": {
+      "KV-DRT-Z10400": "10034",
+      "KV-DRT-Z10437": "10026",
+      "KV-DRT-Z10474": "10026",
+      "KV-DRT-Z10511": "10026",
+      "KV-DRT-Z10548": "10024",
+      "KV-DRT-Z10585": "10019",
+      "KV-DRT-Z10622": "10024",
+      "KV-DRT-Z10659": "10027"
+    }
+  },
+  "price_rules": {
+    "wholesaler": "net price from the customer's price list; articles not on the list fall back to the list tier price without discount",
+    "turned_parts": "list price per 100 from the catalogue, no customer discount",
+    "others": "catalogue tier price (by number of sales units) x (1 - customer discount_pct/100)"
+  },
+  "order_formats": {
+    "10001": "pdf_po",
+    "10002": "pdf_po",
+    "10003": "excel",
+    "10004": "pdf_po",
+    "10005": "email",
+    "10006": "excel",
+    "10007": "email",
+    "10008": "email",
+    "10009": "email",
+    "10010": "email",
+    "10011": "email",
+    "10012": "pdf_po",
+    "10013": "pdf_po",
+    "10014": "email",
+    "10015": "excel",
+    "10016": "email",
+    "10017": "email",
+    "10018": "email",
+    "10019": "pdf_po",
+    "10020": "fax_scan",
+    "10021": "email",
+    "10022": "pdf_po",
+    "10023": "email",
+    "10024": "pdf_po",
+    "10025": "email",
+    "10026": "pdf_po",
+    "10027": "pdf_po",
+    "10028": "email",
+    "10029": "pdf_po",
+    "10030": "email",
+    "10031": "pdf_po",
+    "10032": "excel",
+    "10033": "excel",
+    "10034": "pdf_po",
+    "10035": "email",
+    "10036": "excel",
+    "10037": "email",
+    "10038": "fax_scan",
+    "10039": "excel",
+    "10040": "email",
+    "10041": "email",
+    "10042": "email",
+    "10043": "pdf_po",
+    "10044": "email",
+    "10045": "pdf_po",
+    "10046": "email",
+    "10047": "excel",
+    "10048": "email",
+    "10049": "fax_scan",
+    "10050": "fax_scan"
+  }
+}

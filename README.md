@@ -16,9 +16,10 @@ and the whole project can be public.
 
 > **Current status (Dec 2026):** design is complete; synthetic data generation has started.
 > **Built so far:** architecture and design principles, a full specification of the first
-> simulated company, and its product catalogue generator (292 articles with ground truth,
-> reproducible from a fixed seed).
-> **Next:** customer data, the ERP in Docker, then document ingestion and retrieval.
+> simulated company, and its data generators for the product catalogue (292 articles) and
+> customers (50, with part-number cross-references and price lists), each with ground truth and
+> reproducible from a fixed seed.
+> **Next:** the ERP in Docker with this data imported, then document ingestion and retrieval.
 > The features below describe the target system; measured results will appear in
 > [Results](#how-results-are-measured) as each part is built.
 
@@ -149,7 +150,7 @@ A fictional industrial-fastener maker with 140 employees, built as a complete te
 | | |
 | --- | --- |
 | **Catalogue** ✅ | 292 articles (screws, nuts, washers…) named by DIN/ISO standards, with units, price tiers, discontinued and out-of-stock items ([generator](simulations/kessler/generator/catalogue.py)) |
-| **Customers** | 50 B2B customers in four segments, each with its own ordering habits, prices and part numbers |
+| **Customers** ✅ | 50 B2B customers in four segments, each with its own ordering habits, prices and part numbers, plus four deliberately tricky cases ([generator](simulations/kessler/generator/customers.py)) |
 | **Documents** | ~60 internal documents in German across six departments with different access rights |
 | **Users** | 10 test users from managing director to intern, covering every permission case |
 | **Order inbox** | 100 orders: 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** |
@@ -198,7 +199,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue done, customers next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue and customers done, ERP next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

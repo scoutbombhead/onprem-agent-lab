@@ -1,0 +1,52 @@
+customer_no,address_id,name,street,postal_code,city,is_default
+10001,10001-01,Otto Sondermaschinen GmbH & Co. KG,Im Gewerbegebiet 129,84158,Steindorf,true
+10002,10002-01,Pohl Präzisionstechnik GmbH,Industriestraße 83,71832,Lindenheim,true
+10003,10003-01,Jung Befestigungstechnik Vertrieb GmbH,Werkstraße 33,87756,Untereichendorf,true
+10004,10004-01,Frank Anlagentechnik GmbH,Mühlweg 80,76118,Obertannenau,true
+10005,10005-01,Elektrotechnik Busch GmbH,Talstraße 57,70964,Birkenbach,true
+10006,10006-01,Brenner Werkzeug- und Industriehandel KG,Schmiedgasse 55,79355,Unterbuchenheim,true
+10007,10007-01,Elektrotechnik Ludwig GmbH,Hafenweg 25,82902,Oberhohenau,true
+10008,10008-01,Lorenz Stahl- und Metallbau GmbH,Siedlerweg 87,90895,Erlenheim,true
+10009,10009-01,Metallbau Thiel,Im Gewerbegebiet 119,71235,Obermühlberg,true
+10010,10010-01,Schlosserei Dietrich,Am Werkhof 61,77956,Obererlenstetten,true
+10011,10011-01,Metallbau Moser,Im Gewerbegebiet 117,79105,Neufeldau,true
+10012,10012-01,Peters Präzisionstechnik GmbH,Gewerbestraße 81,79571,Obertannenberg,true
+10013,10013-01,Maier Maschinenbau GmbH,Am Werkhof 61,79333,Weidenweiler,true
+10014,10014-01,Eckert Steuerungstechnik GmbH,Ringstraße 67,75147,Waldstetten,true
+10015,10015-01,Ebner Industriebedarf GmbH,Ringstraße 19,79224,Birkenberg,true
+10016,10016-01,Schlosserei Albrecht,Bahnhofstraße 18,93027,Eichenau,true
+10017,10017-01,Schlosserei Kirchner,Daimlerweg 27,44400,Birkenfeld,true
+10018,10018-01,Hartmann Schaltanlagenbau GmbH,Ringstraße 53,86987,Tannenau,true
+10019,10019-01,Stein Maschinenbau GmbH,Im Gewerbegebiet 12,72143,Neuwaldhausen,true
+10020,10020-01,Schlosserei Schulte,Am Werkhof 39,76049,Untertannenhausen,true
+10021,10021-01,Horn Elektro- und Schaltschrankbau GmbH,Gewerbestraße 92,74088,Neubirkeningen,true
+10022,10022-01,Hofmann Maschinenbau GmbH,Lindenallee 46,90203,Feldingen,true
+10023,10023-01,Reuter Elektro- und Schaltschrankbau GmbH,Hafenweg 98,97033,Obererlenheim,true
+10024,10024-01,Sauer Maschinenbau GmbH,Industriestraße 50,74564,Altbirkendorf,true
+10025,10025-01,Schreiber Steuerungstechnik GmbH,Industriestraße 30,92139,Weidendorf,true
+10026,10026-01,Baumann Fördertechnik GmbH,Ringstraße 112,89047,Hohenweiler,true
+10027,10027-01,Hahn Maschinenbau GmbH,Mühlweg 94,75409,Unterrotfeld,true
+10028,10028-01,Wolf Stahl- und Metallbau GmbH,Daimlerweg 33,76211,Neufeldhausen,true
+10029,10029-01,Meier Anlagenbau GmbH,Daimlerweg 74,79502,Unterahorningen,true
+10030,10030-01,Simon Steuerungstechnik GmbH,Lindenallee 22,75491,Steinheim,true
+10031,10031-01,Böhm Präzisionstechnik GmbH,Industriestraße 12,77784,Untersteinfeld,true
+10032,10032-01,Lang Werkzeug- und Industriehandel KG,Schmiedgasse 103,70090,Altsteinfeld,true
+10033,10033-01,Roth Industriebedarf GmbH,Gartenstraße 13,89878,Altbirkenau,true
+10034,10034-01,Brandt Anlagentechnik GmbH,Ringstraße 114,89473,Unterhohenberg,true
+10035,10035-01,Elektrotechnik Vogel GmbH,Talstraße 71,84270,Oberahornheim,true
+10036,10036-01,Engel Technischer Handel GmbH,Im Gewerbegebiet 86,78849,Eichenhausen,true
+10037,10037-01,Neubauer Stahl- und Metallbau GmbH,Am Werkhof 107,78890,Oberhohenbach,true
+10038,10038-01,Schweißtechnik Zimmer,Siedlerweg 123,75763,Mühlstetten,true
+10039,10039-01,Berger Werkzeug- und Industriehandel KG,Schmiedgasse 57,77956,Hoheningen,true
+10040,10040-01,Metallbau Winkler e.K.,Gartenstraße 33,57502,Unterahornbach,true
+10041,10041-01,Metallbau Keller e.K.,Lindenallee 13,75363,Bucheningen,true
+10042,10042-01,Kramer Steuerungstechnik GmbH,Im Gewerbegebiet 21,78837,Rotheim,true
+10043,10043-01,Haas Präzisionstechnik GmbH,Talstraße 52,95089,Erlenhausen,true
+10044,10044-01,Wagenknecht Schaltanlagenbau GmbH,Bahnhofstraße 43,89973,Neufeldfeld,true
+10045,10045-01,Graf Sondermaschinen GmbH & Co. KG,Siedlerweg 102,46498,Weidenheim,true
+10046,10046-01,Schweißtechnik Lehmann,Gewerbestraße 89,76071,Tanneningen,true
+10047,10047-01,Seidel Technischer Handel GmbH,Am Kanal 93,89697,Oberfeldhausen,true
+10048,10048-01,Kuhn Steuerungstechnik GmbH,Schmiedgasse 120,79707,Obererlenau,true
+10049,10049-01,Schweißtechnik Gerlach,Industriestraße 127,91489,Obererleningen,true
+10050,10050-01,Schlosserei Fuchs,Industriestraße 133,42805,Feldstetten,true
+10034,10034-02,"Brandt Anlagentechnik GmbH, Werk 2",Schmiedgasse 115,80762,Erlenstetten,false

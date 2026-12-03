@@ -1,0 +1,51 @@
+customer_no,company_name,segment,segment_label,street,postal_code,city,country,contact_name,contact_email,payment_terms,discount_pct,price_list,credit_limit_eur,credit_hold
+10001,Otto Sondermaschinen GmbH & Co. KG,machine_builder,Maschinenbau,Im Gewerbegebiet 129,84158,Steindorf,DE,Emre Vetter,emre.vetter@otto-sondermaschinen.example,"14 Tage 2 % Skonto, 30 Tage netto",17,,75000,false
+10002,Pohl Präzisionstechnik GmbH,machine_builder,Maschinenbau,Industriestraße 83,71832,Lindenheim,DE,Kerstin Arnold,einkauf@pohl-praezisionstechnik.example,30 Tage netto,22,,135000,false
+10003,Jung Befestigungstechnik Vertrieb GmbH,wholesaler,Großhandel,Werkstraße 33,87756,Untereichendorf,DE,Matthias Haller,matthias.haller@jung-befestigungstechnik.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10003,145000,false
+10004,Frank Anlagentechnik GmbH,machine_builder,Maschinenbau,Mühlweg 80,76118,Obertannenau,DE,Heike Jäger,einkauf@frank-anlagentechnik.example,30 Tage netto,20,,140000,false
+10005,Elektrotechnik Busch GmbH,cabinet_builder,Schaltanlagenbau,Talstraße 57,70964,Birkenbach,DE,Thomas Arnold,thomas.arnold@elektrotechnik-busch.example,"14 Tage 2 % Skonto, 30 Tage netto",14,,40000,false
+10006,Brenner Werkzeug- und Industriehandel KG,wholesaler,Großhandel,Schmiedgasse 55,79355,Unterbuchenheim,DE,Sandra Brandl,sandra.brandl@brenner-werkzeug.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10006,140000,false
+10007,Elektrotechnik Ludwig GmbH,cabinet_builder,Schaltanlagenbau,Hafenweg 25,82902,Oberhohenau,DE,Daniel Novak,daniel.novak@elektrotechnik-ludwig.example,"14 Tage 2 % Skonto, 30 Tage netto",15,,20000,false
+10008,Lorenz Stahl- und Metallbau GmbH,metal_workshop,Metallbau,Siedlerweg 87,90895,Erlenheim,DE,Silke Schmid,silke.schmid@lorenz-stahl.example,30 Tage netto,0,,10000,false
+10009,Metallbau Thiel,metal_workshop,Metallbau,Im Gewerbegebiet 119,71235,Obermühlberg,DE,Gabriele Krüger,gabriele.krueger@metallbau-thiel.example,Sofort ohne Abzug,5,,5000,false
+10010,Schlosserei Dietrich,metal_workshop,Metallbau,Am Werkhof 61,77956,Obererlenstetten,DE,Daniel Günther,daniel.guenther@schlosserei-dietrich.example,14 Tage netto,0,,20000,false
+10011,Metallbau Moser,metal_workshop,Metallbau,Im Gewerbegebiet 117,79105,Neufeldau,DE,Jürgen Hoffmann,juergen.hoffmann@metallbau-moser.example,14 Tage netto,0,,5000,false
+10012,Peters Präzisionstechnik GmbH,machine_builder,Maschinenbau,Gewerbestraße 81,79571,Obertannenberg,DE,Katrin Krüger,katrin.krueger@peters-praezisionstechnik.example,30 Tage netto,16,,60000,false
+10013,Maier Maschinenbau GmbH,machine_builder,Maschinenbau,Am Werkhof 61,79333,Weidenweiler,DE,Claudia Demir,einkauf@maier-maschinenbau.example,60 Tage netto,25,,140000,false
+10014,Eckert Steuerungstechnik GmbH,cabinet_builder,Schaltanlagenbau,Ringstraße 67,75147,Waldstetten,DE,Jens Novak,jens.novak@eckert-steuerungstechnik.example,30 Tage netto,15,,55000,false
+10015,Ebner Industriebedarf GmbH,wholesaler,Großhandel,Ringstraße 19,79224,Birkenberg,DE,Monika Vetter,monika.vetter@ebner-industriebedarf.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10015,120000,false
+10016,Schlosserei Albrecht,metal_workshop,Metallbau,Bahnhofstraße 18,93027,Eichenau,DE,Silke Öztürk,silke.oeztuerk@schlosserei-albrecht.example,Sofort ohne Abzug,0,,5000,false
+10017,Schlosserei Kirchner,metal_workshop,Metallbau,Daimlerweg 27,44400,Birkenfeld,DE,Dirk Franke,dirk.franke@schlosserei-kirchner.example,30 Tage netto,0,,10000,false
+10018,Hartmann Schaltanlagenbau GmbH,cabinet_builder,Schaltanlagenbau,Ringstraße 53,86987,Tannenau,DE,Petra Haller,petra.haller@hartmann-schaltanlagenbau.example,"14 Tage 2 % Skonto, 30 Tage netto",10,,50000,false
+10019,Stein Maschinenbau GmbH,machine_builder,Maschinenbau,Im Gewerbegebiet 12,72143,Neuwaldhausen,DE,Julia Weiß,julia.weiss@stein-maschinenbau.example,30 Tage netto,23,,65000,false
+10020,Schlosserei Schulte,metal_workshop,Metallbau,Am Werkhof 39,76049,Untertannenhausen,DE,Christian Franke,christian.franke@schlosserei-schulte.example,30 Tage netto,0,,15000,false
+10021,Horn Elektro- und Schaltschrankbau GmbH,cabinet_builder,Schaltanlagenbau,Gewerbestraße 92,74088,Neubirkeningen,DE,Dirk Haller,dirk.haller@horn-elektro.example,"14 Tage 2 % Skonto, 30 Tage netto",13,,35000,false
+10022,Hofmann Maschinenbau GmbH,machine_builder,Maschinenbau,Lindenallee 46,90203,Feldingen,DE,Anja Brandl,anja.brandl@hofmann-maschinenbau.example,"14 Tage 2 % Skonto, 30 Tage netto",18,,75000,false
+10023,Reuter Elektro- und Schaltschrankbau GmbH,cabinet_builder,Schaltanlagenbau,Hafenweg 98,97033,Obererlenheim,DE,Michael Neumann,michael.neumann@reuter-elektro.example,"14 Tage 2 % Skonto, 30 Tage netto",12,,35000,false
+10024,Sauer Maschinenbau GmbH,machine_builder,Maschinenbau,Industriestraße 50,74564,Altbirkendorf,DE,Ute Petrović,ute.petrovic@sauer-maschinenbau.example,60 Tage netto,25,,100000,false
+10025,Schreiber Steuerungstechnik GmbH,cabinet_builder,Schaltanlagenbau,Industriestraße 30,92139,Weidendorf,DE,Claudia Beck,claudia.beck@schreiber-steuerungstechnik.example,30 Tage netto,14,,45000,false
+10026,Baumann Fördertechnik GmbH,machine_builder,Maschinenbau,Ringstraße 112,89047,Hohenweiler,DE,Markus Kaiser,einkauf@baumann-foerdertechnik.example,30 Tage netto,21,,130000,false
+10027,Hahn Maschinenbau GmbH,machine_builder,Maschinenbau,Mühlweg 94,75409,Unterrotfeld,DE,Stefan Vetter,einkauf@hahn-maschinenbau.example,"14 Tage 2 % Skonto, 30 Tage netto",21,,110000,false
+10028,Wolf Stahl- und Metallbau GmbH,metal_workshop,Metallbau,Daimlerweg 33,76211,Neufeldhausen,DE,Florian Kowalski,florian.kowalski@wolf-stahl.example,30 Tage netto,0,,5000,false
+10029,Meier Anlagenbau GmbH,machine_builder,Maschinenbau,Daimlerweg 74,79502,Unterahorningen,DE,Michael Schmid,einkauf@meier-anlagenbau.example,60 Tage netto,18,,125000,false
+10030,Simon Steuerungstechnik GmbH,cabinet_builder,Schaltanlagenbau,Lindenallee 22,75491,Steinheim,DE,Elena Lindner,elena.lindner@simon-steuerungstechnik.example,"14 Tage 2 % Skonto, 30 Tage netto",11,,30000,false
+10031,Böhm Präzisionstechnik GmbH,machine_builder,Maschinenbau,Industriestraße 12,77784,Untersteinfeld,DE,Michael Ritter,michael.ritter@boehm-praezisionstechnik.example,30 Tage netto,24,,110000,false
+10032,Lang Werkzeug- und Industriehandel KG,wholesaler,Großhandel,Schmiedgasse 103,70090,Altsteinfeld,DE,Christian Jäger,christian.jaeger@lang-werkzeug.example,30 Tage netto,,PL-10032,245000,false
+10033,Roth Industriebedarf GmbH,wholesaler,Großhandel,Gartenstraße 13,89878,Altbirkenau,DE,Jens Brandl,jens.brandl@roth-industriebedarf.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10033,245000,false
+10034,Brandt Anlagentechnik GmbH,machine_builder,Maschinenbau,Ringstraße 114,89473,Unterhohenberg,DE,Julia Günther,julia.guenther@brandt-anlagentechnik.example,"14 Tage 2 % Skonto, 30 Tage netto",22,,90000,false
+10035,Elektrotechnik Vogel GmbH,cabinet_builder,Schaltanlagenbau,Talstraße 71,84270,Oberahornheim,DE,Ralf Schmid,ralf.schmid@elektrotechnik-vogel.example,30 Tage netto,10,,35000,false
+10036,Engel Technischer Handel GmbH,wholesaler,Großhandel,Im Gewerbegebiet 86,78849,Eichenhausen,DE,Nicole Pfeiffer,nicole.pfeiffer@engel-technischer.example,30 Tage netto,,PL-10036,145000,false
+10037,Neubauer Stahl- und Metallbau GmbH,metal_workshop,Metallbau,Am Werkhof 107,78890,Oberhohenbach,DE,Monika Sommer,monika.sommer@neubauer-stahl.example,30 Tage netto,0,,5000,false
+10038,Schweißtechnik Zimmer,metal_workshop,Metallbau,Siedlerweg 123,75763,Mühlstetten,DE,Anja Weiß,anja.weiss@schweisstechnik-zimmer.example,Sofort ohne Abzug,5,,10000,false
+10039,Berger Werkzeug- und Industriehandel KG,wholesaler,Großhandel,Schmiedgasse 57,77956,Hoheningen,DE,Piotr Novak,piotr.novak@berger-werkzeug.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10039,130000,false
+10040,Metallbau Winkler e.K.,metal_workshop,Metallbau,Gartenstraße 33,57502,Unterahornbach,DE,Frank Petrović,frank.petrovic@metallbau-winkler.example,14 Tage netto,0,,20000,true
+10041,Metallbau Keller e.K.,metal_workshop,Metallbau,Lindenallee 13,75363,Bucheningen,DE,Thomas Kühne,thomas.kuehne@metallbau-keller.example,30 Tage netto,0,,20000,false
+10042,Kramer Steuerungstechnik GmbH,cabinet_builder,Schaltanlagenbau,Im Gewerbegebiet 21,78837,Rotheim,DE,Ivana Arnold,ivana.arnold@kramer-steuerungstechnik.example,"14 Tage 2 % Skonto, 30 Tage netto",15,,20000,false
+10043,Haas Präzisionstechnik GmbH,machine_builder,Maschinenbau,Talstraße 52,95089,Erlenhausen,DE,Sandra Novak,einkauf@haas-praezisionstechnik.example,"14 Tage 2 % Skonto, 30 Tage netto",18,,90000,false
+10044,Wagenknecht Schaltanlagenbau GmbH,cabinet_builder,Schaltanlagenbau,Bahnhofstraße 43,89973,Neufeldfeld,DE,Katrin Lindner,katrin.lindner@wagenknecht-schaltanlagenbau.example,"14 Tage 2 % Skonto, 30 Tage netto",10,,40000,false
+10045,Graf Sondermaschinen GmbH & Co. KG,machine_builder,Maschinenbau,Siedlerweg 102,46498,Weidenheim,DE,Gabriele Öztürk,gabriele.oeztuerk@graf-sondermaschinen.example,60 Tage netto,25,,65000,false
+10046,Schweißtechnik Lehmann,metal_workshop,Metallbau,Gewerbestraße 89,76071,Tanneningen,DE,Andreas Haller,andreas.haller@schweisstechnik-lehmann.example,30 Tage netto,0,,5000,false
+10047,Seidel Technischer Handel GmbH,wholesaler,Großhandel,Am Kanal 93,89697,Oberfeldhausen,DE,Christian Günther,christian.guenther@seidel-technischer.example,"10 Tage 3 % Skonto, 45 Tage netto",,PL-10047,250000,false
+10048,Kuhn Steuerungstechnik GmbH,cabinet_builder,Schaltanlagenbau,Schmiedgasse 120,79707,Obererlenau,DE,Kerstin Demir,kerstin.demir@kuhn-steuerungstechnik.example,30 Tage netto,15,,45000,false
+10049,Schweißtechnik Gerlach,metal_workshop,Metallbau,Industriestraße 127,91489,Obererleningen,DE,Petra Maurer,petra.maurer@schweisstechnik-gerlach.example,Sofort ohne Abzug,0,,15000,false
+10050,Schlosserei Fuchs,metal_workshop,Metallbau,Industriestraße 133,42805,Feldstetten,DE,Tobias Weiß,tobias.weiss@schlosserei-fuchs.example,Sofort ohne Abzug,0,,20000,false

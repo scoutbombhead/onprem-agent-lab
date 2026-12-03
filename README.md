@@ -213,7 +213,8 @@ onprem-agent-lab/
 │   └── kessler/          spec, data generators, data, evaluation sets
 ├── platform/             the RAG + agent system (company-agnostic)
 ├── docker/               shared services: ERP, Keycloak, model server, vector DB
-└── docs/                 project context, decision log, dev log, licences
+├── infra/                development VM bootstrap (cloud-init) and checks
+└── docs/                 project context, decision log, dev log, licences, dev VM guide
 ```
 
 ## Limitations and honest notes

@@ -5,6 +5,63 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Dev VM running
+
+- `aws.ps1 up` launched the m7i-flex.large in eu-central-1 (Canonical Ubuntu 24.04 image dated
+  2026-12-03). SSH answered within ~15 s of "running"; cloud-init finished cleanly a few minutes later.
+- The cloud-init key copy works on AWS: `dev` logs in with the laptop key on the first try.
+- `check.sh`: 15/15 ok. Refused as intended: root with key, `ubuntu` with key, `dev` with password.
+- Versions: Ubuntu 24.04.5 LTS, Docker 29.10.1, Docker Compose v5.8.1, Python 3.12.3.
+
+## 2026-12-03 · AWS VM script
+
+- Wrote `infra/dev-vm/aws.ps1` (Windows PowerShell 5.1 compatible): plan, up, start, stop,
+  status, destroy. Launches with IMDSv2 required, 30 GB gp3, tags `project=onprem-agent-lab`,
+  latest Canonical Ubuntu 24.04 AMI from the public SSM parameter.
+- Manages a marked `onprem-dev` block in `~/.ssh/config` and updates the IP on every start;
+  `HostKeyAlias` avoids host-key warnings when the IP changes. Written without a byte-order
+  mark (OpenSSH on Windows rejects one).
+- PowerShell 5.1 mangles embedded double quotes when passing JSON to native programs, so all
+  complex CLI arguments use the AWS shorthand syntax instead of JSON.
+- Tested: `status` and `plan` against the real account (dry run confirms the free plan allows
+  m7i-flex.large); SSH config add/update/remove against a temp file. `up` not yet run.
+
+## 2026-12-03 · AWS CLI user
+
+- Created IAM user `onprem-dev` (EC2 full access, `aws login` access, read-only Ubuntu AMI
+  parameters; no IAM rights). CLI profile `onprem-dev`, region eu-central-1.
+- What failed: the first two `aws login` attempts stored **root** credentials in the profile,
+  because the sign-in page was completed as root (an existing root browser session the first
+  time). Fix: `aws logout --profile onprem-dev`, then `aws login --remote` in a private window,
+  choosing "IAM user" with the account ID.
+- Verified: profile reports `user/onprem-dev`; EC2 and SSM reads work; IAM calls are denied.
+
+## 2026-12-03 · Dev VM: price research and AWS free plan
+
+- Compared dev VM options (Dec 2026, incl. 19% VAT): Hetzner CX43 (8 vCPU/16 GB) ≈ €19.60/mo
+  hourly, no contract; Hetzner CPX42 €70.20/mo (also shared, newer CPUs); Contabo Cloud VPS 8
+  (24 GB) €13.55/mo on a 24-month term; Netcup VPS 2000 (16 GB) €30.96/mo on a 12-month term;
+  Oracle free tier reportedly cut to 2 OCPU/12 GB Arm. All providers raised prices in 2026.
+- Decision: use the remaining AWS free-plan credits (EC2 m7i-flex.large, 8 GB, Frankfurt) for
+  step 3, then move to Hetzner CX43.
+- Adapted cloud-init for AWS: the key lands with user `ubuntu`, and root's copy has a
+  "Please login as ubuntu" command prefix that would have locked out `dev`. The key copy now
+  takes the first non-empty key file and strips option prefixes (tested on both line formats
+  locally; not yet on a real instance).
+- Added AWS steps to `docs/dev-vm.md`: imported key pair, SSH-only security group, user data,
+  budget alert, stop after each session (new public IP on every start).
+
+## 2026-12-03 · Dev VM setup prepared
+
+- Wrote `infra/dev-vm/cloud-init.yaml`: user `dev`, key-only SSH, no root login, ufw (SSH only),
+  Docker Engine + Compose from Docker's repo, fail2ban, 4 GB swap, Docker log rotation.
+- Wrote `infra/dev-vm/check.sh` (15 checks, prints versions) and the guide `docs/dev-vm.md`.
+- Learned/documented: Docker bypasses ufw for published ports, so Compose ports bind to
+  127.0.0.1 and the provider firewall allows only SSH. `check.sh` fails on any `0.0.0.0` port.
+- Found the repo had no `.gitignore` despite the "`.env` is git-ignored" rule; added one.
+- Not yet tested: the cloud-init file has not run on a real server (no YAML validator on
+  the laptop). First boot is the test; results go here.
+
 ## 2026-12-03 · Kessler step 2: customers
 
 - Wrote `simulations/kessler/generator/customers.py` (stdlib only, SEED=42); reads `articles.csv`.

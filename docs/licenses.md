@@ -16,6 +16,17 @@ at the source before adding; record the pinned version once it is in use.
 | --- | --- | --- | --- | --- |
 | Odoo Community | not yet pinned | LGPL-3.0 | ERP stand-in (Docker) | Chosen 2026-12-02; Enterprise edition is proprietary and not used |
 
+## Development infrastructure (not shipped)
+
+Used only on the development VM (`infra/dev-vm/`); not part of the delivered system.
+
+| Component | Licence | Notes |
+| --- | --- | --- |
+| Ubuntu 24.04 LTS | Mostly free software licences (GPL and others) | Dev VM operating system |
+| Docker Engine (docker-ce) | Apache-2.0 | Installed from Docker's apt repository |
+| Docker Compose plugin | Apache-2.0 | |
+| fail2ban | GPL-2.0 | Blocks repeated failed SSH logins |
+
 ## Candidates (not yet used)
 
 Listed so licence questions are visible before a choice is made. Move a row to

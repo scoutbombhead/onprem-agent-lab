@@ -16,7 +16,8 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
 - `platform/`: the RAG + agent system. **Company-agnostic**: never hardcode a
   company's names, folders, groups or ERP details; read them from config.
 - `docker/`: shared services (ERP, Keycloak, models, vector DB).
-- `docs/`: project context, roadmap, design decisions.
+- `infra/`: development infrastructure (dev VM bootstrap and checks).
+- `docs/`: project context, roadmap, design decisions, dev VM guide.
 
 ## Current simulations
 
@@ -58,6 +59,12 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
 - The LLM is reached through an OpenAI-compatible API configured in `.env`
   (hosted API for development, vLLM on a rented GPU for eval runs).
 - Secrets only in `.env` (git-ignored). Services are never exposed publicly; use SSH tunnels.
+- VM setup: `docs/dev-vm.md` (cloud-init in `infra/dev-vm/`, check with `infra/dev-vm/check.sh`).
+  Currently AWS free plan (EC2, 8 GB, credits only, never upgrade); later Hetzner CX43 (16 GB).
+  AWS VM lifecycle: `infra/dev-vm/aws.ps1 plan|up|start|stop|status|destroy` (profile `onprem-dev`,
+  IAM user, never root). Show `plan` output and get approval before `up` or `destroy`.
+- In Compose files, always bind published ports to localhost (`"127.0.0.1:8069:8069"`):
+  Docker bypasses the VM's ufw firewall for published ports.
 
 ## How to work with Saud
 

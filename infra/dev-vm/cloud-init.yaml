@@ -1,0 +1,102 @@
+#cloud-config
+# Bootstrap for the onprem-agent-lab development VM (Ubuntu 24.04 LTS).
+# Paste this into the provider's "cloud config" (Hetzner) or "User data" (AWS
+# EC2) field when creating the server. Guide: docs/dev-vm.md
+#
+# What it does:
+#   - creates a user "dev" (sudo, docker) that logs in with the SSH key you
+#     selected when creating the server
+#   - SSH: key login only, no root login, no passwords
+#   - firewall (ufw): only SSH inbound
+#   - installs Docker Engine + Compose plugin from Docker's official repository
+#   - fail2ban, 4 GB swap, Docker log rotation, git, Python 3.12 venv tools
+#
+# Note: Docker writes its own iptables rules and bypasses ufw for published
+# ports. Compose files in this repo therefore bind ports to 127.0.0.1, and the
+# provider's cloud firewall (outside the VM) should also allow only SSH.
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - ufw
+  - fail2ban
+  - python3-venv
+  - python3-pip
+  - htop
+  - tmux
+  - jq
+
+users:
+  - name: dev
+    shell: /bin/bash
+    groups: [sudo]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    permissions: "0644"
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PubkeyAuthentication yes
+      AllowUsers dev
+      X11Forwarding no
+      # Needed for SSH tunnels to services on the VM.
+      AllowTcpForwarding local
+  - path: /etc/docker/daemon.json
+    permissions: "0644"
+    content: |
+      {
+        "log-driver": "json-file",
+        "log-opts": { "max-size": "10m", "max-file": "3" }
+      }
+
+runcmd:
+  # SSH key: reuse the key the provider installed. Hetzner puts it in root's
+  # file; AWS puts it in /home/ubuntu (if that user exists) and in root's file
+  # behind a 'command="Please login as ubuntu..."' prefix. Take the first file
+  # that has keys and keep only the key itself, dropping any option prefix.
+  - install -d -m 700 -o dev -g dev /home/dev/.ssh
+  - |
+    for f in /home/ubuntu/.ssh/authorized_keys /root/.ssh/authorized_keys; do
+      if [ -s "$f" ]; then
+        grep -oE '(ssh-(ed25519|rsa)|ecdsa-sha2-nistp[0-9]+|sk-[a-z0-9@.-]+) .*' "$f" > /home/dev/.ssh/authorized_keys
+        break
+      fi
+    done
+  - chown dev:dev /home/dev/.ssh/authorized_keys
+  - chmod 600 /home/dev/.ssh/authorized_keys
+
+  # Docker Engine + Compose plugin from Docker's official apt repository.
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+  - chmod a+r /etc/apt/keyrings/docker.asc
+  - echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list
+  - apt-get update
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - usermod -aG docker dev
+  - systemctl enable --now docker
+
+  # Firewall: deny all inbound except SSH.
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow OpenSSH
+  - ufw --force enable
+
+  # 4 GB swap as a safety margin for memory spikes.
+  - fallocate -l 4G /swapfile
+  - chmod 600 /swapfile
+  - mkswap /swapfile
+  - swapon /swapfile
+  - echo "/swapfile none swap sw 0 0" >> /etc/fstab
+
+  - systemctl enable --now fail2ban
+  - systemctl restart ssh
+
+final_message: "onprem-agent-lab dev VM ready after $UPTIME seconds"

@@ -264,6 +264,8 @@ Rules:
 - [x] Kessler build step 1: `catalogue.py` → `articles.csv` (292 articles) + `eval/catalogue_truth.json` (2026-12-03)
 - [x] Kessler build step 2: `customers.py` → `customers.csv`, `delivery_addresses.csv`, `crossref.csv`, `pricelists.csv` + `eval/customers_truth.json` (2026-12-03)
 - [ ] Check fictional company names against the Handelsregister before wider publication
+- [x] Dev VM setup prepared: `infra/dev-vm/cloud-init.yaml`, `check.sh`, guide `docs/dev-vm.md` (2026-12-03)
+- [x] Dev VM created on the AWS free plan with `aws.ps1 up`; `check.sh` 15/15 passing (2026-12-03)
 - [ ] Kessler build step 3: ERP in Docker + import script
 - [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
 - [ ] Phase 1 platform work
@@ -300,4 +302,9 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Synthetic email domains use the reserved `.example` TLD | No generated address can ever reach a real person |
 | 2026-12-03 | Price rules: wholesalers → net price list (fallback: list tier price, no discount); others → tier price × (1 − customer discount); turned parts → own price, no discount | Fixed now so orders (step 5) and the agent's price check use the same rule |
 | 2026-12-03 | Generator asserts no accidental look-alike company names | Otherwise the ground truth would miss confusable pairs |
+| 2026-12-03 | Dev VM: Hetzner Cloud (Germany), Ubuntu 24.04, 16 GB, configured by cloud-init from the repo | EU location; Ubuntu 24.04 ships Python 3.12; VM is disposable and rebuilt in minutes |
+| 2026-12-03 | Revised: start on the AWS free plan (EC2 m7i-flex.large, 8 GB, Frankfurt) paid by remaining credits; move to Hetzner CX43 (≈ €19.60/mo incl. VAT, no contract) when the free plan ends or Phase 1 needs 16 GB; never upgrade the AWS account | Price research Dec 2026: CX43 best no-contract value; Contabo cheaper but 24-month lock-in and slower CPUs; Netcup 12-month contracts; free credits cover step 3 at no cost |
+| 2026-12-03 | Compose ports bound to 127.0.0.1, plus a provider cloud firewall allowing only SSH | Docker bypasses ufw for published ports; two independent layers keep services private |
+| 2026-12-03 | Separate GitHub SSH key on the VM, no agent forwarding | A compromised VM exposes one revocable key only |
+| 2026-12-03 | AWS CLI work runs as IAM user `onprem-dev` (AmazonEC2FullAccess, SignInLocalDevelopmentAccess, inline read of Canonical Ubuntu SSM parameters) via `aws login` short-lived credentials, profile `onprem-dev`, region eu-central-1; root only for billing and account settings | Least privilege: no IAM rights, so the user cannot escalate; no long-lived access keys on disk |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

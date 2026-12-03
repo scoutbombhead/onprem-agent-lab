@@ -288,4 +288,5 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-02 | Repo licence Apache-2.0; `docs/licenses.md` for dependencies; `docs/devlog.md` | Portfolio-ready, client legal questions, write-ups |
 | 2026-12-02 | README.md is the public portfolio page | Audience: potential clients and recruiters |
 | 2026-12-03 | README states planned features as planned, with a "built so far" note; a capability moves to present tense only once built and measured | The repo link is shown to recruiters and in interviews; claims must survive a demo request |
+| 2026-12-03 | README is technical only: no target market, sales pitch or market statistics | A portfolio repo that pitches its audience reads as desperate; let the work speak. Positioning stays in this file |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

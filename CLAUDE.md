@@ -69,4 +69,7 @@ and the basis of a freelance offer: "on-premise RAG + agents, delivered as a pac
   `docs/devlog.md` (what was done, what failed, what the numbers showed).
 - `README.md` is Saud's public portfolio page for clients and recruiters. When a step
   is finished, update its Status and Results sections. Claim only what is built and
-  measured; no invented numbers.
+  measured; no invented numbers. Keep it technical: describe what the project does,
+  never who it is for or what is being sold (no target market, no "Mittelstand",
+  no pilot or sales pitch, no market statistics). Business positioning stays in
+  `docs/project-context.md`.

@@ -5,6 +5,14 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · README made technical-only
+
+- Removed target-market framing from the README: no "German mid-sized companies",
+  no German summary, no market statistics, no pilot invitation.
+- "Why this project" became "The problem": the technical gaps around an on-premise model.
+- Design principles now name the technical risk each one addresses.
+- Kept "German" only where it describes the test data (German-language documents).
+
 ## 2026-12-03 · README review and repo housekeeping
 
 - Reviewed the public README as a recruiter or client would read it.

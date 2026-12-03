@@ -5,6 +5,35 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Kessler step 3b: ERP import
+
+- `simulations/kessler/erp/import_odoo.py` (stdlib only) talks to Odoo's JSON-2 API with an API key
+  that `docker/erp/create_api_key.sh` writes straight into `.env` (never printed).
+- Sets up the company (EUR, German SKR03 chart, 19%/7% VAT), 4-decimal prices, 5-decimal weights,
+  pack units VE 100/VE 500, six German payment terms with Skonto, custom fields and the custom model
+  `x_customer_part`.
+- Full run: 292 products, 1,435,927 pieces of stock, 584 tier rules, 8 wholesaler pricelists with
+  732 net prices, 6 discount pricelists, 50 customers with contacts, 2 delivery addresses,
+  224 customer part numbers. 22 s, 436 API calls.
+- Checks: all counts match the CSVs; prices on real draft quotations (1/10/50 sales units, deleted
+  afterwards) match the generator's rules 798/798. A second run creates nothing (idempotent).
+- Sample run first (37 articles, 8 customers, 126/126 prices) worked on the first try; the field probe
+  beforehand found that "Stock Weight" also needs more decimals (0.00291 kg per piece).
+
+## 2026-12-03 · Kessler step 3a: Odoo running
+
+- `docker/erp/compose.yaml`: Odoo 19.0-20261123 + Postgres 17.12; DB name and secrets from `.env`
+  (generated on the VM, never printed); `--no-database-list`; port `127.0.0.1:8069` only.
+- Database `kessler` created in 43 s with sale_management + stock (+ sale_stock), German loaded,
+  no demo data (Odoo 19 default). Admin password set from `.env`.
+- Verified: login page reachable from the laptop through the SSH tunnel (HTTP 200); port 8069
+  not reachable on the public IP.
+- Learned: the Odoo image's entrypoint adds the DB connection arguments, so one-off commands need
+  `docker compose run`, not `exec`; and it waits for the DB even for `--help`.
+- Odoo 19 findings for the import mapping: no UoM categories (packs are relative UoMs),
+  no `product.packaging`, no customer product codes in Community, price precision 2 digits,
+  `credit_limit` exists but no blocking sales warning.
+
 ## 2026-12-03 · Dev VM running
 
 - `aws.ps1 up` launched the m7i-flex.large in eu-central-1 (Canonical Ubuntu 24.04 image dated

@@ -14,7 +14,8 @@ at the source before adding; record the pinned version once it is in use.
 
 | Component | Version | Licence | Used for | Notes |
 | --- | --- | --- | --- | --- |
-| Odoo Community | not yet pinned | LGPL-3.0 | ERP stand-in (Docker) | Chosen 2026-12-02; Enterprise edition is proprietary and not used |
+| Odoo Community | Docker `odoo:19.0-20261123` | LGPL-3.0 | ERP stand-in (`docker/erp/`) | Enterprise edition is proprietary and not used |
+| PostgreSQL | Docker `postgres:17.12` | PostgreSQL Licence | Odoo's database | |
 
 ## Development infrastructure (not shipped)
 

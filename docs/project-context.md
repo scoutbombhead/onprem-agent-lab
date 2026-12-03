@@ -266,7 +266,8 @@ Rules:
 - [ ] Check fictional company names against the Handelsregister before wider publication
 - [x] Dev VM setup prepared: `infra/dev-vm/cloud-init.yaml`, `check.sh`, guide `docs/dev-vm.md` (2026-12-03)
 - [x] Dev VM created on the AWS free plan with `aws.ps1 up`; `check.sh` 15/15 passing (2026-12-03)
-- [ ] Kessler build step 3: ERP in Docker + import script
+- [x] Kessler build step 3a: Odoo 19 + Postgres 17 in Docker on the dev VM (`docker/erp/`), database `kessler` with sales + inventory, German (2026-12-03)
+- [x] Kessler build step 3b: `simulations/kessler/erp/import_odoo.py` imports 292 articles, stock, tier/discount/net pricelists, 50 customers, 224 customer part numbers via the JSON-2 API; idempotent; built-in checks incl. 798/798 prices on draft quotations (2026-12-03)
 - [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
 - [ ] Phase 1 platform work
 
@@ -307,4 +308,8 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Compose ports bound to 127.0.0.1, plus a provider cloud firewall allowing only SSH | Docker bypasses ufw for published ports; two independent layers keep services private |
 | 2026-12-03 | Separate GitHub SSH key on the VM, no agent forwarding | A compromised VM exposes one revocable key only |
 | 2026-12-03 | AWS CLI work runs as IAM user `onprem-dev` (AmazonEC2FullAccess, SignInLocalDevelopmentAccess, inline read of Canonical Ubuntu SSM parameters) via `aws login` short-lived credentials, profile `onprem-dev`, region eu-central-1; root only for billing and account settings | Least privilege: no IAM rights, so the user cannot escalate; no long-lived access keys on disk |
+| 2026-12-03 | ERP: Odoo 19.0 (dated tag 19.0-20261123), not 20.0; Postgres 17.12; no demo data; web database manager disabled; port bound to 127.0.0.1 | 19 has a year of fixes and the JSON-2 API; 20.0 is weeks old; pinned dated tags reproduce exactly |
+| 2026-12-03 | Odoo import mapping: prices per piece (4 decimals) with packs as relative UoMs; tiers in one base pricelist; one pricelist per customer discount level based on it (turned parts excluded); wholesaler pricelists with fixed net prices falling back to tiers; customer part numbers in custom model `x_customer_part`; `x_replaced_by` + `sale_ok=False` for discontinued; `x_credit_hold` + sales warning | Odoo 19 Community has no UoM categories, packagings or customer product codes; pricing stays in standard pricelists so quotations compute it natively (P1) |
+| 2026-12-03 | Import via JSON-2 API with a 90-day API key for admin, created by `docker/erp/create_api_key.sh` straight into `.env`; German SKR03 chart, EUR | Key never printed; stdlib-only script reruns safely; German taxes make drafts realistic |
+| 2026-12-03 | Turned parts keep the 10/50-unit tier discounts (catalogue lists tier prices for them), but get no customer discount | Catalogue tier columns are the source; truth text says "list price", noted as an open detail |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

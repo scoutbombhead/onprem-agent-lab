@@ -14,12 +14,13 @@ It is tested against **simulated companies**: fictional firms with realistic doc
 an ERP system and a messy order inbox, all generated synthetically, so every result can be measured
 and the whole project can be public.
 
-> **Current status (Dec 2026):** design is complete; synthetic data generation has started.
+> **Current status (Dec 2026):** design is complete; synthetic data and the ERP are in place.
 > **Built so far:** architecture and design principles, a full specification of the first
-> simulated company, and its data generators for the product catalogue (292 articles) and
+> simulated company, its data generators for the product catalogue (292 articles) and
 > customers (50, with part-number cross-references and price lists), each with ground truth and
-> reproducible from a fixed seed.
-> **Next:** the ERP in Docker with this data imported, then document ingestion and retrieval.
+> reproducible from a fixed seed, and an Odoo 19 ERP in Docker with all of this data imported
+> and checked.
+> **Next:** internal documents, then document ingestion and retrieval.
 > The features below describe the target system; measured results will appear in
 > [Results](#how-results-are-measured) as each part is built.
 
@@ -154,7 +155,7 @@ A fictional industrial-fastener maker with 140 employees, built as a complete te
 | **Documents** | ~60 internal documents in German across six departments with different access rights |
 | **Users** | 10 test users from managing director to intern, covering every permission case |
 | **Order inbox** | 100 orders: 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** |
-| **ERP** | Odoo, loaded with the catalogue, customers and prices |
+| **ERP** ✅ | Odoo 19 Community in Docker, loaded with the catalogue, stock, customers, price lists and customer part numbers by an idempotent import script that checks every price rule on real draft quotations ([compose](docker/erp/compose.yaml), [import](simulations/kessler/erp/import_odoo.py)) |
 
 All names, companies and data are invented. More simulated companies from other industries may follow.
 
@@ -199,7 +200,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue and customers done, ERP next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue, customers and ERP done; documents next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

@@ -1,0 +1,55 @@
+# ERP stand-in: Odoo Community + PostgreSQL.
+#
+# Company-agnostic: the database name comes from .env (ODOO_DB), and each
+# simulation loads its own data with its import script
+# (e.g. simulations/kessler/erp/import_odoo.py).
+#
+# Usage (on the dev VM, in this folder):
+#   cp .env.example .env   # then fill in the secrets; never commit .env
+#   docker compose up -d
+#   open http://localhost:8069 on the laptop through the SSH tunnel
+#
+# Port 8069 is bound to 127.0.0.1 only: Docker bypasses the VM firewall for
+# published ports, so never change this to "8069:8069".
+
+name: erp
+
+services:
+  db:
+    image: postgres:17.12
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0-20261123
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD}
+    # One database per stack; the database manager in the web UI is disabled.
+    command:
+      - --database=${ODOO_DB:?set ODOO_DB in .env}
+      - --db-filter=^${ODOO_DB}$$
+      - --no-database-list
+    ports:
+      - "127.0.0.1:8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+
+volumes:
+  db-data:
+  odoo-data:

@@ -1,3 +1,6 @@
 # Keep LF line endings on every OS, so generated data is byte-identical
 # on Windows and on the Linux dev VM.
 * text=auto eol=lf
+
+# Emails keep their CRLF line endings (RFC 5322); store them byte for byte.
+*.eml -text

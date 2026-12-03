@@ -261,7 +261,7 @@ Rules:
 - [x] Phase 0: simulated-company approach, Kessler chosen, spec written
 - [x] Repo created, spec saved to `simulations/kessler/spec.md`
 - [x] README reviewed for recruiters and clients; `LICENSE`, `docs/licenses.md`, `docs/devlog.md` added (2026-12-03)
-- [ ] Kessler build step 1: `catalogue.py` → `articles.csv`
+- [x] Kessler build step 1: `catalogue.py` → `articles.csv` (292 articles) + `eval/catalogue_truth.json` (2026-12-03)
 - [ ] Kessler build step 2: `customers.py` → `customers.csv`, `crossref.csv`
 - [ ] Kessler build step 3: ERP in Docker + import script
 - [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
@@ -289,4 +289,10 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-02 | README.md is the public portfolio page | Audience: potential clients and recruiters |
 | 2026-12-03 | README states planned features as planned, with a "built so far" note; a capability moves to present tense only once built and measured | The repo link is shown to recruiters and in interviews; claims must survive a demo request |
 | 2026-12-03 | README is technical only: no target market, sales pitch or market statistics | A portfolio repo that pitches its audience reads as desperate; let the work speak. Positioning stays in this file |
+| 2026-12-03 | Article numbers `KV-<family>-<size 2><length 3>-<finish>`; length omitted for parts without one | Spec's 2-digit length can't hold 100–120 mm |
+| 2026-12-03 | Catalogue weights from geometry, prices from weight × material rate; tier discounts 0/8/15% at 1/10/50 units in one code table | Data sheets and ERP stay consistent; price check reuses the same rule (P1) |
+| 2026-12-03 | DIN and ISO names treated as aliases of one article (ISO dimensions) | Spec simplification; real DIN 933/ISO 4017 differ slightly at M10/M12 |
+| 2026-12-03 | Discontinued articles: yellow-chromated (Cr VI) bolts replaced by blue-zinc successors | Realistic reason for discontinuation |
+| 2026-12-03 | EAN-13 with GS1 internal prefix 200 | Cannot collide with real products |
+| 2026-12-03 | Generators use the standard library only; `.gitattributes` forces LF | No new dependencies; output byte-identical on Windows and the Linux VM |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

@@ -1,0 +1,3 @@
+# Keep LF line endings on every OS, so generated data is byte-identical
+# on Windows and on the Linux dev VM.
+* text=auto eol=lf

@@ -5,6 +5,20 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Kessler step 1: product catalogue
+
+- Wrote `simulations/kessler/generator/catalogue.py` (stdlib only, SEED=42).
+- Output: 292 articles in `data/erp/articles.csv` (179 hex bolts, 12 nuts, 59 socket screws,
+  14 washers, 10 threaded rods, 10 anchors, 8 custom turned parts) and
+  `eval/catalogue_truth.json`.
+- Built-in cases: 6 discontinued articles with successors, 6 out of stock with lead times,
+  8 make-to-order parts, 79 look-alike pairs (lengths 5 mm apart), DIN/ISO and finish aliases.
+- Sanity check: geometry-based weights land close to real values (M8x30 hex bolt 1.67 kg/100,
+  M12 rod 0.75 kg/m); M8x30 8.8 zinc list price €9.80/100.
+- Two runs give identical checksums. Found that Python's CSV writer and git's `autocrlf`
+  would both introduce CRLF on Windows; fixed with `lineterminator="\n"` and `.gitattributes`.
+- Laptop has Python 3.14, not 3.12; the code avoids 3.13+ features.
+
 ## 2026-12-03 · README made technical-only
 
 - Removed target-market framing from the README: no "German mid-sized companies",

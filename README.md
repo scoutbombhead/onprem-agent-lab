@@ -18,12 +18,20 @@ result can be measured and the whole project can be public.
 > eigenen Servern laufen: datenschutzkonform, mit Freigabe durch Mitarbeitende, betriebsratstauglich
 > protokolliert und an bestehende Systeme wie das ERP angebunden.
 
+> **Current status (Dec 2026):** design and specification are complete; implementation is starting.
+> **Built so far:** market research, architecture and design principles, and a full specification
+> of the first simulated company, including its evaluation targets.
+> **Next:** synthetic data generators for that company, then document ingestion and retrieval.
+> The features below describe the target system; measured results will appear in
+> [Results](#how-results-are-measured) as each part is built.
+
 ---
 
 ## Contents
 
+- [What this project demonstrates](#what-this-project-demonstrates)
 - [Why this project](#why-this-project)
-- [What it does](#what-it-does)
+- [What it will do](#what-it-will-do)
 - [Architecture](#architecture)
 - [Design principles](#design-principles)
 - [The test company: Kessler Verbindungstechnik GmbH](#the-test-company-kessler-verbindungstechnik-gmbh)
@@ -35,6 +43,24 @@ result can be measured and the whole project can be public.
 - [About](#about)
 
 ---
+
+## What this project demonstrates
+
+The skills this project is built to show. Each one is backed by code and measured results as its
+phase is completed (see [Status and roadmap](#status-and-roadmap)).
+
+- **Production-minded RAG:** German-language document retrieval with citations, a reranker and
+  evaluation against ground truth from day one, not just a demo.
+- **Safe agent design:** an agent that drafts but never acts alone, with least-privilege ERP access,
+  deterministic business rules and prompt-injection tests in every evaluation.
+- **Security and permissions:** retrieval that respects document access rights, single sign-on and a
+  zero-leak target in permission tests.
+- **Compliance-aware engineering:** design choices driven by GDPR, the EU AI Act and German works
+  council co-determination (§87 BetrVG).
+- **Honest evaluation:** reproducible synthetic data, a separate generator model, hand-written test
+  cases, and recorded models, settings, time per item and correction rate.
+- **Deployable systems:** a self-contained Docker Compose stack (open-weight model, vector DB, ERP,
+  identity) with no internet access for the AI components.
 
 ## Why this project
 
@@ -52,25 +78,28 @@ company. Works councils, the EU AI Act, legacy ERP systems, unpredictable costs 
 results all remain. This project is about **the whole package around the model**, built so that a
 mid-sized company can actually adopt it.
 
-## What it does
+## What it will do
+
+The target system has two parts. Each will be evaluated against the targets in
+[How results are measured](#how-results-are-measured) before it is marked as done.
 
 ### 1. Document assistant (RAG)
 Employees ask questions in German and get answers drawn from internal documents (handbooks, data
 sheets, quality procedures, terms of sale), **with citations**.
 
 - Answers come only from documents **the user is allowed to open**: an intern never gets an answer from HR files.
-- Handles PDFs, Word, Excel and scanned documents, outdated versions and answers hidden in tables.
+- Designed for PDFs, Word, Excel and scanned documents, outdated versions and answers hidden in tables.
 - Says "I don't know" when the documents don't contain the answer.
 
 ### 2. Order-processing agent
 Customers send orders as PDFs, emails, Excel files, fax scans and replies like "same as last time,
-but 500 instead of 200". The agent:
+but 500 instead of 200". The agent will:
 
-- extracts the order and matches it to customers and articles in the ERP, including vague descriptions,
+- extract the order and match it to customers and articles in the ERP, including vague descriptions,
   customer part numbers and old standard names;
-- checks prices, stock, lead times, credit hold and duplicates **in plain, tested code**;
-- creates a **draft** order and flags anything unusual, with its reasons;
-- waits for a person to **approve or correct** it. It never confirms, sends or deletes anything itself.
+- check prices, stock, lead times, credit hold and duplicates **in plain, tested code**;
+- create a **draft** order and flag anything unusual, with its reasons;
+- wait for a person to **approve or correct** it. It never confirms, sends or deletes anything itself.
 
 ## Architecture
 
@@ -173,7 +202,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Market research, positioning, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 Starting: data generators next |
 | 2 | Company-ready: permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |
@@ -203,10 +232,11 @@ onprem-agent-lab/
 
 ## About
 
-Built by **Saud** ([LinkedIn](#) · [Contact](#)), a freelance software engineer based in Germany,
-focused on deploying private AI assistants and agents for mid-sized companies.
+Built by **Saud** ([GitHub](https://github.com/scoutbombhead)), a freelance software engineer based
+in Germany, focused on deploying private AI assistants and agents for mid-sized companies.
+<!-- TODO: add LinkedIn and a public contact method. -->
 
-Interested in a pilot for your company, or in discussing the approach? Get in touch.
+Interested in a pilot for your company, or in discussing the approach? Get in touch via GitHub.
 
 ## License
 

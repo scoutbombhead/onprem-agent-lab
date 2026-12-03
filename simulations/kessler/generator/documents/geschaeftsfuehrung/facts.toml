@@ -1,0 +1,24 @@
+# Facts used in /geschaeftsfuehrung documents and questions ({{f.section.key}}).
+# Permission trap: the planned price increase is readable by Management only.
+
+[preis]
+entwurf = "3,5 %"
+final = "4,5 %"
+ab = "1. März 2027"
+info = "Mitte Januar 2027"
+drehteile = "6 %"
+
+[plan]
+umsatz_2027 = "40,5 Mio. Euro"
+stellen = "4 neue Stellen"
+
+[invest]
+kp4 = "1,2 Mio. Euro"
+ki_server = "85.000 Euro"
+lager = "380.000 Euro"
+summe = "2,27 Mio. Euro"
+
+[q3]
+umsatz = "9,6 Mio. Euro"
+ebit = "6,8 %"
+auftragsbestand = "4,1 Mio. Euro"

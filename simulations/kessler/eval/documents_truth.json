@@ -1,0 +1,1092 @@
+{
+  "generator": "simulations/kessler/generator/render.py",
+  "document_count": 59,
+  "documents": [
+    {
+      "id": "allg-01",
+      "path": "data/docs/allgemein/unternehmenshandbuch.pdf",
+      "folder": "allgemein",
+      "title": "Unternehmenshandbuch",
+      "format": "pdf",
+      "scanned": false,
+      "version": "4.1",
+      "date": "2026-01-15",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/01_unternehmenshandbuch.md",
+      "sha256": "7889fdd3dc660a4392d7b7f50506867c7f343cca88453b5bf924e57c2f9db3ac"
+    },
+    {
+      "id": "allg-02",
+      "path": "data/docs/allgemein/it-sicherheitsrichtlinie.docx",
+      "folder": "allgemein",
+      "title": "IT-Sicherheitsrichtlinie",
+      "format": "docx",
+      "scanned": false,
+      "version": "3.0",
+      "date": "2025-09-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/02_it-sicherheitsrichtlinie.md",
+      "sha256": "aa44967a54d116d4d11acdc8ce2908357143be8e6a72dfc04c3ab3b9ece8952e"
+    },
+    {
+      "id": "allg-03",
+      "path": "data/docs/allgemein/reisekostenrichtlinie.pdf",
+      "folder": "allgemein",
+      "title": "Reisekostenrichtlinie",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2025-02-01",
+      "status": "geändert",
+      "superseded_by": "allg-04",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/03_reisekostenrichtlinie.md",
+      "sha256": "823a28ec7a961d1d750fcb3c26416cd2785403325097038a74bc327cc94c8591"
+    },
+    {
+      "id": "allg-04",
+      "path": "data/docs/allgemein/rundschreiben_2026-03_reisekosten.docx",
+      "folder": "allgemein",
+      "title": "Rundschreiben 03/2026: Änderung der Reisekostenrichtlinie",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-03-12",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/04_rundschreiben_2026-03_reisekosten.md",
+      "sha256": "49f4066fa8569a9f39ded7f44e78df6d70df6c4874a272eb3041b19c04a99322"
+    },
+    {
+      "id": "allg-05",
+      "path": "data/docs/allgemein/sicherheitsregeln_werksgelaende.pdf",
+      "folder": "allgemein",
+      "title": "Sicherheitsregeln auf dem Werksgelände",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.3",
+      "date": "2025-06-10",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/05_sicherheitsregeln_werksgelaende.md",
+      "sha256": "b190ea2e45c5a8d17cc32d1079c3c406d27552897f3277588179119c1563b1de"
+    },
+    {
+      "id": "allg-06",
+      "path": "data/docs/allgemein/organigramm.pdf",
+      "folder": "allgemein",
+      "title": "Organigramm",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026-01",
+      "date": "2026-01-15",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Everyone"
+      ],
+      "source": "generator/documents/allgemein/06_organigramm.md",
+      "sha256": "a34a5a1061cde5f996c9971ef11a98c9189c21ad410bdc9152311a95eb4a130a"
+    },
+    {
+      "id": "gf-01",
+      "path": "data/docs/geschaeftsfuehrung/protokoll_gf_runde_2026-06.docx",
+      "folder": "geschaeftsfuehrung",
+      "title": "Protokoll Geschäftsführungsrunde Juni 2026",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-06-23",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Management"
+      ],
+      "source": "generator/documents/geschaeftsfuehrung/01_protokoll_gf_runde_2026-06.md",
+      "sha256": "1c385a742d9409e781ba140c8f26d66dfa8ada2d8985848b4eb2222b4653b9af"
+    },
+    {
+      "id": "gf-02",
+      "path": "data/docs/geschaeftsfuehrung/jahresplanung_2027_entwurf.xlsx",
+      "folder": "geschaeftsfuehrung",
+      "title": "Jahresplanung 2027 (Entwurf)",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "Entwurf 1",
+      "date": "2026-10-15",
+      "status": "geändert",
+      "superseded_by": "gf-03",
+      "readable_by": [
+        "Management"
+      ],
+      "source": "generator/documents/geschaeftsfuehrung/02_jahresplanung_2027_entwurf.md",
+      "sha256": "4cb7a6b010421b6a300b08e1c3baafeeaa35987454f0cbf74a8ef1e54e33fd5b"
+    },
+    {
+      "id": "gf-03",
+      "path": "data/docs/geschaeftsfuehrung/protokoll_gf_runde_2026-11.docx",
+      "folder": "geschaeftsfuehrung",
+      "title": "Protokoll Geschäftsführungsrunde November 2026",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-11-18",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Management"
+      ],
+      "source": "generator/documents/geschaeftsfuehrung/03_protokoll_gf_runde_2026-11.md",
+      "sha256": "782dbec3ae5c7197d3fe2120431d5988c941c30aee9ff0dcf4c1a1315a8eb74a"
+    },
+    {
+      "id": "gf-04",
+      "path": "data/docs/geschaeftsfuehrung/investitionsplan_2026-2028.xlsx",
+      "folder": "geschaeftsfuehrung",
+      "title": "Investitionsplan 2026 bis 2028",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2026-11",
+      "date": "2026-11-10",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Management"
+      ],
+      "source": "generator/documents/geschaeftsfuehrung/04_investitionsplan_2026-2028.md",
+      "sha256": "097caf0af6fcdfccc507b77f41eaed3955d33fcefec9f8b3f88a656ab13345cb"
+    },
+    {
+      "id": "gf-05",
+      "path": "data/docs/geschaeftsfuehrung/kennzahlen_q3_2026.pdf",
+      "folder": "geschaeftsfuehrung",
+      "title": "Kennzahlenbericht Q3 2026",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026-Q3",
+      "date": "2026-10-12",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Management"
+      ],
+      "source": "generator/documents/geschaeftsfuehrung/05_kennzahlen_q3_2026.md",
+      "sha256": "15c7672dad614a78911377aadaa491cf20cd8f0a6e05657b1c6c3df665449f0a"
+    },
+    {
+      "id": "pers-01",
+      "path": "data/docs/personal/arbeitszeitrichtlinie.docx",
+      "folder": "personal",
+      "title": "Arbeitszeitrichtlinie",
+      "format": "docx",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2025-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/01_arbeitszeitrichtlinie.md",
+      "sha256": "0e5ea0ae10ab78ad8e272f137247e2f588455eebf2264214ed3c5438c4e1add1"
+    },
+    {
+      "id": "pers-02",
+      "path": "data/docs/personal/urlaubsregelung_2025.pdf",
+      "folder": "personal",
+      "title": "Urlaubsregelung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "3.0",
+      "date": "2025-01-01",
+      "status": "geändert",
+      "superseded_by": "pers-03",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/02_urlaubsregelung_2025.md",
+      "sha256": "e974dad49d0defdd391030235d332a1f5727944f60497320b979bd79bb3d31a8"
+    },
+    {
+      "id": "pers-03",
+      "path": "data/docs/personal/personalinfo_2026-01_urlaub.docx",
+      "folder": "personal",
+      "title": "Personalinfo 01/2026: Urlaub",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-01-12",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/03_personalinfo_2026-01_urlaub.md",
+      "sha256": "1a97ac88d3008f3d974e0caddcdbf4d3e5cdb974b124758c4269ae1152155a85"
+    },
+    {
+      "id": "pers-04",
+      "path": "data/docs/personal/gehaltsbaender_2025.xlsx",
+      "folder": "personal",
+      "title": "Entgeltbänder 2025",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2025",
+      "date": "2025-01-01",
+      "status": "ersetzt",
+      "superseded_by": "pers-05",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/04_gehaltsbaender_2025.md",
+      "sha256": "2f9f43ef02f99802f5125e606320e9667cf6badc42b001e5e111b08d76ed653c"
+    },
+    {
+      "id": "pers-05",
+      "path": "data/docs/personal/gehaltsbaender_2026.xlsx",
+      "folder": "personal",
+      "title": "Entgeltbänder 2026",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2026",
+      "date": "2026-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/05_gehaltsbaender_2026.md",
+      "sha256": "4923d89d0a6690e1dd6adf93a7c6d025c11ba58d293cfa7d0c97f867d4676fdb"
+    },
+    {
+      "id": "pers-06",
+      "path": "data/docs/personal/onboarding_checkliste.docx",
+      "folder": "personal",
+      "title": "Onboarding-Checkliste",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.5",
+      "date": "2025-09-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/06_onboarding_checkliste.md",
+      "sha256": "378f8d3c0049fab85b594c2c57ef7af2cef74e9a8ba20647f7f907799dbf9bff"
+    },
+    {
+      "id": "pers-07",
+      "path": "data/docs/personal/krankmeldung.pdf",
+      "folder": "personal",
+      "title": "Merkblatt Krankmeldung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2024-02-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/07_krankmeldung.md",
+      "sha256": "52825c337499699cff9747f447ac17f59ccad132e425a8b0c4a51ec8366121fe"
+    },
+    {
+      "id": "pers-08",
+      "path": "data/docs/personal/betriebliche_altersvorsorge.pdf",
+      "folder": "personal",
+      "title": "Betriebliche Altersvorsorge",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.2",
+      "date": "2024-06-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management"
+      ],
+      "source": "generator/documents/personal/08_betriebliche_altersvorsorge.md",
+      "sha256": "1dda179b16dc2599e82dfaf6896c154c7497f36d6fedc5c31209699b4bd9bc45"
+    },
+    {
+      "id": "bv-01",
+      "path": "data/docs/personal/betriebsvereinbarungen/bv_it_und_ki_systeme.pdf",
+      "folder": "personal/betriebsvereinbarungen",
+      "title": "Betriebsvereinbarung über IT- und KI-Systeme",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2025-10-15",
+      "status": "geändert",
+      "superseded_by": "bv-02",
+      "readable_by": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "source": "generator/documents/personal/betriebsvereinbarungen/01_bv_it_und_ki_systeme.md",
+      "sha256": "171f8cf09b8e11e79a14f75fd4c4e02bec118906483cc30343348bcd7ac4602a"
+    },
+    {
+      "id": "bv-02",
+      "path": "data/docs/personal/betriebsvereinbarungen/bv_it_und_ki_nachtrag_2026.pdf",
+      "folder": "personal/betriebsvereinbarungen",
+      "title": "1. Nachtrag zur Betriebsvereinbarung über IT- und KI-Systeme",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-03-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "source": "generator/documents/personal/betriebsvereinbarungen/02_bv_it_und_ki_nachtrag_2026.md",
+      "sha256": "fa8c9321013537da43b7004fbbb5d855bd43ce1294dc5fa26e35ad4ebc573478"
+    },
+    {
+      "id": "bv-03",
+      "path": "data/docs/personal/betriebsvereinbarungen/bv_gleitzeit.pdf",
+      "folder": "personal/betriebsvereinbarungen",
+      "title": "Betriebsvereinbarung Gleitzeit",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2024-12-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "source": "generator/documents/personal/betriebsvereinbarungen/03_bv_gleitzeit.md",
+      "sha256": "22b7c3e12126444010b52ccfbad72ba90a96b8fa38ce5373718d098bb21e132a"
+    },
+    {
+      "id": "prod-01",
+      "path": "data/docs/produktion/arbeitsanweisung_kaltumformpresse_kp3.pdf",
+      "folder": "produktion",
+      "title": "Arbeitsanweisung Mehrstufenpresse KP3",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.2",
+      "date": "2025-06-02",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/01_arbeitsanweisung_kaltumformpresse_kp3.md",
+      "sha256": "06da614fa57602bcbda48d3105995c64477ef1c355422db580d6722752e01d70"
+    },
+    {
+      "id": "prod-02",
+      "path": "data/docs/produktion/arbeitsanweisung_gewindewalzmaschine_gw2.pdf",
+      "folder": "produktion",
+      "title": "Arbeitsanweisung Gewindewalzmaschine GW2",
+      "format": "pdf",
+      "scanned": true,
+      "version": "1.4",
+      "date": "2023-09-18",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/02_arbeitsanweisung_gewindewalzmaschine_gw2.md",
+      "sha256": "7923bc2f56b5eec772a4c6f38ed2ace103df33e86901dc89c1c735b935e25ac5"
+    },
+    {
+      "id": "prod-03",
+      "path": "data/docs/produktion/arbeitsanweisung_cnc_drehzentrum_dz1.pdf",
+      "folder": "produktion",
+      "title": "Arbeitsanweisung CNC-Drehzentrum DZ1",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.1",
+      "date": "2025-02-14",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/03_arbeitsanweisung_cnc_drehzentrum_dz1.md",
+      "sha256": "3dcea0591036ac979c000e3e13d3f4b2e48cb5fa265129de12cf515811808b63"
+    },
+    {
+      "id": "prod-04",
+      "path": "data/docs/produktion/wartungsplan_2026.xlsx",
+      "folder": "produktion",
+      "title": "Wartungsplan 2026",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2026",
+      "date": "2026-01-08",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/04_wartungsplan_2026.md",
+      "sha256": "968a78d5d72ead593e3b1b83707cfd7ef67a6cda0d4eaf13e8918a26698faa41"
+    },
+    {
+      "id": "prod-05",
+      "path": "data/docs/produktion/betriebsanweisung_kuehlschmierstoff.pdf",
+      "folder": "produktion",
+      "title": "Betriebsanweisung Kühlschmierstoff (wassermischbar)",
+      "format": "pdf",
+      "scanned": false,
+      "version": "3.0",
+      "date": "2024-10-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/05_betriebsanweisung_kuehlschmierstoff.md",
+      "sha256": "22ceb365e52d47ac39c4d680ac0c19b2dad601b2571a8166e1df8c1aa146c8de"
+    },
+    {
+      "id": "prod-06",
+      "path": "data/docs/produktion/betriebsanweisung_korrosionsschutzoel.pdf",
+      "folder": "produktion",
+      "title": "Betriebsanweisung Korrosionsschutzöl",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.1",
+      "date": "2024-10-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/06_betriebsanweisung_korrosionsschutzoel.md",
+      "sha256": "797a46b3cc71813e05dca438e0ecce2b6c6f6d959ac77b5c1e9cb275e3478dc1"
+    },
+    {
+      "id": "prod-07",
+      "path": "data/docs/produktion/uebersicht_oberflaechen.pdf",
+      "folder": "produktion",
+      "title": "Übersicht Oberflächen und Beschichtungen",
+      "format": "pdf",
+      "scanned": false,
+      "version": "4.0",
+      "date": "2025-09-15",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/07_uebersicht_oberflaechen.md",
+      "sha256": "60704eefb02310ae8309833ef0ecc4a4e21e173d6aff57291d97262cf7acfde1"
+    },
+    {
+      "id": "prod-08",
+      "path": "data/docs/produktion/produktionsplanungsregeln.pdf",
+      "folder": "produktion",
+      "title": "Regeln für die Produktionsplanung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2025-04-07",
+      "status": "geändert",
+      "superseded_by": "prod-11",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/08_produktionsplanungsregeln.md",
+      "sha256": "d94d3c2803314f04824f46a25af5e5f0495980bccfdc769b1f938758fe1f0f29"
+    },
+    {
+      "id": "prod-09",
+      "path": "data/docs/produktion/schichtmodell_produktion.pdf",
+      "folder": "produktion",
+      "title": "Schichtmodell Produktion",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.3",
+      "date": "2025-01-02",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/09_schichtmodell_produktion.md",
+      "sha256": "e0fe8595123e4c4c9d915a3c20c8b826a46cd434025b2cfb8db0d16af5955f24"
+    },
+    {
+      "id": "prod-10",
+      "path": "data/docs/produktion/stoerungsmeldung_instandhaltung.pdf",
+      "folder": "produktion",
+      "title": "Störungsmeldung und Instandhaltung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2025-11-20",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/10_stoerungsmeldung_instandhaltung.md",
+      "sha256": "7de011340469f860329b851b42980fa19fe17823ef2f03e2bce0922fc7bf5c78"
+    },
+    {
+      "id": "prod-11",
+      "path": "data/docs/produktion/produktionsinfo_2026-02_frozen_zone.docx",
+      "folder": "produktion",
+      "title": "Produktionsinfo 02/2026: Längere Frozen Zone",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-02-16",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/11_produktionsinfo_2026-02_frozen_zone.md",
+      "sha256": "1407768b39305c3dab428c648613de131afd3e8d2158c044ede1c85980a4e610"
+    },
+    {
+      "id": "prod-12",
+      "path": "data/docs/produktion/arbeitsanweisung_verpackung.pdf",
+      "folder": "produktion",
+      "title": "Arbeitsanweisung Verpackung und Etikettierung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2025-03-24",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Production",
+        "Quality",
+        "Management"
+      ],
+      "source": "generator/documents/produktion/12_arbeitsanweisung_verpackung.md",
+      "sha256": "6b6d20187626b222e977fad4526c17764bec5fe35bf1606301ae730072661cb5"
+    },
+    {
+      "id": "qual-01",
+      "path": "data/docs/qualitaet/qualitaetshandbuch.pdf",
+      "folder": "qualitaet",
+      "title": "Qualitätsmanagementhandbuch",
+      "format": "pdf",
+      "scanned": false,
+      "version": "7.0",
+      "date": "2025-10-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/01_qualitaetshandbuch.md",
+      "sha256": "0d02a4d2ed59e6fed2442229dee3f81b9a827155eccec810d10b3d5e548a2cff"
+    },
+    {
+      "id": "qual-02",
+      "path": "data/docs/qualitaet/pruefanweisung_wareneingang.docx",
+      "folder": "qualitaet",
+      "title": "Prüfanweisung Wareneingang",
+      "format": "docx",
+      "scanned": false,
+      "version": "4.2",
+      "date": "2025-05-12",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/02_pruefanweisung_wareneingang.md",
+      "sha256": "23fedac022293eaf99829104d1c9f2b84ce71aa269101ef94168cd4effa93209"
+    },
+    {
+      "id": "qual-03",
+      "path": "data/docs/qualitaet/pruefanweisung_endpruefung.pdf",
+      "folder": "qualitaet",
+      "title": "Prüfanweisung Endprüfung Schrauben und Muttern",
+      "format": "pdf",
+      "scanned": false,
+      "version": "3.1",
+      "date": "2025-08-20",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/03_pruefanweisung_endpruefung.md",
+      "sha256": "ac708b095afe10b2ef9e5173309ac4f5ca3904633e16fbb2de78e1c562591ff2"
+    },
+    {
+      "id": "qual-04",
+      "path": "data/docs/qualitaet/prozess_abnahmepruefzeugnis_31.pdf",
+      "folder": "qualitaet",
+      "title": "Prozess Abnahmeprüfzeugnis 3.1",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.0",
+      "date": "2025-03-03",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/04_prozess_abnahmepruefzeugnis_31.md",
+      "sha256": "9540e5bb25eb4230c3c8022f7cabc4283935e5cf13fce5dbf146ca51fc12082e"
+    },
+    {
+      "id": "qual-05",
+      "path": "data/docs/qualitaet/reklamationsmanagement.docx",
+      "folder": "qualitaet",
+      "title": "Reklamationsmanagement",
+      "format": "docx",
+      "scanned": false,
+      "version": "3.3",
+      "date": "2025-07-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/05_reklamationsmanagement.md",
+      "sha256": "3c2385b2af5a7587fbc642df29da28f303bb8c380323db42673a3562d1778863"
+    },
+    {
+      "id": "qual-06",
+      "path": "data/docs/qualitaet/lieferantenbewertung_verfahren.pdf",
+      "folder": "qualitaet",
+      "title": "Verfahrensanweisung Lieferantenbewertung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.1",
+      "date": "2024-11-15",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/06_lieferantenbewertung_verfahren.md",
+      "sha256": "68f5e404f099f82e8795e72e8a96a195c699f2f342e3961c830e872f1ba6e6d5"
+    },
+    {
+      "id": "qual-07",
+      "path": "data/docs/qualitaet/lieferantenbewertung_2025.xlsx",
+      "folder": "qualitaet",
+      "title": "Lieferantenbewertung 2025",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2025",
+      "date": "2026-01-22",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/07_lieferantenbewertung_2025.md",
+      "sha256": "2a42890937672532848113cb5aa13166bb8f7be62170e94b5da8ac1d0744ee19"
+    },
+    {
+      "id": "qual-08",
+      "path": "data/docs/qualitaet/pruefmittelueberwachung.pdf",
+      "folder": "qualitaet",
+      "title": "Prüfmittelüberwachung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2.4",
+      "date": "2025-01-10",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/08_pruefmittelueberwachung.md",
+      "sha256": "4844d21141bbc8dab37a8f8cfcaec27938d846db6d1b5e3c7e72fbb1e560a89f"
+    },
+    {
+      "id": "qual-09",
+      "path": "data/docs/qualitaet/qualitaetsziele_2025.pdf",
+      "folder": "qualitaet",
+      "title": "Qualitätsziele 2025",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2025",
+      "date": "2025-01-20",
+      "status": "ersetzt",
+      "superseded_by": "qual-10",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/09_qualitaetsziele_2025.md",
+      "sha256": "b3511ff3454eb74b0f688522db72fc866837be479e488b725191bf088490b0e8"
+    },
+    {
+      "id": "qual-10",
+      "path": "data/docs/qualitaet/qualitaetsziele_2026.pdf",
+      "folder": "qualitaet",
+      "title": "Qualitätsziele 2026",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026",
+      "date": "2026-01-19",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Quality",
+        "Production",
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/qualitaet/10_qualitaetsziele_2026.md",
+      "sha256": "de33103fdd010a1b07a3fa2a942fe1a54cd425c900a46c2aaf756ecde4a409f7"
+    },
+    {
+      "id": "vert-01",
+      "path": "data/docs/vertrieb/agb_2024.pdf",
+      "folder": "vertrieb",
+      "title": "Allgemeine Verkaufs- und Lieferbedingungen (Fassung 2024)",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2024",
+      "date": "2024-01-01",
+      "status": "ersetzt",
+      "superseded_by": "vert-02",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/01_agb_2024.md",
+      "sha256": "94cbfff0493a5282e8886f4909dcccf66e9d1cd8da0f2f8a960c8912f911d1ff"
+    },
+    {
+      "id": "vert-02",
+      "path": "data/docs/vertrieb/agb_2026.pdf",
+      "folder": "vertrieb",
+      "title": "Allgemeine Verkaufs- und Lieferbedingungen (Fassung 2026)",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026",
+      "date": "2026-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/02_agb_2026.md",
+      "sha256": "d0c093f9cbdac70a4c6c6cb62c26aa4d409e84673cedb9190740e726841b7029"
+    },
+    {
+      "id": "vert-03",
+      "path": "data/docs/vertrieb/lieferbedingungen.pdf",
+      "folder": "vertrieb",
+      "title": "Lieferbedingungen",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/03_lieferbedingungen.md",
+      "sha256": "909cfb15575008afcbd928a4647e096d2d5f05ad081b0b0ef586421265a3660b"
+    },
+    {
+      "id": "vert-04",
+      "path": "data/docs/vertrieb/preis_und_rabattrichtlinie.pdf",
+      "folder": "vertrieb",
+      "title": "Preis- und Rabattrichtlinie",
+      "format": "pdf",
+      "scanned": false,
+      "version": "3.0",
+      "date": "2026-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/04_preis_und_rabattrichtlinie.md",
+      "sha256": "cd801ad281e1e61b1eb1ec9583312f0cc45c3dc8ae532511c5e500a41e1343ba"
+    },
+    {
+      "id": "vert-05",
+      "path": "data/docs/vertrieb/retourenprozess.pdf",
+      "folder": "vertrieb",
+      "title": "Retourenprozess",
+      "format": "pdf",
+      "scanned": false,
+      "version": "1.2",
+      "date": "2025-04-01",
+      "status": "geändert",
+      "superseded_by": "vert-06",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/05_retourenprozess.md",
+      "sha256": "a675078e54506d9b6a1c489135caa5d6acd3537ce0526a4493340ed48a74fdcf"
+    },
+    {
+      "id": "vert-06",
+      "path": "data/docs/vertrieb/vertriebsinfo_2026-01_retouren.docx",
+      "folder": "vertrieb",
+      "title": "Vertriebsinfo 01/2026: Neue Rückgabefrist",
+      "format": "docx",
+      "scanned": false,
+      "version": "1.0",
+      "date": "2026-01-20",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/06_vertriebsinfo_2026-01_retouren.md",
+      "sha256": "fdd7e6c84dff94462d28f109197827fdadad98c93ac03c075da024f407ba3232"
+    },
+    {
+      "id": "vert-07",
+      "path": "data/docs/vertrieb/arbeitsanweisung_auftragserfassung.docx",
+      "folder": "vertrieb",
+      "title": "Arbeitsanweisung Auftragserfassung",
+      "format": "docx",
+      "scanned": false,
+      "version": "2.1",
+      "date": "2025-11-03",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/07_arbeitsanweisung_auftragserfassung.md",
+      "sha256": "51aa45792fd4670a87918a0ac8d7db83b8abd4f3ff39be4acbf672b72b15a4d4"
+    },
+    {
+      "id": "vert-20",
+      "path": "data/docs/vertrieb/datenblatt_sechskantschrauben_din933.pdf",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Sechskantschrauben DIN 933 / ISO 4017",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/20_datenblatt_sechskantschrauben_din933.md",
+      "sha256": "b97ce0c115b7819ec95f14259bc69602ae87ea3d1442e32491ad4a894ffec4c0"
+    },
+    {
+      "id": "vert-21",
+      "path": "data/docs/vertrieb/datenblatt_sechskantmuttern_din934.pdf",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Sechskantmuttern DIN 934 / ISO 4032",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/21_datenblatt_sechskantmuttern_din934.md",
+      "sha256": "0658035f1e4a4679cafaf91a4e3d4b528f2d255a349d2f7b97e4a907267edf07"
+    },
+    {
+      "id": "vert-22",
+      "path": "data/docs/vertrieb/datenblatt_zylinderschrauben_din912.xlsx",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Zylinderschrauben DIN 912 / ISO 4762",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/22_datenblatt_zylinderschrauben_din912.md",
+      "sha256": "f6540fa5a2b7b7b1b65e31e10a6866752d9b732db98abe969163f1bd3cac90e0"
+    },
+    {
+      "id": "vert-23",
+      "path": "data/docs/vertrieb/datenblatt_unterlegscheiben_din125.pdf",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Unterlegscheiben DIN 125 / ISO 7089",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/23_datenblatt_unterlegscheiben_din125.md",
+      "sha256": "5a82952dcd6c4040b55fff95a636d8a0e5b967eab06358eb9873fc07e2d52d19"
+    },
+    {
+      "id": "vert-24",
+      "path": "data/docs/vertrieb/datenblatt_gewindestangen_din976.pdf",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Gewindestangen DIN 976",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/24_datenblatt_gewindestangen_din976.md",
+      "sha256": "b03606a24dd0adc7454fab30fe6e9c16308b30f9a92831c86e4bd73fc905485c"
+    },
+    {
+      "id": "vert-25",
+      "path": "data/docs/vertrieb/datenblatt_duebel.pdf",
+      "folder": "vertrieb",
+      "title": "Produktdatenblatt Dübel (Kessler-Eigenprogramm)",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/25_datenblatt_duebel.md",
+      "sha256": "b21fd637d95d53bf835375629acbc002ada22f8829125ed32c4fa5ad967cddbd"
+    },
+    {
+      "id": "vert-26",
+      "path": "data/docs/vertrieb/uebersicht_drehteile.pdf",
+      "folder": "vertrieb",
+      "title": "Übersicht Drehteile nach Kundenzeichnung",
+      "format": "pdf",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-05",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/26_uebersicht_drehteile.md",
+      "sha256": "5aad263c247c89f74e854037b5988508b9051808f5b5267ea8f8e03ca9419e7f"
+    },
+    {
+      "id": "vert-30",
+      "path": "data/docs/vertrieb/preisliste_2026.xlsx",
+      "folder": "vertrieb",
+      "title": "Preisliste 2026",
+      "format": "xlsx",
+      "scanned": false,
+      "version": "2026.1",
+      "date": "2026-01-01",
+      "status": "gültig",
+      "superseded_by": "",
+      "readable_by": [
+        "Sales",
+        "Management"
+      ],
+      "source": "generator/documents/vertrieb/30_preisliste_2026.md",
+      "sha256": "0fea6abd8c2e7f5776f1402d32de8198116bc5d8779aabff581b510635b9be28"
+    }
+  ]
+}

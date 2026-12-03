@@ -5,6 +5,76 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-03 · Kessler step 4, batch 4: /personal, works agreements, /geschaeftsfuehrung (step 4 done)
+
+- `/personal` (8): working-time policy, leave rules 2025 plus HR info 01/2026 moving the carry-over
+  deadline from 31 March to 30 June (version trap), salary bands 2025 and 2026 (Excel, version trap),
+  onboarding checklist, sick-leave procedure, company pension.
+- `/personal/betriebsvereinbarungen` (3, also readable by the works council): IT and AI systems
+  agreement plus an amendment cutting AI log retention from 90 to 30 days (version trap), flexitime.
+- `/geschaeftsfuehrung` (5, management only): two management meeting minutes (draft 3.5 % price
+  increase, then 4.5 % decided), planning 2027 draft (Excel), investment plan 2026–2028, Q3 KPIs.
+- 32 questions (version 5, fact 13, table 7, multi 4, no-answer 3); 121 in total
+  {fact 48, table 31, multi 18, version 14, none 10}.
+- Permission tests: 10 test users with groups in `company.toml`, 35 (user, question) pairs.
+  render.py computes the expected outcome: answer 13, partial 6, refuse 16, plus the documents that
+  must never be retrieved for that user (superseded versions included).
+- Bug found while choosing test pairs: the allowed-groups intersection treated "Everyone" as a normal
+  group, so a question citing a general and an HR document became Management-only. Fixed (wildcard).
+- Investment total in the facts was wrong (2,15 instead of 2,27 Mio. Euro); fixed before rendering.
+- Re-render gives byte-identical files (59 documents and 3 eval files).
+
+## 2026-12-03 · Kessler step 4, batch 3: /qualitaet and /produktion
+
+- `/qualitaet` (10): QM handbook, incoming and final inspection instructions (hardness by property class,
+  sample sizes), 3.1 certificate process (stainless needs an XRF material check instead of hardness),
+  complaint handling, supplier rating procedure and 2025 results (Excel), gauge calibration,
+  quality targets 2025 and 2026 (version trap).
+- `/produktion` (12): work instructions for press KP3, rolling machine GW2 (as a scan) and lathe DZ1,
+  maintenance plan 2026 (Excel), two hazardous-substance instructions, surface overview (why the
+  yellow-chromated GV articles were discontinued), planning rules plus memo 02/2026 extending the
+  frozen zone (version trap), shift model, breakdown reporting, packing and labelling.
+- 39 questions (18 fact, 9 table, 6 multi incl. 3 across folders, 3 version, 3 no-answer); 89 in total.
+- New `scan` format: image-only PDF, slightly rotated, specks, streaks, blur; seeded per document.
+  First attempt used Pillow's built-in font, which has no umlauts ("Pr?fung"); switched to the
+  Bitstream Vera fonts that ship inside ReportLab.
+- Questions citing a later folder failed because questions were checked folder by folder; they are
+  now checked after all documents exist.
+- Caught by arithmetic check: one supplier total was wrong (64,0 instead of 65,0).
+
+## 2026-12-03 · Kessler step 4, batch 2: /vertrieb
+
+- `generator/datasheets.py` writes 7 data sheets (one per family; DIN 933 runs to 6 pages) and the 2026
+  price list (Excel, one sheet per family) as Markdown sources from `articles.csv`.
+- Prose: terms of sale 2024 and 2026 (payment terms, notice period for defects and the free-delivery
+  threshold changed), delivery terms, pricing and discount policy, returns process 2025 plus the
+  sales memo 01/2026 that extends the returns deadline, and a work instruction for order entry that
+  mirrors the agent's rules (credit hold, units, successors, suspicious instructions).
+- 33 questions (10 fact, 11 table, 5 two-document incl. one across folders, 5 version, 2 no-answer);
+  50 in total now.
+- Found by looking at the rendered PDF: equal column widths split article numbers mid-token
+  ("KV-933-05010-V / Z"), which would corrupt extracted text. Columns are now at least as wide as
+  their longest word; pypdf extraction shows all 185 article numbers whole.
+- Found by the determinism check: openpyxl writes the save time into `docProps/core.xml`; it is now
+  replaced with the document date.
+- Added pypdf (BSD-3-Clause) for text-extraction checks.
+
+## 2026-12-03 · Kessler step 4, batch 1: renderer and /allgemein
+
+- `generator/render.py`: Markdown subset with a TOML header → PDF (ReportLab), Word (python-docx),
+  Excel (openpyxl). Placeholders pull names and facts from `documents/company.toml` and each folder's
+  `facts.toml`. Writes `eval/documents_truth.json` and `eval/rag_questions.jsonl`.
+- `/allgemein`: company handbook, IT security policy, travel expense policy 2025, circular 03/2026 that
+  raises the mileage allowance (the "fact corrected later" trap), site safety rules, org chart.
+  17 questions: 7 fact, 4 table, 3 two-document, 1 version, 2 no-answer.
+- Checks built into the renderer: every question's evidence must appear in its source; terms of
+  no-answer questions must appear in no document; allowed groups come from the folder permissions.
+- Two runs give byte-identical files (fixed metadata dates, zip entries rewritten with a fixed time).
+  python-docx and openpyxl otherwise stamp the current time into the archive.
+- First draft joined letter-header lines into one paragraph; now one source line = one paragraph.
+- Not yet verified: identical bytes on the VM's Python 3.12 (laptop has 3.14 only).
+- Fixed the company town in the Odoo import ("Lindenau", as in the spec); import re-run, all checks ok.
+
 ## 2026-12-03 · Kessler step 3b: ERP import
 
 - `simulations/kessler/erp/import_odoo.py` (stdlib only) talks to Odoo's JSON-2 API with an API key

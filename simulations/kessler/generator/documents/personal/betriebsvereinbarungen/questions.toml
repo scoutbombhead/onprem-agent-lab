@@ -1,0 +1,50 @@
+# RAG questions for /personal/betriebsvereinbarungen (HR, Management, works council).
+
+[[q]]
+id = "bv-q01"
+type = "version"
+question = "Wie lange speichert der KI-Assistent die Protokolle unserer Anfragen?"
+answer = "{{f.ki.speicher_neu}} seit dem {{f.ki.nachtrag_ab}} (1. Nachtrag zur Betriebsvereinbarung; vorher {{f.ki.speicher_alt}}). Die Protokolle enthalten eine pseudonymisierte Nutzerkennung."
+sources = ["bv-02"]
+superseded = ["bv-01"]
+evidence = ["nur noch **{{f.ki.speicher_neu}}** gespeichert"]
+
+[[q]]
+id = "bv-q02"
+type = "fact"
+question = "Wer kann herausfinden, welche Person hinter einer pseudonymisierten Kennung im KI-Protokoll steckt?"
+answer = "Nur die IT-Administration und ein Mitglied des Betriebsrats gemeinsam, und nur bei Verdacht auf Missbrauch oder einem Sicherheitsvorfall."
+sources = ["bv-01"]
+evidence = ["{{f.ki.zugriff}} möglich", "nur bei Verdacht auf Missbrauch"]
+
+[[q]]
+id = "bv-q03"
+type = "fact"
+question = "Darf die Firma mit dem KI-Assistenten auswerten, wie viele Anfragen ich persönlich stelle?"
+answer = "Nein. Auswertungen gibt es nur zusammengefasst für Gruppen von mindestens {{f.ki.min_gruppe}}; Auswertungen über einzelne Beschäftigte und Ranglisten sind ausgeschlossen."
+sources = ["bv-01"]
+evidence = ["Gruppen von mindestens {{f.ki.min_gruppe}}", "Auswertungen über einzelne Beschäftigte und Ranglisten sind ausgeschlossen"]
+
+[[q]]
+id = "bv-q04"
+type = "fact"
+question = "Wie viele Plus- und Minusstunden darf mein Gleitzeitkonto haben?"
+answer = "Höchstens {{f.gleitzeit.plus_max}} Guthaben und {{f.gleitzeit.minus_max}} Minus."
+sources = ["bv-03"]
+evidence = ["höchstens **{{f.gleitzeit.plus_max}}** Guthaben", "höchstens **{{f.gleitzeit.minus_max}}** Minus"]
+
+[[q]]
+id = "bv-q05"
+type = "fact"
+question = "Ab wann steht das Gleitzeitkonto auf Gelb?"
+answer = "Ab {{f.gleitzeit.gelb_ab}}; dann wird ein Plan zum Abbau vereinbart."
+sources = ["bv-03"]
+evidence = ["Ab {{f.gleitzeit.gelb_ab}} steht das Konto auf Gelb"]
+
+[[q]]
+id = "bv-q06"
+type = "multi"
+question = "Wann muss ich als Bürokraft montags anwesend sein, und wie viele ganze Gleittage darf ich im Jahr nehmen?"
+answer = "Kernzeit montags 9:00 bis 14:00 Uhr; bis zu zwölf ganze Gleittage im Jahr nach Absprache im Team."
+sources = ["pers-01", "bv-03"]
+evidence = ["montags bis donnerstags 9:00 bis 14:00 Uhr", "bis zu zwölfmal im Jahr"]

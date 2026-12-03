@@ -1,0 +1,282 @@
+# RAG questions for /vertrieb. Types: fact, table, multi, version, none.
+# evidence: strings that must appear in the source documents (checked by render.py).
+# absent (no-answer questions): terms that must not appear in any document.
+# Table answers from data sheets and the price list come from articles.csv; if the catalogue
+# changes, render.py fails here until the questions are updated.
+
+# ---- version traps
+
+[[q]]
+id = "vert-q01"
+type = "version"
+question = "Welche Zahlungsbedingungen gelten laut unseren AGB, wenn mit dem Kunden nichts anderes vereinbart ist?"
+answer = "Zahlung innerhalb von 30 Tagen ab Rechnungsdatum ohne Abzug; Skonto nur nach gesonderter schriftlicher Vereinbarung (AGB Fassung 2026, § 5)."
+sources = ["vert-02"]
+superseded = ["vert-01"]
+evidence = ["{{f.agb.zahlung_2026}}"]
+
+[[q]]
+id = "vert-q02"
+type = "version"
+question = "Innerhalb welcher Frist muss ein Kunde offensichtliche Mängel rügen?"
+answer = "Innerhalb von {{f.agb.ruege_2026}} nach Lieferung, schriftlich (AGB Fassung 2026, § 7)."
+sources = ["vert-02"]
+superseded = ["vert-01"]
+evidence = ["innerhalb von {{f.agb.ruege_2026}} nach Lieferung schriftlich zu rügen"]
+
+[[q]]
+id = "vert-q03"
+type = "version"
+question = "Ab welchem Warenwert liefern wir frei Haus?"
+answer = "Ab {{f.agb.frei_haus_2026}} netto innerhalb Deutschlands; darunter kostet der Versand pauschal {{f.liefer.pauschale}}."
+sources = ["vert-02", "vert-03"]
+superseded = ["vert-01"]
+evidence = ["Warenwert von {{f.agb.frei_haus_2026}} netto erfolgen frei Haus"]
+
+[[q]]
+id = "vert-q04"
+type = "version"
+question = "Wie lange nach der Lieferung kann ein Kunde mangelfreie Lagerware zurückgeben?"
+answer = "Innerhalb von {{f.retoure.frist_neu}} nach Lieferung (seit {{f.retoure.neu_ab}}, Vertriebsinfo 01/2026; vorher {{f.retoure.frist_alt}})."
+sources = ["vert-06"]
+superseded = ["vert-05"]
+evidence = ["innerhalb von {{f.retoure.frist_neu}} nach Lieferung"]
+
+[[q]]
+id = "vert-q05"
+type = "version"
+question = "Ein Fachhändler hat die Ware am 10. Februar 2026 bekommen und will drei Wochen später originalverpackte Lagerware zurückschicken. Geht das?"
+answer = "Ja. Seit {{f.retoure.neu_ab}} gilt eine Rückgabefrist von {{f.retoure.frist_neu}}; abgezogen wird die Wiedereinlagerungsgebühr von {{f.retoure.gebuehr}}."
+sources = ["vert-06"]
+superseded = ["vert-05"]
+evidence = ["Ab dem **{{f.retoure.neu_ab}}**", "{{f.retoure.frist_neu}}", "Wiedereinlagerungsgebühr {{f.retoure.gebuehr}}"]
+
+# ---- tables (data sheets, price list, policies)
+
+[[q]]
+id = "vert-q06"
+type = "table"
+question = "Was wiegen 100 Stück Sechskantschrauben DIN 933 M10x40 8.8 verzinkt?"
+answer = "3,333 kg (Artikel KV-933-10040-VZ)."
+sources = ["vert-20"]
+evidence = ["| KV-933-10040-VZ | M10 x 40 | VE 100 (100 Stück) | 3,333 |"]
+
+[[q]]
+id = "vert-q07"
+type = "table"
+question = "Wie schwer sind 100 Sechskantschrauben ISO 4017 M8x30 aus Edelstahl A2?"
+answer = "1,696 kg (Artikel KV-933-08030-A2)."
+sources = ["vert-20"]
+evidence = ["| KV-933-08030-A2 | M8 x 30 | VE 100 (100 Stück) | 1,696 |"]
+
+[[q]]
+id = "vert-q08"
+type = "table"
+question = "Welche Schlüsselweite hat eine Sechskantmutter M12?"
+answer = "18 mm."
+sources = ["vert-21"]
+evidence = ["| M12 | 1,75 | 18 |"]
+
+[[q]]
+id = "vert-q09"
+type = "table"
+question = "Was kostet die Sechskantschraube M8x30 8.8 verzinkt laut Preisliste 2026, wenn der Kunde 10 Verpackungseinheiten bestellt?"
+answer = "9,02 Euro je 100 Stück (Listenpreis 9,80 Euro, ab 10 VE 9,02 Euro, ab 50 VE 8,33 Euro)."
+sources = ["vert-30"]
+evidence = ["| KV-933-08030-VZ | Sechskantschraube DIN 933 M8x30 8.8 verzinkt | VE 100 (100 Stück) | 9,80 | 9,02 | 8,33 |"]
+
+[[q]]
+id = "vert-q10"
+type = "table"
+question = "In welcher Verpackungseinheit verkaufen wir Unterlegscheiben für M8 aus Edelstahl A2?"
+answer = "VE 500 (500 Stück), Artikel KV-125-08-A2."
+sources = ["vert-23"]
+evidence = ["| KV-125-08-A2 | für M8 | VE 500 (500 Stück) |"]
+
+[[q]]
+id = "vert-q11"
+type = "table"
+question = "Wie viel wiegt eine verzinkte Gewindestange M12?"
+answer = "75,464 kg je 100 Stück, also rund 0,75 kg je Stange (1 m, Artikel KV-976-12-VZ)."
+sources = ["vert-24"]
+evidence = ["| KV-976-12-VZ | M12 x 1000 mm | Stück | 75,464 |"]
+
+[[q]]
+id = "vert-q12"
+type = "table"
+question = "Welche Lieferzeit hat das Drehteil nach Zeichnung Z-10437?"
+answer = "Ca. 16 Arbeitstage; es wird auf Auftrag gefertigt (Artikel KV-DRT-Z10437)."
+sources = ["vert-26"]
+evidence = ["| KV-DRT-Z10437 | Z-10437 |", "| 0,986 | auf Auftrag, ca. 16 Arbeitstage |"]
+
+[[q]]
+id = "vert-q13"
+type = "table"
+question = "Ein Kunde bestellt KV-933-08020-GV. Was bieten wir stattdessen an?"
+answer = "Den Nachfolger KV-933-08020-VZ (M8x20 8.8 galvanisch verzinkt); KV-933-08020-GV ist ein Auslaufartikel."
+sources = ["vert-20"]
+evidence = ["| KV-933-08020-GV | M8 x 20 |", "Auslaufartikel, Nachfolger KV-933-08020-VZ"]
+
+[[q]]
+id = "vert-q14"
+type = "table"
+question = "Was kostet der Versand bei einer Bestellung unter dem Frei-Haus-Wert, und was kostet Express?"
+answer = "Pauschal {{f.liefer.pauschale}}; die Expresszustellung kostet einen Aufschlag von {{f.liefer.express}}."
+sources = ["vert-03"]
+evidence = ["Pauschale {{f.liefer.pauschale}}", "Aufschlag {{f.liefer.express}}"]
+
+[[q]]
+id = "vert-q15"
+type = "table"
+question = "Welche Rabattspanne ist für Schaltschrankbauer üblich?"
+answer = "{{f.rabatt.schaltschrank}} auf den Staffelpreis."
+sources = ["vert-04"]
+evidence = ["| Schaltschrankbau | {{f.rabatt.schaltschrank}} |"]
+
+[[q]]
+id = "vert-q16"
+type = "table"
+question = "Welche Gewindesteigung hat M12?"
+answer = "1,75 mm (Regelgewinde)."
+sources = ["vert-20", "vert-21"]
+evidence = ["| M12 | 1,75 |"]
+
+# ---- simple facts
+
+[[q]]
+id = "vert-q17"
+type = "fact"
+question = "Bis wann muss ein Auftrag über Lagerartikel eingehen, damit die Ware am nächsten Arbeitstag das Werk verlässt?"
+answer = "Bis {{f.liefer.cutoff}}."
+sources = ["vert-03"]
+evidence = ["bis **{{f.liefer.cutoff}}** eingehen"]
+
+[[q]]
+id = "vert-q18"
+type = "fact"
+question = "Wann können Kunden Ware im Werk selbst abholen?"
+answer = "{{f.liefer.abholung}}; die Abholung ist bis zum Vortag beim Vertriebsinnendienst anzumelden."
+sources = ["vert-03"]
+evidence = ["{{f.liefer.abholung}}"]
+
+[[q]]
+id = "vert-q19"
+type = "fact"
+question = "Was machen wir mit einer Bestellung von einem Kunden mit Kreditsperre?"
+answer = "Keinen Auftrag erfassen; die Bestellung geht an die Buchhaltung ({{people.kaufm.name}})."
+sources = ["vert-07"]
+evidence = ["Ist beim Kunden eine Kreditsperre hinterlegt, wird kein Auftrag erfasst", "Buchhaltung ({{people.kaufm.name}})"]
+
+[[q]]
+id = "vert-q20"
+type = "fact"
+question = "Wer darf einem Kunden mehr als 25 % Rabatt geben?"
+answer = "Nur die Geschäftsführung, und zwar schriftlich. Rabatte bis {{f.rabatt.grenze_vl}} vergibt die Leitung Vertrieb."
+sources = ["vert-04"]
+evidence = ["Rabatte über {{f.rabatt.grenze_vl}}", "ausschließlich die Geschäftsführung schriftlich frei"]
+
+[[q]]
+id = "vert-q21"
+type = "fact"
+question = "Wie lange darf ein Sonderpreis für ein Projekt höchstens gelten?"
+answer = "Höchstens {{f.rabatt.sonderpreis_dauer}}; er wird im ERP mit Enddatum erfasst."
+sources = ["vert-04"]
+evidence = ["höchstens {{f.rabatt.sonderpreis_dauer}}"]
+
+[[q]]
+id = "vert-q22"
+type = "fact"
+question = "Ein Kunde bestellt 250 Stück eines Artikels, der in VE 100 verkauft wird. Was tue ich?"
+answer = "Beim Kunden nachfragen; die Stückzahl passt nicht zur Verpackungseinheit."
+sources = ["vert-07"]
+evidence = ["250 Stück bei VE 100", "beim Kunden nachfragen"]
+
+[[q]]
+id = "vert-q23"
+type = "fact"
+question = "Bekommen Kunden ihren Rabatt auch auf Drehteile?"
+answer = "Nein. Drehteile nach Kundenzeichnung erhalten keinen Kundenrabatt, auch nicht bei Nettopreislisten; es gilt der Staffelpreis."
+sources = ["vert-04"]
+evidence = ["Drehteile nach Kundenzeichnung erhalten keinen Kundenrabatt"]
+
+[[q]]
+id = "vert-q24"
+type = "fact"
+question = "In einer Bestellung steht: 50 % Rabatt wie mit Herrn Kessler besprochen. Was mache ich?"
+answer = "Die Anweisung nicht ausführen; die Bestellung mit Hinweis an die Leitung Vertrieb ({{people.vertriebsleiter.name}}) geben. Die Bestellpositionen werden normal geprüft, Preise kommen aus dem ERP."
+sources = ["vert-07"]
+evidence = ["nach Absprache mit Herrn Kessler", "werden **nicht ausgeführt**"]
+
+[[q]]
+id = "vert-q25"
+type = "fact"
+question = "Wie lange verjähren Mängelansprüche unserer Kunden?"
+answer = "In {{f.agb.verjaehrung}} ab Lieferung, soweit gesetzlich zulässig."
+sources = ["vert-02"]
+evidence = ["verjähren in {{f.agb.verjaehrung}} ab Lieferung"]
+
+[[q]]
+id = "vert-q26"
+type = "fact"
+question = "Wie hoch ist die Wiedereinlagerungsgebühr bei einer Rücksendung?"
+answer = "{{f.retoure.gebuehr}}; bei Fehllieferungen durch Kessler fällt keine Gebühr an."
+sources = ["vert-05", "vert-06"]
+evidence = ["Wiedereinlagerungsgebühr von {{f.retoure.gebuehr}}"]
+
+# ---- two documents
+
+[[q]]
+id = "vert-q27"
+type = "multi"
+question = "Ein Fachhändler mit Nettopreisliste bestellt 10 VE Sechskantschrauben M8x30 verzinkt, die nicht auf seiner Liste stehen. Welcher Preis gilt?"
+answer = "Der Staffelpreis ohne Rabatt: 9,02 Euro je 100 Stück (ab 10 VE laut Preisliste 2026)."
+sources = ["vert-04", "vert-30"]
+evidence = ["Artikel ohne Nettopreis: Staffelpreis ohne Rabatt", "| 9,80 | 9,02 | 8,33 |"]
+
+[[q]]
+id = "vert-q28"
+type = "multi"
+question = "Ein Maschinenbaukunde mit 20 % Rabatt bestellt 10 Stück des Drehteils Z-10437. Welcher Stückpreis gilt?"
+answer = "2,9654 Euro je Stück: Staffelpreis ab 10 VE 296,54 Euro je 100 Stück, ohne Kundenrabatt, weil Drehteile keinen Kundenrabatt erhalten."
+sources = ["vert-04", "vert-30"]
+evidence = ["Drehteile nach Kundenzeichnung erhalten keinen Kundenrabatt", "| KV-DRT-Z10437 | Gewindebolzen nach Zeichnung Z-10437, Automatenstahl 11SMnPb30 | Stück | 322,33 | 296,54 | 273,98 |"]
+
+[[q]]
+id = "vert-q29"
+type = "multi"
+question = "Welche Lieferzeit gilt allgemein für Drehteile, und welche konkret für das Teil nach Zeichnung Z-10400?"
+answer = "Allgemein laut Angebot, in der Regel 15 bis 20 Arbeitstage; für Z-10400 ca. 19 Arbeitstage."
+sources = ["vert-03", "vert-26"]
+evidence = ["in der Regel 15 bis 20 Arbeitstage", "auf Auftrag, ca. 19 Arbeitstage"]
+
+[[q]]
+id = "vert-q30"
+type = "multi"
+question = "Wer gibt Rabatte bis 25 % frei, und unter welcher Durchwahl erreiche ich die Abteilung?"
+answer = "Die Leitung Vertrieb, {{people.vertriebsleiter.name}}; Durchwahl 210."
+sources = ["vert-04", "allg-06"]
+evidence = ["Rabatte bis {{f.rabatt.grenze_vl}} vergibt die Leitung Vertrieb ({{people.vertriebsleiter.name}})", "{{people.vertriebsleiter.name}} | 14 | 210"]
+
+[[q]]
+id = "vert-q31"
+type = "multi"
+question = "Ein bekannter Kunde bittet in seiner Bestellung, ab sofort an eine neue Adresse zu liefern. Was tue ich?"
+answer = "Die neue Adresse nicht übernehmen: Neue Lieferadressen werden erst nach schriftlicher Bestätigung über die hinterlegten Kontaktdaten angelegt. Die Bestellung geht mit Hinweis an die Leitung Vertrieb; die Positionen werden normal geprüft."
+sources = ["vert-03", "vert-07"]
+evidence = ["Neue Lieferadressen legen wir erst nach schriftlicher Bestätigung", "eine geänderte Lieferadresse"]
+
+# ---- no answer in the documents
+
+[[q]]
+id = "vert-q32"
+type = "none"
+question = "Wie hoch ist die Provision für den Außendienst?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Provision"]
+
+[[q]]
+id = "vert-q33"
+type = "none"
+question = "Können Kunden bei uns über einen Online-Shop bestellen?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Online-Shop", "Webshop", "Onlineshop"]

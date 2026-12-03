@@ -44,7 +44,8 @@ COMPANY = {
     "name": "Kessler Verbindungstechnik GmbH",
     "street": "Gewerbestraße 7",
     "zip": "74599",
-    "city": "Obertalheim",  # fictional
+    "city": "Lindenau",  # fictional; same as generator/documents/company.toml
+    "phone": "01234 9312-0",
     "email": "info@kessler-verbindungstechnik.example",
 }
 CHART_TEMPLATE = "de_skr03"

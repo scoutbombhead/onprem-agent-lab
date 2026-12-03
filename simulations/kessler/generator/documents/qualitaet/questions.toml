@@ -1,0 +1,156 @@
+# RAG questions for /qualitaet. Types: fact, table, multi, version, none.
+# evidence: strings that must appear in the source documents (checked by render.py).
+# absent (no-answer questions): terms that must not appear in any document.
+
+[[q]]
+id = "qual-q01"
+type = "version"
+question = "Welche Reklamationsquote ist unser Qualitätsziel?"
+answer = "Höchstens {{f.ziele.ppm_2026}} (Qualitätsziele 2026; 2025 waren es {{f.ziele.ppm_2025}})."
+sources = ["qual-10"]
+superseded = ["qual-09"]
+evidence = ["höchstens {{f.ziele.ppm_2026}}"]
+
+[[q]]
+id = "qual-q02"
+type = "version"
+question = "Wie hoch soll unsere Liefertreue sein?"
+answer = "Mindestens {{f.ziele.liefertreue_2026}} (Qualitätsziele 2026)."
+sources = ["qual-10"]
+superseded = ["qual-09"]
+evidence = ["mindestens {{f.ziele.liefertreue_2026}}"]
+
+[[q]]
+id = "qual-q03"
+type = "fact"
+question = "Wie schnell muss ein Kunde eine Eingangsbestätigung für seine Reklamation bekommen?"
+answer = "Innerhalb von {{f.reklamation.eingang}}."
+sources = ["qual-05"]
+evidence = ["innerhalb von {{f.reklamation.eingang}}"]
+
+[[q]]
+id = "qual-q04"
+type = "fact"
+question = "Bis wann muss ein 8D-Report abgeschlossen sein?"
+answer = "Innerhalb von {{f.reklamation.abschluss}}, mit Ursache und Abstellmaßnahme."
+sources = ["qual-05"]
+evidence = ["innerhalb von {{f.reklamation.abschluss}}"]
+
+[[q]]
+id = "qual-q05"
+type = "fact"
+question = "Was kostet ein Abnahmeprüfzeugnis 3.1, wenn der Kunde es erst nach der Lieferung anfordert?"
+answer = "{{f.zeugnis.nachtraeglich}} Bearbeitungsgebühr je Zeugnis; mit der Bestellung angefordert ist es kostenlos."
+sources = ["qual-04"]
+evidence = ["Bearbeitungsgebühr von {{f.zeugnis.nachtraeglich}} je Zeugnis"]
+
+[[q]]
+id = "qual-q06"
+type = "fact"
+question = "Wann bekommt der Kunde sein 3.1-Zeugnis?"
+answer = "Per E-Mail innerhalb von {{f.zeugnis.frist}} nach Lieferung."
+sources = ["qual-04"]
+evidence = ["innerhalb von {{f.zeugnis.frist}} nach Lieferung"]
+
+[[q]]
+id = "qual-q07"
+type = "fact"
+question = "Wie lange archivieren wir Abnahmeprüfzeugnisse?"
+answer = "{{f.zeugnis.aufbewahrung}}."
+sources = ["qual-04"]
+evidence = ["{{f.zeugnis.aufbewahrung}} archiviert"]
+
+[[q]]
+id = "qual-q08"
+type = "fact"
+question = "Stellen wir für Dübel ein 3.1-Zeugnis aus?"
+answer = "Nein. Dübel sind Handelsware; wir leiten das Herstellerzeugnis weiter."
+sources = ["qual-04"]
+evidence = ["Für Handelsware (Dübel) stellen wir keine 3.1-Zeugnisse aus"]
+
+[[q]]
+id = "qual-q09"
+type = "fact"
+question = "Wer darf eine Lieferung sperren, auch wenn der Termin drängt?"
+answer = "Die Leitung Qualitätsmanagement ({{people.anowak.name}}), unabhängig von Terminen."
+sources = ["qual-01"]
+evidence = ["Die Leitung Qualitätsmanagement darf jede Lieferung sperren, unabhängig von Terminen."]
+
+[[q]]
+id = "qual-q10"
+type = "fact"
+question = "Was passiert mit einem Lieferanten der Klasse C?"
+answer = "Er muss innerhalb von 3 Monaten einen Maßnahmenplan umsetzen, sonst wird ein Ersatz gesucht."
+sources = ["qual-06"]
+evidence = ["Maßnahmenplan innerhalb von 3 Monaten, sonst Suche nach Ersatz"]
+
+[[q]]
+id = "qual-q11"
+type = "table"
+question = "Welche Härte müssen Schrauben der Festigkeitsklasse 10.9 haben?"
+answer = "{{f.endpruefung.haerte_109}}."
+sources = ["qual-03"]
+evidence = ["| 10.9 | {{f.endpruefung.haerte_109}} |"]
+
+[[q]]
+id = "qual-q12"
+type = "table"
+question = "Wie viele Teile werden bei einem Los von 20.000 Schrauben in der Endprüfung vermessen?"
+answer = "13 Teile (Maßprüfung); für die Härteprüfung 5 Teile."
+sources = ["qual-03"]
+evidence = ["| 5.001 bis 50.000 | 13 Teile | 5 Teile |"]
+
+[[q]]
+id = "qual-q13"
+type = "table"
+question = "Wie oft werden Gewindelehrringe kalibriert?"
+answer = "Alle {{f.pruefmittel.lehrringe}}, extern in einem akkreditierten Labor."
+sources = ["qual-08"]
+evidence = ["| Gewindelehrringe und -lehrdorne | {{f.pruefmittel.lehrringe}} |"]
+
+[[q]]
+id = "qual-q14"
+type = "table"
+question = "Wie wurde Galvano Schuster in der Lieferantenbewertung 2025 eingestuft?"
+answer = "Klasse B mit 77,6 Punkten (Qualität 78, Liefertreue 72, Preis 85)."
+sources = ["qual-07"]
+evidence = ["| Galvano Schuster GmbH | Galvanisch verzinken, Passivieren | 78 | 72 | 85 | 77,6 | B |"]
+
+[[q]]
+id = "qual-q15"
+type = "table"
+question = "Welcher Lieferant hat 2025 am schlechtesten abgeschnitten?"
+answer = "Stangen-Service Ruhland (Automatenstahl für Drehteile) mit 65,0 Punkten, Klasse C; ein Maßnahmenplan ist bis 30.04.2026 angefordert."
+sources = ["qual-07"]
+evidence = ["| Stangen-Service Ruhland | Automatenstahl für Drehteile | 60 | 58 | 88 | 65,0 | C |"]
+
+[[q]]
+id = "qual-q16"
+type = "multi"
+question = "Welche Prüfung brauchen Edelstahlteile, wenn der Kunde ein 3.1-Zeugnis verlangt?"
+answer = "Eine Werkstoffverwechslungsprüfung per Röntgenfluoreszenzanalyse (RFA) im Wareneingang, {{f.wareneingang.rfa_teile}}; bei A4 muss der Molybdängehalt {{f.wareneingang.mo_a4}} betragen. Sie ersetzt die Härteprüfung; ohne RFA-Ergebnis zur Charge kein 3.1-Zeugnis."
+sources = ["qual-04", "qual-02"]
+evidence = ["Ohne RFA-Ergebnis zur Charge darf kein 3.1-Zeugnis für Edelstahlteile ausgestellt werden", "Umfang: {{f.wareneingang.rfa_teile}}", "Molybdängehalt von {{f.wareneingang.mo_a4}}"]
+
+[[q]]
+id = "qual-q17"
+type = "multi"
+question = "In welche Klasse fällt Galvano Schuster, und was folgt daraus laut Verfahrensanweisung?"
+answer = "Klasse B (77,6 Punkte): Lieferant mit Verbesserungsbedarf, Gespräch mit dem Einkauf (geplant am 12.02.2026)."
+sources = ["qual-07", "qual-06"]
+evidence = ["77,6 | B", "Lieferant mit Verbesserungsbedarf; Gespräch mit dem Einkauf"]
+
+[[q]]
+id = "qual-q18"
+type = "multi"
+question = "Welche Zinkschicht müssen verzinkte Schrauben haben, und wie oft wird das Messgerät dafür kalibriert?"
+answer = "{{f.endpruefung.schicht_vz}}, gemessen an 5 Teilen je Los; das Schichtdickenmessgerät wird alle {{f.pruefmittel.schichtdicke}} intern kalibriert."
+sources = ["qual-03", "qual-08"]
+evidence = ["Zinkschicht von {{f.endpruefung.schicht_vz}}", "| Schichtdickenmessgerät | {{f.pruefmittel.schichtdicke}} |"]
+
+[[q]]
+id = "qual-q19"
+type = "none"
+question = "Wann ist das nächste Überwachungsaudit für ISO 9001?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Überwachungsaudit", "Rezertifizierung", "Zertifizierungsaudit"]

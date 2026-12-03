@@ -152,8 +152,8 @@ A fictional industrial-fastener maker with 140 employees, built as a complete te
 | --- | --- |
 | **Catalogue** ✅ | 292 articles (screws, nuts, washers…) named by DIN/ISO standards, with units, price tiers, discontinued and out-of-stock items ([generator](simulations/kessler/generator/catalogue.py)) |
 | **Customers** ✅ | 50 B2B customers in four segments, each with its own ordering habits, prices and part numbers, plus four deliberately tricky cases ([generator](simulations/kessler/generator/customers.py)) |
-| **Documents** | ~60 internal documents in German across six departments with different access rights |
-| **Users** | 10 test users from managing director to intern, covering every permission case |
+| **Documents** ✅ | 59 internal documents in German (PDF, Word, Excel and noisy scanned PDFs) in six folders with different access rights, including outdated versions and later corrections. Rendered deterministically from text sources, with 121 checked Q&A pairs and 35 permission tests ([renderer](simulations/kessler/generator/render.py)) |
+| **Users** | 10 test users from managing director to intern, covering every permission case (defined with their groups; SSO accounts follow in Phase 2) |
 | **Order inbox** | 100 orders: 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** |
 | **ERP** ✅ | Odoo 19 Community in Docker, loaded with the catalogue, stock, customers, price lists and customer part numbers by an idempotent import script that checks every price rule on real draft quotations ([compose](docker/erp/compose.yaml), [import](simulations/kessler/erp/import_odoo.py)) |
 
@@ -200,7 +200,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue, customers and ERP done; documents next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: catalogue, customers, ERP and documents done; order inbox next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

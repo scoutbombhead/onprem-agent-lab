@@ -1,0 +1,184 @@
+# Kessler company profile for the internal documents.
+# Document sources reference these values as {{company.name}}, {{people.mkessler.name}}, ...
+# so names, addresses and roles stay consistent across all documents. All invented.
+
+[company]
+name = "Kessler Verbindungstechnik GmbH"
+short = "Kessler"
+street = "Gewerbestraße 7"
+zip = "74599"
+city = "Lindenau"
+state = "Baden-Württemberg"
+phone = "01234 9312-0"
+fax = "01234 9312-99"
+email = "info@kessler-verbindungstechnik.example"
+web = "www.kessler-verbindungstechnik.example"
+register = "Amtsgericht Lindenau, HRB 7421"
+founded = "1962"
+founder = "Walter Kessler"
+employees = "140"
+employees_production = "70"
+employees_warehouse = "25"
+employees_office = "45"
+revenue = "rund 38 Mio. Euro"
+
+# Test users from the spec plus the department heads the documents need.
+# login = test user in Keycloak (Phase 2); empty for people without a test account.
+[people.mkessler]
+name = "Matthias Kessler"
+role = "Geschäftsführer"
+department = "Geschäftsführung"
+login = "m.kessler"
+
+[people.syilmaz]
+name = "Selin Yilmaz"
+role = "Sachbearbeiterin Vertriebsinnendienst"
+department = "Vertrieb"
+login = "s.yilmaz"
+
+[people.tbecker]
+name = "Thomas Becker"
+role = "Außendienst Süd"
+department = "Vertrieb"
+login = "t.becker"
+
+[people.anowak]
+name = "Anna Nowak"
+role = "Leiterin Qualitätsmanagement"
+department = "Qualität"
+login = "a.nowak"
+
+[people.jhuber]
+name = "Jonas Huber"
+role = "Produktionsplaner"
+department = "Produktion"
+login = "j.huber"
+
+[people.lschmidt]
+name = "Laura Schmidt"
+role = "Personalreferentin"
+department = "Personal"
+login = "l.schmidt"
+
+[people.kwagner]
+name = "Klaus Wagner"
+role = "Lagerist"
+department = "Lager und Versand"
+login = "k.wagner"
+
+[people.pfischer]
+name = "Peter Fischer"
+role = "Betriebsratsvorsitzender"
+department = "Betriebsrat"
+login = "p.fischer"
+
+[people.itadmin]
+name = "Daniel Roth"
+role = "IT-Administrator"
+department = "IT"
+login = "it.admin"
+
+[people.vertriebsleiter]
+name = "Stefanie Brandl"
+role = "Leiterin Vertrieb"
+department = "Vertrieb"
+login = ""
+
+[people.produktionsleiter]
+name = "Markus Albrecht"
+role = "Leiter Produktion"
+department = "Produktion"
+login = ""
+
+[people.lagerleiter]
+name = "Uwe Hartmann"
+role = "Leiter Lager und Versand"
+department = "Lager und Versand"
+login = ""
+
+[people.kaufm]
+name = "Claudia Reinholz"
+role = "Kaufmännische Leiterin"
+department = "Finanzen und Verwaltung"
+login = ""
+
+[people.sifa]
+name = "Michael Seitz"
+role = "Fachkraft für Arbeitssicherheit"
+department = "Produktion"
+login = ""
+
+[people.dsb]
+name = "Dr. Katrin Vogel"
+role = "Externe Datenschutzbeauftragte"
+department = "extern"
+login = ""
+
+# Document folders and the groups that may read them (spec: "Departments, users and permissions").
+# Management reads everything. Used for the allowed groups of every RAG question.
+[folders.allgemein]
+label = "Allgemein"
+owner = "Management"
+readable_by = ["Everyone"]
+
+[folders.vertrieb]
+label = "Vertrieb"
+owner = "Sales"
+readable_by = ["Sales", "Management"]
+
+[folders.qualitaet]
+label = "Qualität"
+owner = "Quality"
+readable_by = ["Quality", "Production", "Sales", "Management"]
+
+[folders.produktion]
+label = "Produktion"
+owner = "Production"
+readable_by = ["Production", "Quality", "Management"]
+
+[folders.personal]
+label = "Personal"
+owner = "HR"
+readable_by = ["HR", "Management"]
+
+[folders."personal/betriebsvereinbarungen"]
+label = "Personal / Betriebsvereinbarungen"
+owner = "HR"
+readable_by = ["HR", "Management", "Works council"]
+
+[folders.geschaeftsfuehrung]
+label = "Geschäftsführung"
+owner = "Management"
+readable_by = ["Management"]
+
+# Test users and their groups (spec: "Test users"). Everyone belongs to "Everyone" implicitly.
+# Used only for the permission tests (eval/permission_tests.jsonl); Keycloak gets them in Phase 2.
+[users."m.kessler"]
+groups = ["Management"]
+
+[users."s.yilmaz"]
+groups = ["Sales"]
+
+[users."t.becker"]
+groups = ["Sales"]
+
+[users."a.nowak"]
+groups = ["Quality"]
+
+[users."j.huber"]
+groups = ["Production"]
+
+[users."l.schmidt"]
+groups = ["HR"]
+
+[users."k.wagner"]
+groups = []
+
+[users."p.fischer"]
+groups = ["Works council"]
+
+[users."it.admin"]
+groups = ["IT"]
+
+[users."intern.01"]
+groups = []

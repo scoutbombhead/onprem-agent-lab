@@ -1,0 +1,37 @@
+# Facts used in /vertrieb documents and questions ({{f.section.key}}).
+# Prices, weights and tiers come from articles.csv via generator/datasheets.py, not from here.
+
+[agb]
+zahlung_2024 = "innerhalb von 30 Tagen netto; bei Zahlung innerhalb von 10 Tagen gewähren wir 2 % Skonto"
+zahlung_2026 = "innerhalb von 30 Tagen ab Rechnungsdatum ohne Abzug; Skonto gewähren wir nur nach gesonderter schriftlicher Vereinbarung"
+ruege_2024 = "8 Tagen"
+ruege_2026 = "5 Arbeitstagen"
+frei_haus_2024 = "250 Euro"
+frei_haus_2026 = "300 Euro"
+verjaehrung = "12 Monate"
+angebot_bindung = "30 Tage"
+
+[liefer]
+cutoff = "12:00 Uhr"
+lieferzeit_lager = "2 Arbeitstage"
+pauschale = "12,50 Euro"
+express = "25 Euro"
+paket_bis = "31,5 kg"
+abholung = "montags bis freitags von 7:00 bis 15:30 Uhr"
+
+[rabatt]
+maschinenbau = "15 bis 25 %"
+schaltschrank = "10 bis 15 %"
+metallbau = "0 bis 5 %"
+grenze_vl = "25 %"
+sonderpreis_dauer = "drei Monate"
+
+[retoure]
+frist_alt = "14 Tagen"
+frist_neu = "30 Tagen"
+neu_ab = "1. Februar 2026"
+gebuehr = "15 % des Warenwerts"
+mindestwert = "50 Euro"
+
+[auftrag]
+erfassung = "am Tag des Eingangs, spätestens am nächsten Arbeitstag bis 10:00 Uhr"

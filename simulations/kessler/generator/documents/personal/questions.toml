@@ -1,0 +1,125 @@
+# RAG questions for /personal (HR and Management only). Types: fact, table, multi, version, none.
+# evidence: strings that must appear in the source documents (checked by render.py).
+# absent (no-answer questions): terms that must not appear in any document.
+
+[[q]]
+id = "pers-q01"
+type = "version"
+question = "Bis wann muss ich meinen Resturlaub aus dem Vorjahr nehmen?"
+answer = "Bis zum {{f.urlaub.uebertrag_neu}} (Personalinfo 01/2026; vorher galt der {{f.urlaub.uebertrag_alt}})."
+sources = ["pers-03"]
+superseded = ["pers-02"]
+evidence = ["bis zum **{{f.urlaub.uebertrag_neu}}** genommen werden"]
+
+[[q]]
+id = "pers-q02"
+type = "version"
+question = "Wie hoch ist das Gehaltsband für die Entgeltgruppe 4?"
+answer = "{{f.gehalt.eg4_2026}} brutto im Monat bei Vollzeit (Entgeltbänder 2026)."
+sources = ["pers-05"]
+superseded = ["pers-04"]
+evidence = ["| EG 4 | Einrichter, Sachbearbeitung Vertriebsinnendienst, Buchhaltung | {{f.gehalt.eg4_2026}} |"]
+
+[[q]]
+id = "pers-q03"
+type = "version"
+question = "Was verdient ein Facharbeiter in Entgeltgruppe 3?"
+answer = "{{f.gehalt.eg3_2026}} brutto im Monat bei Vollzeit (Entgeltbänder 2026)."
+sources = ["pers-05"]
+superseded = ["pers-04"]
+evidence = ["| EG 3 | Facharbeiter, Lageristen mit Ausbildung, Sachbearbeitung einfach | {{f.gehalt.eg3_2026}} |"]
+
+[[q]]
+id = "pers-q04"
+type = "table"
+question = "In welchem Gehaltsband liegen Abteilungsleitungen?"
+answer = "EG 7: {{f.gehalt.eg7_2026}} brutto im Monat."
+sources = ["pers-05"]
+evidence = ["| EG 7 | Abteilungsleitungen | {{f.gehalt.eg7_2026}} |"]
+
+[[q]]
+id = "pers-q05"
+type = "table"
+question = "Welches Gehaltsband gilt 2026 für den Außendienst?"
+answer = "EG 5: {{f.gehalt.eg5_2026}} brutto im Monat, zusätzlich ein variabler Anteil nach Zielvereinbarung."
+sources = ["pers-05"]
+evidence = ["Außendienst, Qualitätsprüfer mit Zusatzqualifikation | {{f.gehalt.eg5_2026}}", "variablem Anteil nach Zielvereinbarung"]
+
+[[q]]
+id = "pers-q06"
+type = "table"
+question = "Wann muss die IT das Benutzerkonto für eine neue Kollegin anlegen?"
+answer = "Eine Woche vor dem ersten Arbeitstag (Benutzerkonto, E-Mail, Telefon)."
+sources = ["pers-06"]
+evidence = ["| Benutzerkonto, E-Mail, Telefon anlegen | IT | 1 Woche vorher |"]
+
+[[q]]
+id = "pers-q07"
+type = "fact"
+question = "Wie viele Urlaubstage habe ich bei einer Fünf-Tage-Woche?"
+answer = "{{f.urlaub.tage}} im Jahr; schwerbehinderte Beschäftigte fünf Tage mehr."
+sources = ["pers-02"]
+evidence = ["{{f.urlaub.tage}} im Kalenderjahr"]
+
+[[q]]
+id = "pers-q08"
+type = "fact"
+question = "Wie früh muss ich zwei Wochen Urlaub beantragen?"
+answer = "Mindestens {{f.urlaub.antrag}} vor Beginn (gilt für Urlaub ab drei Tagen), im Zeiterfassungsportal."
+sources = ["pers-02"]
+evidence = ["mindestens {{f.urlaub.antrag}} vor Beginn bei Urlaub ab drei Tagen"]
+
+[[q]]
+id = "pers-q09"
+type = "fact"
+question = "Wann ist die Kernzeit am Freitag?"
+answer = "Freitags {{f.arbeitszeit.kernzeit_fr}} (montags bis donnerstags {{f.arbeitszeit.kernzeit}})."
+sources = ["pers-01"]
+evidence = ["freitags {{f.arbeitszeit.kernzeit_fr}}"]
+
+[[q]]
+id = "pers-q10"
+type = "fact"
+question = "Ab wann brauche ich bei Krankheit eine ärztliche Bescheinigung?"
+answer = "Wenn die Arbeitsunfähigkeit länger als drei Kalendertage dauert, muss sie spätestens am {{f.krank.eau_tag}} ärztlich festgestellt werden (eAU)."
+sources = ["pers-07"]
+evidence = ["spätestens am {{f.krank.eau_tag}} ärztlich festgestellt"]
+
+[[q]]
+id = "pers-q11"
+type = "fact"
+question = "Was gibt die Firma zur betrieblichen Altersvorsorge dazu?"
+answer = "{{f.bav.zuschuss}} Zuschuss auf jeden umgewandelten Euro, ab dem zweiten Beschäftigungsjahr zusätzlich {{f.bav.extra}} monatlich."
+sources = ["pers-08"]
+evidence = ["Zuschuss von {{f.bav.zuschuss}}", "zusätzlich {{f.bav.extra}} monatlich"]
+
+[[q]]
+id = "pers-q12"
+type = "fact"
+question = "Wie lange muss ich Pause machen, wenn ich mehr als neun Stunden arbeite?"
+answer = "45 Minuten."
+sources = ["pers-01"]
+evidence = ["bei mehr als neun Stunden 45 Minuten"]
+
+[[q]]
+id = "pers-q13"
+type = "fact"
+question = "Gibt es 2026 einen Brückentag, an dem das Werk geschlossen ist?"
+answer = "Ja, Freitag, {{f.urlaub.brueckentag}}; er wird vom Urlaubsanspruch abgezogen."
+sources = ["pers-03"]
+evidence = ["Brückentag: Freitag, {{f.urlaub.brueckentag}}"]
+
+[[q]]
+id = "pers-q14"
+type = "multi"
+question = "Wie lange dauert die Probezeit, und wer macht am ersten Tag die Sicherheitsunterweisung?"
+answer = "Sechs Monate; die Sicherheitsunterweisung macht die Fachkraft für Arbeitssicherheit, {{people.sifa.name}}."
+sources = ["pers-06", "allg-01"]
+evidence = ["Vor Ende der Probezeit (6 Monate)", "Sicherheitsunterweisung durch die Fachkraft für Arbeitssicherheit ({{people.sifa.name}})"]
+
+[[q]]
+id = "pers-q15"
+type = "none"
+question = "Wie hoch ist das Weihnachtsgeld?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Weihnachtsgeld", "Urlaubsgeld", "13. Monatsgehalt"]

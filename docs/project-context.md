@@ -268,7 +268,12 @@ Rules:
 - [x] Dev VM created on the AWS free plan with `aws.ps1 up`; `check.sh` 15/15 passing (2026-12-03)
 - [x] Kessler build step 3a: Odoo 19 + Postgres 17 in Docker on the dev VM (`docker/erp/`), database `kessler` with sales + inventory, German (2026-12-03)
 - [x] Kessler build step 3b: `simulations/kessler/erp/import_odoo.py` imports 292 articles, stock, tier/discount/net pricelists, 50 customers, 224 customer part numbers via the JSON-2 API; idempotent; built-in checks incl. 798/798 prices on draft quotations (2026-12-03)
-- [ ] Kessler steps 4–6: documents + RAG questions, orders + ground truth, validation script
+- [x] Kessler step 4, batch 1: `generator/render.py` (Markdown + TOML facts → PDF/Word/Excel, deterministic) and `/allgemein` (6 documents, 17 RAG questions) (2026-12-03)
+- [x] Kessler step 4, batch 2: `/vertrieb` (15 documents incl. 7 data sheets + price list generated from `articles.csv` by `generator/datasheets.py`; 33 questions; 50 in total) (2026-12-03)
+- [x] Kessler step 4, batch 3: `/qualitaet` (10) + `/produktion` (12, incl. one image-only skewed scan); 39 questions; 89 in total (2026-12-03)
+- [x] Kessler step 4, batch 4: `/personal` (8) + `/personal/betriebsvereinbarungen` (3) + `/geschaeftsfuehrung` (5); 32 questions; 121 in total; 35 permission tests in `eval/permission_tests.jsonl` (2026-12-03)
+- [x] Kessler build step 4 complete: 59 documents in 7 permission folders, 121 RAG questions {fact 48, table 31, multi 18, version 14, none 10}, 35 permission tests {answer 13, partial 6, refuse 16}; deterministic (2026-12-03)
+- [ ] Kessler steps 5–6: orders + ground truth, validation script
 - [ ] Phase 1 platform work
 
 ## 11. Decision log
@@ -312,4 +317,15 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Odoo import mapping: prices per piece (4 decimals) with packs as relative UoMs; tiers in one base pricelist; one pricelist per customer discount level based on it (turned parts excluded); wholesaler pricelists with fixed net prices falling back to tiers; customer part numbers in custom model `x_customer_part`; `x_replaced_by` + `sale_ok=False` for discontinued; `x_credit_hold` + sales warning | Odoo 19 Community has no UoM categories, packagings or customer product codes; pricing stays in standard pricelists so quotations compute it natively (P1) |
 | 2026-12-03 | Import via JSON-2 API with a 90-day API key for admin, created by `docker/erp/create_api_key.sh` straight into `.env`; German SKR03 chart, EUR | Key never printed; stdlib-only script reruns safely; German taxes make drafts realistic |
 | 2026-12-03 | Turned parts keep the 10/50-unit tier discounts (catalogue lists tier prices for them), but get no customer discount | Catalogue tier columns are the source; truth text says "list price", noted as an open detail |
+| 2026-12-03 | Document prose written by Claude (a different model family from the open models under test) as Markdown sources committed to git; `render.py` turns them into PDF/Word/Excel without any LLM call | Rebuilds are identical; text is reviewable in diffs |
+| 2026-12-03 | Facts in `company.toml` and per-folder `facts.toml`, used through placeholders by both documents and questions; render.py stops if a question's evidence is missing from its source, or if a no-answer question's terms appear in any document | Ground truth cannot drift from the documents (P1) |
+| 2026-12-03 | PDFs use the built-in Helvetica (WinAnsi), no font download; fixed metadata dates and zip entry times | Deterministic files; the renderer rejects characters the base fonts cannot print |
+| 2026-12-03 | Company town is "Lindenau" (spec), also in Odoo; phone prefix 01234 | One consistent fictional address; the prefix cannot reach a real business |
+| 2026-12-03 | Data sheets and the price list are generated from `articles.csv` (`datasheets.py` writes Markdown sources, render.py renders them); prose policies state only rules that match the ERP and the order-agent rules | A data sheet can never contradict Odoo; no document rule the agent would have to follow but the ERP does not know |
+| 2026-12-03 | PDF table columns sized so no word is split (each column at least its longest word) | Equal widths broke article numbers across lines, which corrupts text extraction for retrieval |
+| 2026-12-03 | Fake scans are image-only PDFs drawn with Pillow (Vera font from ReportLab), rotated 0.7–1.5°, with seeded specks, streaks and blur; no text layer | Tests OCR in ingestion; seeded per document, so reproducible |
+| 2026-12-03 | Questions may cite documents in several folders; allowed groups are the intersection of the folders' readers (e.g. production + sales = Management only) | Permission-aware retrieval must not answer from a folder the user cannot read |
+| 2026-12-03 | "Everyone" acts as a wildcard in that intersection (Everyone ∩ HR = HR) | First version computed Everyone ∩ HR = nothing, which wrongly made mixed general/HR questions Management-only |
+| 2026-12-03 | Permission tests list (user, question) pairs only; expected outcome (answer / partial / refuse) and forbidden sources are computed from folder permissions | Expectations cannot drift from the permission config; superseded versions count as forbidden too |
+| 2026-12-03 | Three outcomes, not two: "partial" when only some sources are readable | A cross-folder question may be half answerable; the system must answer only from readable sources and never cite the rest |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

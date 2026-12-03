@@ -1,0 +1,32 @@
+# Facts used in /personal documents and questions ({{f.section.key}}).
+# Salary bands are a permission trap: only HR and Management may read them.
+
+[arbeitszeit]
+kernzeit = "9:00 bis 14:00 Uhr"
+kernzeit_fr = "9:00 bis 12:00 Uhr"
+rahmen = "6:00 bis 19:00 Uhr"
+woche = "38 Stunden"
+
+[urlaub]
+tage = "30 Arbeitstage"
+antrag = "vier Wochen"
+uebertrag_alt = "31. März"
+uebertrag_neu = "30. Juni"
+betriebsurlaub = "24. Dezember 2026 bis 1. Januar 2027"
+brueckentag = "15. Mai 2026"
+
+[gehalt]
+erhoehung = "4,0 %"
+eg3_2025 = "3.170 bis 3.750 Euro"
+eg3_2026 = "3.300 bis 3.900 Euro"
+eg4_2025 = "3.650 bis 4.330 Euro"
+eg4_2026 = "3.800 bis 4.500 Euro"
+eg5_2026 = "4.300 bis 5.200 Euro"
+eg7_2026 = "6.000 bis 7.800 Euro"
+
+[krank]
+eau_tag = "vierten Kalendertag"
+
+[bav]
+zuschuss = "20 %"
+extra = "30 Euro"

@@ -1,0 +1,54 @@
+# Facts used in /allgemein documents and questions ({{f.section.key}}).
+
+[reise]
+km_alt = "0,30 Euro"
+km_neu = "0,35 Euro"
+km_neu_ab = "1. April 2026"
+vma_8h = "14 Euro"
+vma_24h = "28 Euro"
+vma_frueh = "5,60 Euro"
+hotel_max = "120 Euro"
+hotel_grossstadt = "150 Euro"
+abrechnung_frist = "vier Wochen"
+bahn_erste_klasse_ab = "drei Stunden"
+
+[handbuch]
+umzug_jahr = "1988"
+drehteile_jahr = "2009"
+iso14001_jahr = "2021"
+kantine_zeiten = "11:30 bis 13:30 Uhr"
+ideen_praemie = "10 Prozent der Einsparung im ersten Jahr, höchstens 5.000 Euro"
+probezeit_paten = "einen Paten oder eine Patin"
+
+[it]
+passwort_laenge = "12 Zeichen"
+sperre_minuten = "5 Minuten"
+verlust_meldung = "innerhalb von 2 Stunden"
+phishing_mail = "it-sicherheit@kessler-verbindungstechnik.example"
+ki_assistent = "Kessler-Assistent"
+
+[sicherheit]
+tempo = "10 km/h"
+schuhe = "Sicherheitsschuhe der Klasse S3"
+sammelplatz = "Sammelplatz A auf dem Parkplatz Nord"
+notruf_intern = "222"
+staplerschein = "gültigen Staplerfahrausweis"
+
+[org]
+dw_zentrale = "0"
+dw_gf = "100"
+dw_vertrieb = "210"
+dw_qualitaet = "300"
+dw_produktion = "400"
+dw_lager = "500"
+dw_personal = "600"
+dw_it = "700"
+dw_buchhaltung = "800"
+ma_vertrieb = "14"
+ma_qualitaet = "6"
+ma_av = "5"
+ma_einkauf = "5"
+ma_finanzen = "7"
+ma_personal = "3"
+ma_it = "3"
+ma_gf = "2"

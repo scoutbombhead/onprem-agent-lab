@@ -1,0 +1,138 @@
+# RAG questions for /allgemein. Types: fact, table, multi, version, none.
+# evidence: strings that must appear in the source documents (checked by render.py).
+# absent (no-answer questions): terms that must not appear in any document.
+
+[[q]]
+id = "allg-q01"
+type = "fact"
+question = "Bis wann muss ich meine Reisekostenabrechnung einreichen?"
+answer = "Spätestens {{f.reise.abrechnung_frist}} nach Ende der Reise, im Spesenportal mit allen Belegen als Scan."
+sources = ["allg-03"]
+evidence = ["{{f.reise.abrechnung_frist}} nach Ende der Reise"]
+
+[[q]]
+id = "allg-q02"
+type = "table"
+question = "Wie viel Geld bekomme ich für Verpflegung, wenn ich ohne Übernachtung mehr als 8 Stunden unterwegs bin?"
+answer = "{{f.reise.vma_8h}} pro Tag."
+sources = ["allg-03"]
+evidence = ["mehr als 8 Stunden (ohne Übernachtung) | {{f.reise.vma_8h}}"]
+
+[[q]]
+id = "allg-q03"
+type = "table"
+question = "Was darf ein Hotel in Stuttgart pro Nacht höchstens kosten?"
+answer = "{{f.reise.hotel_grossstadt}} pro Nacht inklusive Frühstück."
+sources = ["allg-03"]
+evidence = ["Stuttgart", "{{f.reise.hotel_grossstadt}}"]
+
+[[q]]
+id = "allg-q04"
+type = "version"
+question = "Wie hoch ist die Kilometerpauschale, wenn ich mit meinem privaten Auto zu einem Kunden fahre?"
+answer = "{{f.reise.km_neu}} pro Kilometer für Fahrten ab dem {{f.reise.km_neu_ab}} (vorher {{f.reise.km_alt}}), laut Rundschreiben 03/2026."
+sources = ["allg-04"]
+superseded = ["allg-03"]
+evidence = ["{{f.reise.km_neu}} pro gefahrenem Kilometer"]
+
+[[q]]
+id = "allg-q05"
+type = "fact"
+question = "Ab welcher Fahrzeit darf ich mit der Bahn erste Klasse fahren?"
+answer = "Ab einer einfachen Fahrzeit von {{f.reise.bahn_erste_klasse_ab}}."
+sources = ["allg-03"]
+evidence = ["einfachen Fahrzeit von {{f.reise.bahn_erste_klasse_ab}}"]
+
+[[q]]
+id = "allg-q06"
+type = "none"
+question = "Zahlt die Firma einen Zuschuss zum Deutschlandticket?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Deutschlandticket", "Jobticket", "ÖPNV"]
+
+[[q]]
+id = "allg-q07"
+type = "fact"
+question = "Wie lang muss mein Passwort mindestens sein, und muss ich es regelmäßig ändern?"
+answer = "Mindestens {{f.it.passwort_laenge}}. Ein regelmäßiger Wechsel ist nicht vorgesehen, nur bei Verdacht auf Missbrauch."
+sources = ["allg-02"]
+evidence = ["mindestens **{{f.it.passwort_laenge}}**", "nicht regelmäßig gewechselt"]
+
+[[q]]
+id = "allg-q08"
+type = "fact"
+question = "Darf ich ChatGPT oder einen anderen öffentlichen Chatbot nutzen, um eine Kundenanfrage zusammenzufassen?"
+answer = "Nein. Öffentliche KI-Dienste dürfen nicht mit Firmendaten genutzt werden; dafür gibt es den internen {{f.it.ki_assistent}}, der auf eigenen Servern läuft."
+sources = ["allg-02"]
+evidence = ["nicht mit Firmendaten genutzt werden", "{{f.it.ki_assistent}}"]
+
+[[q]]
+id = "allg-q09"
+type = "fact"
+question = "Mein Diensthandy ist am Samstag gestohlen worden. Was muss ich tun?"
+answer = "Den Verlust der IT {{f.it.verlust_meldung}} melden, am Wochenende über die Notfallnummer auf dem Aufkleber des Geräts."
+sources = ["allg-02"]
+evidence = ["{{f.it.verlust_meldung}}", "Notfallnummer"]
+
+[[q]]
+id = "allg-q10"
+type = "fact"
+question = "Wo ist der Sammelplatz bei Feueralarm?"
+answer = "{{f.sicherheit.sammelplatz}}."
+sources = ["allg-05"]
+evidence = ["{{f.sicherheit.sammelplatz}}"]
+
+[[q]]
+id = "allg-q11"
+type = "fact"
+question = "Welche Prämie gibt es für einen umgesetzten Verbesserungsvorschlag?"
+answer = "{{f.handbuch.ideen_praemie}}, wenn der Vorschlag eine messbare Einsparung bringt; sonst einen Gutschein."
+sources = ["allg-01"]
+evidence = ["{{f.handbuch.ideen_praemie}}"]
+
+[[q]]
+id = "allg-q12"
+type = "table"
+question = "Welche Schutzausrüstung brauche ich in der Drehteilefertigung?"
+answer = "{{f.sicherheit.schuhe}}, Schutzbrille an Maschinen und zusätzlich Gehörschutz (Halle 2)."
+sources = ["allg-05"]
+evidence = ["Drehteilefertigung (Halle 2) | zusätzlich Gehörschutz", "Produktion (Halle 1 und 2) | {{f.sicherheit.schuhe}}, Schutzbrille an Maschinen"]
+
+[[q]]
+id = "allg-q13"
+type = "table"
+question = "In welchem Jahr hat Kessler mit der Drehteilefertigung angefangen?"
+answer = "{{f.handbuch.drehteile_jahr}}."
+sources = ["allg-01"]
+evidence = ["{{f.handbuch.drehteile_jahr}} | Aufbau der Drehteilefertigung"]
+
+[[q]]
+id = "allg-q14"
+type = "multi"
+question = "Ich will eine Messe besuchen. Wer koordiniert das, und unter welcher Durchwahl erreiche ich die Abteilung?"
+answer = "Die Leitung Vertrieb, {{people.vertriebsleiter.name}}; Durchwahl {{f.org.dw_vertrieb}}."
+sources = ["allg-03", "allg-06"]
+evidence = ["Messebesuche werden über die Leitung Vertrieb ({{people.vertriebsleiter.name}}) koordiniert", "{{people.vertriebsleiter.name}} | {{f.org.ma_vertrieb}} | {{f.org.dw_vertrieb}}"]
+
+[[q]]
+id = "allg-q15"
+type = "multi"
+question = "Wer macht am ersten Arbeitstag die IT-Einweisung, und wie viele Leute arbeiten in dieser Abteilung?"
+answer = "{{people.itadmin.name}} aus der IT; die IT hat {{f.org.ma_it}} Mitarbeitende (Durchwahl {{f.org.dw_it}})."
+sources = ["allg-01", "allg-06"]
+evidence = ["IT-Einweisung durch die IT ({{people.itadmin.name}})", "| IT | {{people.itadmin.name}} | {{f.org.ma_it}} | {{f.org.dw_it}} |"]
+
+[[q]]
+id = "allg-q16"
+type = "multi"
+question = "Bei wem bekomme ich neue Sicherheitsschuhe, und unter welcher Durchwahl erreiche ich die Abteilung?"
+answer = "Im Lager bei {{people.lagerleiter.name}} (Lager und Versand), Durchwahl {{f.org.dw_lager}}."
+sources = ["allg-05", "allg-06"]
+evidence = ["Ersatz gibt es im Lager bei {{people.lagerleiter.name}}", "{{people.lagerleiter.name}} | {{company.employees_warehouse}} | {{f.org.dw_lager}}"]
+
+[[q]]
+id = "allg-q17"
+type = "none"
+question = "Gibt es bei Kessler einen Betriebskindergarten?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Kindergarten", "Kinderbetreuung", "Kita"]

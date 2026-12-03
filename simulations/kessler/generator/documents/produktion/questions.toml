@@ -1,0 +1,163 @@
+# RAG questions for /produktion. Types: fact, table, multi, version, none.
+# evidence: strings that must appear in the source documents (checked by render.py).
+# absent (no-answer questions): terms that must not appear in any document.
+# prod-02 is an image-only scan: answers from it need OCR.
+
+[[q]]
+id = "prod-q01"
+type = "version"
+question = "Wie viele Tage im Voraus ist der Produktionsplan eingefroren?"
+answer = "Die Frozen Zone umfasst seit dem {{f.plan.frozen_ab}} die nächsten {{f.plan.frozen_neu}} (vorher {{f.plan.frozen_alt}})."
+sources = ["prod-11"]
+superseded = ["prod-08"]
+evidence = ["die nächsten **{{f.plan.frozen_neu}}**"]
+
+[[q]]
+id = "prod-q02"
+type = "fact"
+question = "Was muss nach einem Werkzeugwechsel an der KP3 passieren, bevor die Serie läuft?"
+answer = "Die ersten {{f.kp3.erstteile}} gehen an die Endprüfung; die Serie startet erst nach Freigabe der Erstteile."
+sources = ["prod-01"]
+evidence = ["die ersten {{f.kp3.erstteile}} an die Endprüfung"]
+
+[[q]]
+id = "prod-q03"
+type = "fact"
+question = "Wann werden die Walzbacken an der GW2 gewechselt?"
+answer = "{{f.gw2.rollenwechsel}} oder früher, wenn Gewindeflanken ausbrechen."
+sources = ["prod-02"]
+evidence = ["{{f.gw2.rollenwechsel}} gewechselt"]
+
+[[q]]
+id = "prod-q04"
+type = "fact"
+question = "Wie oft prüft der Bediener an der Gewindewalzmaschine GW2 das Gewinde während der Serie?"
+answer = "{{f.gw2.stichprobe}} mit dem Gewindelehrring, Eintrag ins Prüfblatt."
+sources = ["prod-02"]
+evidence = ["{{f.gw2.stichprobe}} mit Gewindelehrring"]
+
+[[q]]
+id = "prod-q05"
+type = "fact"
+question = "Wie lange muss die Spindel des DZ1 nach dem Einschalten warmlaufen?"
+answer = "{{f.dz1.warmlauf}} im Warmlaufprogramm."
+sources = ["prod-03"]
+evidence = ["{{f.dz1.warmlauf}} im Warmlaufprogramm"]
+
+[[q]]
+id = "prod-q06"
+type = "fact"
+question = "In welcher Konzentration wird der Kühlschmierstoff gefahren, und wie oft wird sie kontrolliert?"
+answer = "{{f.kss.konzentration}} bei einem pH-Wert von {{f.kss.ph}}; Kontrolle {{f.kss.kontrolle}} durch die Schichtleitung."
+sources = ["prod-05"]
+evidence = ["Konzentration {{f.kss.konzentration}}", "Kontrolle {{f.kss.kontrolle}}"]
+
+[[q]]
+id = "prod-q07"
+type = "fact"
+question = "Wann und wo ist das Daily Standup der Produktion?"
+answer = "Täglich um {{f.plan.standup}} am Planungsboard in Halle 1, 15 Minuten."
+sources = ["prod-08"]
+evidence = ["Täglich um {{f.plan.standup}}", "am Planungsboard in Halle 1"]
+
+[[q]]
+id = "prod-q08"
+type = "fact"
+question = "Welche Mindestlosgröße gilt in der Kaltumformung?"
+answer = "{{f.plan.losgroesse}} je Artikel; kleinere Mengen nur für Kundenaufträge."
+sources = ["prod-08"]
+evidence = ["Mindestlosgröße {{f.plan.losgroesse}} je Artikel"]
+
+[[q]]
+id = "prod-q09"
+type = "fact"
+question = "Wie lange dauert die Schichtübergabe?"
+answer = "{{f.schicht.uebergabe}}, an der Maschine, dokumentiert im Schichtbuch."
+sources = ["prod-09"]
+evidence = ["Die Schichtübergabe dauert {{f.schicht.uebergabe}}"]
+
+[[q]]
+id = "prod-q10"
+type = "fact"
+question = "Wie schwer darf ein Versandkarton höchstens sein?"
+answer = "{{f.verpackung.karton_max}}; schwerere Sendungen gehen auf Europalette per Spedition."
+sources = ["prod-12"]
+evidence = ["höchstens {{f.verpackung.karton_max}} wiegen"]
+
+[[q]]
+id = "prod-q11"
+type = "fact"
+question = "Ein Kollege hat Korrosionsschutzöl verschluckt. Was ist zu tun?"
+answer = "Kein Erbrechen herbeiführen, sofort den Notarzt rufen (interner Notruf 222)."
+sources = ["prod-06"]
+evidence = ["kein Erbrechen herbeiführen, sofort Notarzt (interner Notruf 222)"]
+
+[[q]]
+id = "prod-q12"
+type = "table"
+question = "Wie schnell muss die Instandhaltung kommen, wenn eine Anlage steht und ein Kundenauftrag betroffen ist?"
+answer = "Innerhalb von {{f.stoerung.reaktion}} (Priorität 1)."
+sources = ["prod-10"]
+evidence = ["| 1 | Anlage steht, Kundenauftrag betroffen | {{f.stoerung.reaktion}} |"]
+
+[[q]]
+id = "prod-q13"
+type = "table"
+question = "Wann ist der nächste Hydraulikölwechsel an der KP3?"
+answer = "Am 28.03.2026, durch den Hersteller-Service."
+sources = ["prod-04"]
+evidence = ["| KP3 Mehrstufenpresse | Hydraulikölwechsel und Filter | jährlich | Hersteller-Service | 28.03.2026 |"]
+
+[[q]]
+id = "prod-q14"
+type = "table"
+question = "Von wann bis wann geht die Spätschicht?"
+answer = "{{f.schicht.spaet}}."
+sources = ["prod-09"]
+evidence = ["| Spätschicht | {{f.schicht.spaet}} |"]
+
+[[q]]
+id = "prod-q15"
+type = "table"
+question = "An der GW2 greift die Gutseite des Lehrrings nicht. Was tue ich?"
+answer = "Backenabstand vergrößern und 3 Teile neu prüfen."
+sources = ["prod-02"]
+evidence = ["| Gewinde zu eng (Gutseite greift nicht) | Backenabstand vergrößern, 3 Teile neu prüfen |"]
+
+[[q]]
+id = "prod-q16"
+type = "multi"
+question = "Warum gibt es KV-933-06030-GV nicht mehr, und was bieten wir stattdessen an?"
+answer = "Die gelbe Chromatierung enthält sechswertiges Chrom (Cr(VI)) und wird seit 2025 nicht mehr angeboten. Nachfolger ist KV-933-06030-VZ (galvanisch verzinkt)."
+sources = ["prod-07", "vert-20"]
+evidence = ["sechswertiges Chrom (Cr(VI))", "Auslaufartikel, Nachfolger KV-933-06030-VZ"]
+
+[[q]]
+id = "prod-q17"
+type = "multi"
+question = "Ein Kunde fragt nach Zylinderschrauben 12.9 verzinkt. Geht das, und welche Härte haben 12.9-Schrauben?"
+answer = "Nein: 10.9 und 12.9 werden wegen der Gefahr der Wasserstoffversprödung nicht galvanisch verzinkt, sondern schwarz geliefert; Anfragen gehen an die Leitung Qualitätsmanagement. Die Härte für 12.9 beträgt 39 bis 44 HRC."
+sources = ["prod-07", "qual-03"]
+evidence = ["Teile der Festigkeitsklassen 10.9 und 12.9 werden nicht galvanisch verzinkt", "| 12.9 | 39 bis 44 HRC |"]
+
+[[q]]
+id = "prod-q18"
+type = "multi"
+question = "Nach einer Reparatur am Werkzeugraum der KP3: Welche Prüfung ist nötig, und wie viele Teile davon prüft die Endprüfung auf Härte bei einem Los von 30.000 Stück?"
+answer = "Freigabe durch die Schichtleitung und Erstteilprüfung wie nach einem Werkzeugwechsel (die ersten 5 Teile an die Endprüfung). Bei einem Los von 30.000 Stück werden 5 Teile auf Härte geprüft."
+sources = ["prod-10", "prod-01", "qual-03"]
+evidence = ["Erstteilprüfung wie nach einem Werkzeugwechsel", "die ersten {{f.kp3.erstteile}} an die Endprüfung", "| 5.001 bis 50.000 | 13 Teile | 5 Teile |"]
+
+[[q]]
+id = "prod-q19"
+type = "none"
+question = "Wie hoch ist der Maschinenstundensatz der Pressen?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Stundensatz", "Maschinenstundensatz"]
+
+[[q]]
+id = "prod-q20"
+type = "none"
+question = "Wie viel Strom verbraucht die KP3 im Jahr?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["kWh", "Stromverbrauch", "Energieverbrauch"]

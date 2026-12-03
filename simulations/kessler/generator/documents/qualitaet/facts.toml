@@ -1,0 +1,44 @@
+# Facts used in /qualitaet documents and questions ({{f.section.key}}).
+
+[wareneingang]
+rfa_teile = "3 Teile je Charge"
+mo_a4 = "mindestens 2,0 %"
+draht_stichprobe = "5 Ringe je Lieferung"
+sperrlager = "Sperrlager Q (Halle 1, gelb markiert)"
+
+[endpruefung]
+haerte_88 = "22 bis 32 HRC"
+haerte_109 = "32 bis 39 HRC"
+haerte_129 = "39 bis 44 HRC"
+schicht_vz = "mindestens 8 µm"
+
+[zeugnis]
+anforderung = "bei der Bestellung"
+nachtraeglich = "35 Euro"
+frist = "2 Arbeitstage"
+aufbewahrung = "10 Jahre"
+
+[reklamation]
+eingang = "24 Stunden"
+sofort = "48 Stunden"
+abschluss = "20 Arbeitstagen"
+
+[lieferanten]
+gewicht_qualitaet = "50 %"
+gewicht_liefertreue = "30 %"
+gewicht_preis = "20 %"
+grenze_a = "85 Punkte"
+grenze_b = "70 Punkte"
+
+[pruefmittel]
+messschieber = "12 Monate"
+lehrringe = "6 Monate"
+haertepruefer = "12 Monate"
+schichtdicke = "6 Monate"
+
+[ziele]
+ppm_2025 = "200 ppm"
+ppm_2026 = "150 ppm"
+liefertreue_2025 = "95 %"
+liefertreue_2026 = "96 %"
+reklamationen_2026 = "höchstens 12 Kundenreklamationen"

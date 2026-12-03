@@ -1,0 +1,14 @@
+# Facts used in /personal/betriebsvereinbarungen documents and questions ({{f.section.key}}).
+# Readable by HR, Management and the works council.
+
+[ki]
+speicher_alt = "90 Tage"
+speicher_neu = "30 Tage"
+nachtrag_ab = "1. April 2026"
+min_gruppe = "5 Personen"
+zugriff = "nur gemeinsam durch die IT-Administration und ein Mitglied des Betriebsrats"
+
+[gleitzeit]
+plus_max = "40 Stunden"
+minus_max = "20 Stunden"
+gelb_ab = "25 Plusstunden"

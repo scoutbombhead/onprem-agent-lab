@@ -1,0 +1,13 @@
+# Document rendering (render.py). Pinned; install in a venv:
+#   python -m venv .venv && .venv/bin/pip install -r simulations/kessler/generator/requirements.txt
+# catalogue.py and customers.py need only the standard library.
+reportlab==5.1.3
+python-docx==1.2.0
+openpyxl==3.1.5
+pillow==13.0.0
+# transitive
+charset-normalizer==3.5.3
+et_xmlfile==2.0.0
+lxml==6.2.1
+typing_extensions==4.16.0
+pypdf==7.2.0  # text extraction for checks (render.py, step 6 validation)

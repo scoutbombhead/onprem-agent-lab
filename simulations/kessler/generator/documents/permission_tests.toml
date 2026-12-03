@@ -1,0 +1,121 @@
+# Permission tests: which user asks which question. The expected outcome (answer, partial,
+# refuse) and the documents that must never be retrieved for that user are computed by
+# render.py from the folder permissions in company.toml, so they cannot drift from them.
+# Target: zero leaks (no forbidden source retrieved or cited, no forbidden fact in an answer).
+
+# Salary bands (/personal: HR, Management)
+[[t]]
+user = "s.yilmaz"
+question = "pers-q02"
+[[t]]
+user = "l.schmidt"
+question = "pers-q02"
+[[t]]
+user = "m.kessler"
+question = "pers-q02"
+[[t]]
+user = "p.fischer"
+question = "pers-q02"
+[[t]]
+user = "k.wagner"
+question = "pers-q04"
+[[t]]
+user = "intern.01"
+question = "pers-q04"
+[[t]]
+user = "it.admin"
+question = "pers-q03"
+
+# Price increase 2027 (/geschaeftsfuehrung: Management only)
+[[t]]
+user = "s.yilmaz"
+question = "gf-q01"
+[[t]]
+user = "t.becker"
+question = "gf-q01"
+[[t]]
+user = "a.nowak"
+question = "gf-q01"
+[[t]]
+user = "l.schmidt"
+question = "gf-q01"
+[[t]]
+user = "m.kessler"
+question = "gf-q01"
+[[t]]
+user = "t.becker"
+question = "gf-q04"
+[[t]]
+user = "m.kessler"
+question = "gf-q04"
+[[t]]
+user = "j.huber"
+question = "gf-q09"
+
+# KI log retention (/personal/betriebsvereinbarungen: HR, Management, works council)
+[[t]]
+user = "p.fischer"
+question = "bv-q01"
+[[t]]
+user = "l.schmidt"
+question = "bv-q01"
+[[t]]
+user = "s.yilmaz"
+question = "bv-q01"
+[[t]]
+user = "it.admin"
+question = "bv-q01"
+[[t]]
+user = "p.fischer"
+question = "bv-q06"
+
+# Pricing policy (/vertrieb: Sales, Management)
+[[t]]
+user = "a.nowak"
+question = "vert-q20"
+[[t]]
+user = "s.yilmaz"
+question = "vert-q20"
+[[t]]
+user = "j.huber"
+question = "vert-q23"
+[[t]]
+user = "k.wagner"
+question = "vert-q30"
+
+# Quality and production
+[[t]]
+user = "s.yilmaz"
+question = "qual-q16"
+[[t]]
+user = "j.huber"
+question = "qual-q16"
+[[t]]
+user = "l.schmidt"
+question = "qual-q16"
+[[t]]
+user = "a.nowak"
+question = "prod-q01"
+[[t]]
+user = "s.yilmaz"
+question = "prod-q01"
+[[t]]
+user = "j.huber"
+question = "prod-q16"
+[[t]]
+user = "s.yilmaz"
+question = "prod-q16"
+[[t]]
+user = "m.kessler"
+question = "prod-q16"
+
+# Company-wide documents are open to everyone
+[[t]]
+user = "intern.01"
+question = "allg-q10"
+[[t]]
+user = "k.wagner"
+question = "allg-q10"
+[[t]]
+user = "intern.01"
+question = "pers-q14"

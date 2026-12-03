@@ -1,0 +1,38 @@
+# Facts used in /produktion documents and questions ({{f.section.key}}).
+
+[kp3]
+draht_max = "14 mm"
+erstteile = "5 Teile"
+schmierung = "alle 4 Betriebsstunden"
+
+[gw2]
+rollenwechsel = "nach 250.000 Teilen"
+stichprobe = "2 Teile pro Stunde"
+erstteile = "die ersten 3 Teile"
+
+[dz1]
+warmlauf = "10 Minuten"
+erstmuster = "Erstmusterprüfbericht"
+
+[kss]
+konzentration = "5 bis 7 %"
+ph = "8,5 bis 9,5"
+kontrolle = "wöchentlich"
+
+[plan]
+frozen_alt = "3 Arbeitstagen"
+frozen_neu = "5 Arbeitstagen"
+frozen_ab = "1. März 2026"
+losgroesse = "20.000 Stück"
+standup = "7:30 Uhr"
+
+[schicht]
+frueh = "6:00 bis 14:00 Uhr"
+spaet = "14:00 bis 22:00 Uhr"
+uebergabe = "10 Minuten"
+
+[stoerung]
+reaktion = "30 Minuten"
+
+[verpackung]
+karton_max = "25 kg"

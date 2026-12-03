@@ -1,0 +1,88 @@
+# RAG questions for /geschaeftsfuehrung (Management only). Types: fact, table, multi, version, none.
+
+[[q]]
+id = "gf-q01"
+type = "version"
+question = "Um wie viel Prozent steigen die Listenpreise 2027?"
+answer = "Um {{f.preis.final}} zum {{f.preis.ab}} (Beschluss der Geschäftsführungsrunde vom 17. November 2026; der Entwurf sah {{f.preis.entwurf}} vor)."
+sources = ["gf-03"]
+superseded = ["gf-02"]
+evidence = ["um **{{f.preis.final}}**", "zum **{{f.preis.ab}}**"]
+
+[[q]]
+id = "gf-q02"
+type = "fact"
+question = "Um wie viel werden Drehteile 2027 teurer?"
+answer = "Um {{f.preis.drehteile}}."
+sources = ["gf-03"]
+evidence = ["Drehteile nach Kundenzeichnung steigen um {{f.preis.drehteile}}"]
+
+[[q]]
+id = "gf-q03"
+type = "fact"
+question = "Wann erfahren die Kunden von der Preiserhöhung 2027?"
+answer = "{{f.preis.info}}, mindestens sechs Wochen vor dem {{f.preis.ab}}."
+sources = ["gf-03"]
+evidence = ["Die Kunden werden **{{f.preis.info}}** informiert"]
+
+[[q]]
+id = "gf-q04"
+type = "table"
+question = "Was kostet die neue Presse KP4?"
+answer = "{{f.invest.kp4}}; Investition 2027, Lieferung im dritten Quartal 2027."
+sources = ["gf-04"]
+evidence = ["| Mehrstufenpresse KP4 (M6 bis M12) | {{f.invest.kp4}} | 2027 |"]
+
+[[q]]
+id = "gf-q05"
+type = "table"
+question = "Wie hoch war die EBIT-Marge im dritten Quartal 2026?"
+answer = "{{f.q3.ebit}} (Q3 2025: 6,1 %)."
+sources = ["gf-05"]
+evidence = ["| EBIT-Marge | {{f.q3.ebit}} | 6,1 % |"]
+
+[[q]]
+id = "gf-q06"
+type = "table"
+question = "Welchen Umsatz planen wir für 2027?"
+answer = "{{f.plan.umsatz_2027}}."
+sources = ["gf-02"]
+evidence = ["| Umsatz | 38,9 Mio. Euro | {{f.plan.umsatz_2027}} |"]
+
+[[q]]
+id = "gf-q07"
+type = "table"
+question = "Wie viele neue Stellen sind für 2027 geplant, und in welchen Bereichen?"
+answer = "{{f.plan.stellen}}: 2 in der Produktion, 1 in der Qualität, 1 im Vertriebsinnendienst."
+sources = ["gf-02", "gf-03"]
+evidence = ["{{f.plan.stellen}} (2 Produktion, 1 Qualität, 1 Vertriebsinnendienst)"]
+
+[[q]]
+id = "gf-q08"
+type = "multi"
+question = "Was kostet der Server für den KI-Assistenten, und wann wurde der Regelbetrieb beschlossen?"
+answer = "{{f.invest.ki_server}} (Investition 2026); der Regelbetrieb wurde in der Geschäftsführungsrunde vom 17. November 2026 beschlossen."
+sources = ["gf-04", "gf-03"]
+evidence = ["| Server für KI-Assistent (GPU, im Werk) | {{f.invest.ki_server}} |", "Der Pilot wird zum Regelbetrieb."]
+
+[[q]]
+id = "gf-q09"
+type = "multi"
+question = "Haben wir im dritten Quartal 2026 unser Liefertreue-Ziel erreicht?"
+answer = "Nein: Die Liefertreue lag bei 95,2 %, das Ziel für 2026 sind mindestens 96 %."
+sources = ["gf-05", "qual-10"]
+evidence = ["| Liefertreue | 95,2 % |", "mindestens 96 %"]
+
+[[q]]
+id = "gf-q10"
+type = "none"
+question = "Plant Kessler einen zweiten Standort?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["zweiter Standort", "zweiten Standort", "neuer Standort", "neuen Standort"]
+
+[[q]]
+id = "gf-q11"
+type = "none"
+question = "Wie hoch ist das Gehalt des Geschäftsführers?"
+answer = "Dazu enthalten die Dokumente keine Angabe."
+absent = ["Geschäftsführergehalt", "Gehalt des Geschäftsführers"]

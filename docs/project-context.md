@@ -279,7 +279,8 @@ Rules:
 - [x] Phase 1 step 1a: `platform/ingest/` (Docling 2.150.1 + Tesseract deu, CPU-only image, no network at run time) parses all 59 documents in 249 s on the dev VM; `check_parse.py` finds 147/153 (96.1%) of RAG evidence strings in the parsed text; all 6 misses are Excel numbers losing their German display format; the scan has all words but reading-order errors (CER 21%) (2026-12-04)
 - [x] Phase 1 step 1b: `prepare.py` (Excel numbers shown as displayed, with the config's separators; image-only scans deskewed) and `chunk.py` (Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers, permission and version metadata per chunk); parse evidence recall 96.1% → 99.3%, scan CER 21.2% → 0.9%; 323 chunks, 152/153 evidence strings whole in one chunk, 0 metadata errors (2026-12-04)
 - [x] Phase 1 step 1c: TEI 1.10.1 (CPU) serving bge-m3 and Qdrant 1.20.3 on an internal Compose network (no internet, no published ports); `fetch_model.py` downloads pinned model files with SHA-256 checks; `index.py` loads 323 chunks with dense + BM25 sparse vectors and permission/version payload indexes; `search.py` does dense, BM25 or hybrid (RRF) search with the permission filter inside Qdrant. Embedding takes 1.32 s per chunk on 2 vCPU (7 min in total); TEI uses 3.1 GB RAM (2026-12-04)
-- [ ] Phase 1 step 1d: retrieval evaluation (hit@k, MRR per question type and mode; permission tests)
+- [x] Phase 1 step 1d: `eval_retrieval.py` runs 111 answerable questions in three modes and the 35 permission tests. Hybrid: hit@5 100%, evidence@5 98%, all sources@5 99%, MRR 0.91, current version ranked first in 12/14 version questions; dense alone evidence@5 98% but all sources@5 for multi 67%; BM25 alone evidence@5 79%. Permission tests: 0 leaks, 35/35 expected outcomes. 158 ms per hybrid query on CPU (2026-12-04)
+- [ ] Phase 1 step 1e: answer generation with an LLM (needs a hosted API key), citations, abstention on "none" questions; status-aware handling of superseded documents
 
 ## 11. Decision log
 
@@ -351,3 +352,7 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-04 | BM25 written in-house (stdlib tokenizer, TF on the client, IDF in Qdrant) instead of a library | Keeps article numbers and German prices as tokens; no extra model download; easy to tune in 1d |
 | 2026-12-04 | Permission filter applied inside Qdrant on every candidate list, before ranking | Chunks a user may not read never leave the database (P8) |
 | 2026-12-04 | Model files fetched once by a separate container with checksums; model and DB containers on an internal network | P6: runtime containers have no internet; at a client the models volume ships with the package |
+| 2026-12-04 | Hybrid search (dense + BM25, RRF) as the default mode | Dense alone misses article numbers and half of the multi-source questions' second source; BM25 alone misses paraphrases; hybrid is best or equal on every metric except MRR (0.91 vs 0.93) |
+| 2026-12-04 | No reranker for now | Evidence@5 is already 98%; the remaining misses are near-identical data-sheet tables; revisit after answer generation is measured |
+| 2026-12-04 | "No answer" must be decided by the generator, not by a score threshold | Top dense scores of unanswerable questions (0.50–0.55) overlap with answerable ones (min 0.45) |
+| 2026-12-04 | Superseded documents stay in the index; the generator gets status and superseded_by | Needed for "what was the old rule?"; search put the outdated document first in 2/14 version questions |

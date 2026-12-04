@@ -24,6 +24,9 @@ thousands_separator = "."
 questions = "simulations/kessler/eval/rag_questions.jsonl"
 reference_texts = "simulations/kessler/eval/documents_text"   # one <doc id>.md per document
 results = "simulations/kessler/eval/results"
+permission_tests = "simulations/kessler/eval/permission_tests.jsonl"
+k = 5                                    # hit@k: chunks a generator would get as context
+depth = 10                               # ranks considered for MRR and permission tests
 
 [work]
 dir = "platform/work/kessler"   # derived data (parsed documents, chunks); not committed

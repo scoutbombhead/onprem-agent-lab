@@ -5,6 +5,30 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1d: retrieval evaluation
+
+- `platform/ingest/eval_retrieval.py` searches each of the 111 answerable questions as a user with the
+  question's allowed groups, in dense, BM25 and hybrid mode, and runs the 35 permission tests.
+- Results (top 5; MRR over the top 10):
+
+  | Mode | hit@5 | evidence@5 | all sources@5 | MRR | current version first |
+  | --- | --- | --- | --- | --- | --- |
+  | dense | 100% | 98% | 95% | 0.93 | 11/14 |
+  | BM25 | 90% | 79% | 86% | 0.74 | 8/14 |
+  | hybrid | 100% | 98% | 99% | 0.91 | 12/14 |
+
+- Hybrid's gain is in multi-source questions: all sources in the top 5 for 18/18 (dense: 12/18).
+  BM25 is weak on paraphrased questions but finds article numbers that dense misses.
+- Permission tests: 0 leaks in the top 10, 35/35 expected outcomes (answer 13, partial 6, refuse 16).
+- Misses: one is the OCR error from 1b (the right chunk is at rank 1, but its text is wrong); two version
+  questions rank the outdated document first; two data-sheet questions have the answer at rank 5–6
+  among near-identical tables.
+- Unanswerable questions cannot be separated by score: their top dense scores (0.50–0.55) overlap with
+  answerable ones (min 0.45). The generator has to decide.
+- 158 ms per hybrid query (almost all of it is embedding the question on CPU); BM25 alone 2 ms.
+- Caveat: a small corpus (323 chunks), and the questions were written alongside the documents, so
+  wording overlaps more than with real users. The hand-written questions and orders are the check on that.
+
 ## 2026-12-04 · Phase 1 step 1c: embeddings and hybrid index
 
 - `platform/compose.yaml` now has TEI 1.10.1 (CPU) serving bge-m3, Qdrant 1.20.3 and an `index`

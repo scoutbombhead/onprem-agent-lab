@@ -36,6 +36,7 @@ tokenizer = "bge-m3"   # tokenizer of the embedding model, baked into the ingest
 max_tokens = 512       # per chunk incl. headings; small enough for precise retrieval, large enough for a table section
 spreadsheet_notes = true   # attach a workbook's note cells (e.g. units) to every data-table chunk
 notes_max_tokens = 150
+row_chunks_min_rows = 15  # tables with at least this many rows: one chunk per row (header repeated)
 
 [index]
 collection = "kessler"
@@ -44,6 +45,8 @@ model_revision = "5617a9f61b028005a4858fdac845db406aefb181"
 qdrant_url = "http://qdrant:6333"
 batch = 16
 prefetch = 20                            # candidates per method before hybrid fusion
+prefer_current = true                    # successor of a superseded document goes first (search.py)
+max_rows_per_table = 2                   # rows of one lookup table kept in the results (search.py)
 
 [permissions]
 everyone_group = "Everyone"              # readable_by value that means "all employees"

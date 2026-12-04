@@ -15,6 +15,10 @@ Output: <work dir>/chunks.jsonl, one chunk per line:
     id, doc_id, path, title, version, date, status, superseded_by, readable_by, scanned,
     headings, pages, notes, tokens, text (the chunk itself), embed_text (title + headings + notes + text)
 
+Lookup tables (at least row_chunks_min_rows rows, e.g. price lists and data sheets): one chunk per row,
+with the header (and label rows) repeated, so a search for one article finds exactly its row instead
+of a ~20-row slice that looks like its neighbours.
+
 Spreadsheets: notes in single-column cells (units, validity, weighting) are attached to every chunk
 that holds a data table, because they often sit on another sheet than the table they explain.
 
@@ -89,8 +93,20 @@ def spreadsheet_notes(doc, tokenizer, max_tokens):
     return " ".join(out)
 
 
+def table_rows(table):
+    """One Markdown snippet per data row of a lookup table: label rows, header row, the row itself.
+
+    The header is the first row whose cells are all filled; rows above it (e.g. 'Stahl 12.9, schwarz')
+    are labels that every row snippet repeats."""
+    grid = [[" ".join(c.text.split()).replace("|", "/") for c in row] for row in table.data.grid]
+    h = next((i for i, row in enumerate(grid[:3]) if all(row)), 0)
+    labels = [" ".join(dict.fromkeys(x for x in row if x)) for row in grid[:h]]
+    header = "| " + " | ".join(grid[h]) + " |\n|" + "---|" * len(grid[h])
+    return ["\n".join(labels + [header, "| " + " | ".join(row) + " |"]) for row in grid[h + 1:] if any(row)]
+
+
 def main():
-    from docling_core.types.doc import DoclingDocument
+    from docling_core.types.doc import DoclingDocument, TableItem
 
     cfg = tomllib.loads((REPO / "platform" / sys.argv[1]).read_text(encoding="utf-8"))
     c = cfg["chunk"]
@@ -106,15 +122,34 @@ def main():
             if f["format"] == "xlsx" and c.get("spreadsheet_notes", True) else ""
         # title (and notes) are prepended to every chunk's embed_text, so leave room for them
         chunker = make(c["max_tokens"] - tokenizer.count_tokens(meta.get("title", "") + "\n" + notes + "\n"))
-        for n, ch in enumerate(chunker.chunk(dl_doc=doc), start=1):
-            headings = list(ch.meta.headings or [])
-            pages = sorted({p.page_no for item in ch.meta.doc_items for p in (item.prov or [])})
+        min_rows = c.get("row_chunks_min_rows", 0)
+        lookup = {t.self_ref: t for t, _ in doc.iterate_items()
+                  if min_rows and isinstance(t, TableItem) and t.data.num_cols > 1 and t.data.num_rows >= min_rows}
+        table_headings = {}  # lookup table -> headings of the section it appeared in
+
+        def add(cid, headings, pages, chunk_notes, text):
             context = [meta.get("title", "")] + [h for h in headings if h != meta.get("title")]
-            chunk_notes = notes if notes and has_data_table(ch) else ""
-            embed_text = "\n".join([x for x in context + [chunk_notes] if x] + [ch.text])
-            rows.append({"id": f"{meta['doc_id']}#{n:03d}", **meta, "headings": headings, "pages": pages,
-                         "notes": chunk_notes, "tokens": tokenizer.count_tokens(embed_text), "text": ch.text,
-                         "embed_text": embed_text})
+            embed_text = "\n".join([x for x in context + [chunk_notes] if x] + [text])
+            rows.append({"id": cid, **meta, "headings": headings, "pages": pages, "notes": chunk_notes,
+                         "tokens": tokenizer.count_tokens(embed_text), "text": text, "embed_text": embed_text})
+
+        n = 0
+        for ch in chunker.chunk(dl_doc=doc):
+            headings = list(ch.meta.headings or [])
+            refs = [i.self_ref for i in ch.meta.doc_items]
+            if any(r in lookup for r in refs):
+                # lookup-table sections are replaced by one chunk per row (below); keep their headings
+                for r in refs:
+                    table_headings.setdefault(r, headings)
+                if all(r in lookup for r in refs):
+                    continue
+            n += 1
+            pages = sorted({p.page_no for item in ch.meta.doc_items for p in (item.prov or [])})
+            add(f"{meta['doc_id']}#{n:03d}", headings, pages, notes if notes and has_data_table(ch) else "", ch.text)
+        for ti, (ref, table) in enumerate(lookup.items(), start=1):
+            pages = sorted({p.page_no for p in (table.prov or [])})
+            for ri, text in enumerate(table_rows(table), start=1):
+                add(f"{meta['doc_id']}#t{ti:02d}r{ri:03d}", table_headings.get(ref, []), pages, notes, text)
 
     out = work / "chunks.jsonl"
     with out.open("w", encoding="utf-8", newline="\n") as fh:

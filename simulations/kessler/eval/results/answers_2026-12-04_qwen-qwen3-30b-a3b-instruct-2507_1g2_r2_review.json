@@ -1,0 +1,166 @@
+{
+  "_about": "Verdicts carried from earlier runs where the answer text is identical; the rest reviewed by hand.",
+  "allg-q01": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q05": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q08": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q10": {
+    "verdict": "correct",
+    "note": "Parkplatz Nord; omits the name 'Sammelplatz A'.",
+    "carried": true
+  },
+  "gf-q03": {
+    "verdict": "correct",
+    "note": "Mitte Januar 2027 is what was asked; the six-week lead is extra.",
+    "carried": true
+  },
+  "pers-q08": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "pers-q14": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "prod-q04": {
+    "verdict": "wrong",
+    "note": "'alle zwei Stunden mit zwei Teilen pro Stunde' is self-contradictory; the rule is 2 parts per hour.",
+    "carried": true
+  },
+  "prod-q06": {
+    "verdict": "correct",
+    "note": "Concentration and check interval right; the pH range was not asked.",
+    "carried": true
+  },
+  "prod-q07": {
+    "verdict": "correct",
+    "note": "When and where right; the duration was not asked.",
+    "carried": true
+  },
+  "qual-q04": {
+    "verdict": "incomplete",
+    "note": "20 working days right; misses cause and corrective action, appends the no-answer sentence.",
+    "carried": true
+  },
+  "qual-q08": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "qual-q09": {
+    "verdict": "correct",
+    "note": "Omits the name Anna Nowak (not asked).",
+    "carried": true
+  },
+  "qual-q17": {
+    "verdict": "correct",
+    "note": "Class B and the talk with purchasing; omits points and date.",
+    "carried": true
+  },
+  "qual-q18": {
+    "verdict": "incomplete",
+    "note": "8 µm right; claims the calibration interval is not in the sources (every 6 months).",
+    "carried": true
+  },
+  "vert-q05": {
+    "verdict": "incomplete",
+    "note": "Yes and 30 days right; misses the 15 % restocking fee.",
+    "carried": true
+  },
+  "vert-q10": {
+    "verdict": "correct",
+    "note": "VE 500 right; the article number was not asked.",
+    "carried": true
+  },
+  "vert-q11": {
+    "verdict": "incomplete",
+    "note": "Asked for one rod; gives 75,464 kg per 100 pieces without converting.",
+    "carried": true
+  },
+  "vert-q19": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q20": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q21": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q24": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "gf-q04": {
+    "verdict": "correct",
+    "note": "1,2 Mio. Euro right; the year was not asked."
+  },
+  "pers-q06": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "pers-q10": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "bv-q02": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q11": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q17": {
+    "verdict": "incomplete",
+    "note": "Black, not zinc-plated, and 39-44 HRC right; no reason, no routing; says the documents do not state whether zinc plating is possible."
+  },
+  "qual-q15": {
+    "verdict": "correct",
+    "note": "Supplier and score right; the action-plan date was not asked."
+  },
+  "qual-q16": {
+    "verdict": "incomplete",
+    "note": "RFA, 3 parts per batch, replaces the hardness test right; misses the 2,0 % molybdenum limit."
+  },
+  "vert-q03": {
+    "verdict": "correct",
+    "note": "Threshold right; the fee below it was not asked."
+  },
+  "vert-q13": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q22": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q23": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q31": {
+    "verdict": "incomplete",
+    "note": "Right rule (written confirmation first) but does not say the order goes to the sales manager."
+  },
+  "_note_qual-q19": "Unanswerable question answered with a guess ('voraussichtlich im Januar 2026'); counted by the automatic check as a failed abstention."
+}

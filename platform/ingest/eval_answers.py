@@ -18,7 +18,7 @@ is merged into the summary.
 
 Records model, settings, tokens and time per item (design rule P11).
 
-    python ingest/eval_answers.py config/kessler.toml [--limit N] [--only id1,id2]
+    python ingest/eval_answers.py config/kessler.toml [--limit N] [--only id1,id2] [--tag 1g] [--runs 3]
     python ingest/eval_answers.py config/kessler.toml --rescore <results file>   # no model calls
 """
 
@@ -166,6 +166,7 @@ def main():
     ap.add_argument("--only")
     ap.add_argument("--rescore", help="results file to re-score without model calls")
     ap.add_argument("--tag", default="", help="added to the results file name, e.g. the build step")
+    ap.add_argument("--runs", type=int, default=1, help="repeat the whole run; one file per run plus a summary")
     args = ap.parse_args()
     cfg = tomllib.loads((REPO / "platform" / args.config).read_text(encoding="utf-8"))
     ev = cfg["evaluation"]
@@ -188,17 +189,28 @@ def main():
         if args.limit:
             questions, tests = questions[:args.limit], tests[:max(0, args.limit // 4)]
         model = settings()[2]
-        t_all = time.perf_counter()
-        rows, perm_rows = generate(cfg, questions, tests, by_q)
-        result = {"run": "answers", "date": dt.date.today().isoformat(), "model": model,
-                  "settings": {k: v for k, v in cfg["answer"].items() if k != "labels"},
-                  "retrieval": {"mode": "hybrid", "prefetch": cfg["index"].get("prefetch")},
-                  "seconds_total": round(time.perf_counter() - t_all, 1)}
         slug = re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
-        tag = f"_{args.tag}" if args.tag else ""
-        result["tag"] = args.tag
-        path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{tag}{'_partial' if args.limit or args.only else ''}.json"
+        partial = "_partial" if args.limit or args.only else ""
+        results = []
+        for run in range(1, args.runs + 1):
+            t_all = time.perf_counter()
+            rows, perm_rows = generate(cfg, questions, tests, by_q)
+            tag = "_".join(x for x in [args.tag, f"r{run}" if args.runs > 1 else ""] if x)
+            result = {"run": "answers", "date": dt.date.today().isoformat(), "model": model, "tag": tag,
+                      "settings": {k: v for k, v in cfg["answer"].items() if k != "labels"},
+                      "retrieval": {"mode": "hybrid", "prefetch": cfg["index"].get("prefetch"),
+                                    "prefer_current": cfg["index"].get("prefer_current", False)},
+                      "seconds_total": round(time.perf_counter() - t_all, 1)}
+            path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{'_' + tag if tag else ''}{partial}.json"
+            results.append(write(path, result, rows, perm_rows, by_q))
+        if args.runs > 1:
+            write_runs(REPO / ev["results"] / f"answers_{results[0]['date']}_{slug}"
+                       f"{'_' + args.tag if args.tag else ''}_runs{partial}.json", results)
+        return
+    write(path, result, rows, perm_rows, by_q)
 
+
+def write(path, result, rows, perm_rows, by_q):
     score(rows, perm_rows, by_q)
     review_path = path.with_name(path.stem + "_review.json")
     review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
@@ -207,6 +219,33 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(result["summary"], ensure_ascii=False, indent=2))
+    print(f"details in {path.relative_to(REPO)}")
+    return result
+
+
+def write_runs(path, results):
+    """Across repeated runs: the automatic score per run, and which questions pass only sometimes."""
+    passes = defaultdict(list)
+    for res in results:
+        for r in res["questions"]:
+            if r["ok"] is not None:
+                passes[r["id"]].append(bool(r["ok"]))
+    scores = [sum(r["ok"] is True for r in res["questions"]) for res in results]
+    checked = sum(r["ok"] is not None for r in results[0]["questions"])
+    out = {"run": "answers_repeated", "date": results[0]["date"], "model": results[0]["model"],
+           "runs": [res["tag"] for res in results],
+           "auto_correct_per_run": [f"{s}/{checked}" for s in scores],
+           "auto_correct_mean": round(sum(scores) / len(scores), 1),
+           "auto_correct_range": [min(scores), max(scores)],
+           "always_pass": sum(all(v) for v in passes.values()),
+           "never_pass": sorted(i for i, v in passes.items() if not any(v)),
+           "unstable": sorted(i for i, v in passes.items() if any(v) and not all(v)),
+           "identical_answers_all_runs": sum(len({res["questions"][i]["answer"] for res in results}) == 1
+                                            for i in range(len(results[0]["questions"]))),
+           "refuse_with_reference_facts": sorted({i for res in results
+                                                  for i in res["summary"]["refuse_with_reference_facts"]})}
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(out, ensure_ascii=False, indent=2))
     print(f"details in {path.relative_to(REPO)}")
 
 

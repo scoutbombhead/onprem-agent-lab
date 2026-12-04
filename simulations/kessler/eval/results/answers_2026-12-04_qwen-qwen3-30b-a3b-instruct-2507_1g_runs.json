@@ -1,0 +1,61 @@
+{
+  "run": "answers_repeated",
+  "date": "2026-12-04",
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "runs": [
+    "1g_r1",
+    "1g_r2",
+    "1g_r3"
+  ],
+  "auto_correct_per_run": [
+    "86/99",
+    "84/99",
+    "87/99"
+  ],
+  "auto_correct_mean": 85.7,
+  "auto_correct_range": [
+    84,
+    87
+  ],
+  "always_pass": 83,
+  "never_pass": [
+    "gf-q04",
+    "gf-q08",
+    "prod-q06",
+    "prod-q07",
+    "prod-q17",
+    "qual-q15",
+    "qual-q16",
+    "qual-q18",
+    "vert-q03",
+    "vert-q05",
+    "vert-q10",
+    "vert-q11"
+  ],
+  "unstable": [
+    "gf-q01",
+    "gf-q03",
+    "gf-q09",
+    "qual-q04"
+  ],
+  "identical_answers_all_runs": 56,
+  "refuse_with_reference_facts": [],
+  "reviewed_per_run": [
+    {
+      "correct": 103,
+      "incomplete": 6,
+      "wrong": 2
+    },
+    {
+      "correct": 100,
+      "incomplete": 10,
+      "wrong": 1
+    },
+    {
+      "correct": 103,
+      "incomplete": 5,
+      "wrong": 3
+    }
+  ],
+  "_about": "auto_* counts include the 10 unanswerable questions (99 automatically checked); reviewed_per_run covers the 111 answerable questions after manual review of every answer that failed or had no automatic check."
+}

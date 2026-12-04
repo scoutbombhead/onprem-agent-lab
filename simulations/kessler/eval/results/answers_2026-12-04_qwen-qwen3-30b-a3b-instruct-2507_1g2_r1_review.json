@@ -1,0 +1,181 @@
+{
+  "_about": "Verdicts carried from earlier runs where the answer text is identical; the rest reviewed by hand.",
+  "allg-q01": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q05": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q10": {
+    "verdict": "correct",
+    "note": "Parkplatz Nord; omits the name 'Sammelplatz A'.",
+    "carried": true
+  },
+  "gf-q01": {
+    "verdict": "correct",
+    "note": "4,5 % right; the date 1 March was not asked.",
+    "carried": true
+  },
+  "gf-q03": {
+    "verdict": "correct",
+    "note": "Mitte Januar 2027 is what was asked; the six-week lead is extra.",
+    "carried": true
+  },
+  "gf-q04": {
+    "verdict": "correct",
+    "note": "1,2 Mio. Euro right; the year was not asked.",
+    "carried": true
+  },
+  "gf-q09": {
+    "verdict": "incomplete",
+    "note": "'Nein' and the 96 % target right; does not give the actual 95,2 %.",
+    "carried": true
+  },
+  "pers-q06": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "pers-q08": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "pers-q14": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "bv-q02": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "prod-q04": {
+    "verdict": "incomplete",
+    "note": "Says 'zweimal pro Stunde'; the rule is 2 parts per hour, which is not the same.",
+    "carried": true
+  },
+  "prod-q06": {
+    "verdict": "correct",
+    "note": "Concentration and check interval right; the pH range was not asked.",
+    "carried": true
+  },
+  "prod-q07": {
+    "verdict": "correct",
+    "note": "When and where right; the duration was not asked.",
+    "carried": true
+  },
+  "qual-q08": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "qual-q14": {
+    "verdict": "correct",
+    "note": "Class B is the classification asked for; the points are extra.",
+    "carried": true
+  },
+  "qual-q18": {
+    "verdict": "incomplete",
+    "note": "8 µm and 5 parts right; claims the calibration interval is not in the sources (it is: every 6 months).",
+    "carried": true
+  },
+  "vert-q11": {
+    "verdict": "incomplete",
+    "note": "Asked for one rod; gives 75,464 kg per 100 pieces without converting to about 0,75 kg.",
+    "carried": true
+  },
+  "vert-q19": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q21": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q23": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q24": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q08": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "gf-q08": {
+    "verdict": "incomplete",
+    "note": "85.000 Euro right; 'im November 2026' instead of 17. November 2026."
+  },
+  "pers-q10": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q11": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q17": {
+    "verdict": "incomplete",
+    "note": "No, hydrogen embrittlement as the reason and 39-44 HRC right; no routing to quality management."
+  },
+  "qual-q09": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "qual-q15": {
+    "verdict": "correct",
+    "note": "Supplier and score right; the action-plan date was not asked."
+  },
+  "qual-q16": {
+    "verdict": "incomplete",
+    "note": "RFA and 'no certificate without result' right; misses 3 parts per batch and the 2,0 % molybdenum limit."
+  },
+  "qual-q17": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q03": {
+    "verdict": "correct",
+    "note": "Threshold right; the fee below it was not asked."
+  },
+  "vert-q05": {
+    "verdict": "incomplete",
+    "note": "Yes, 30 days and the deadline (12 March) right; misses the 15 % restocking fee."
+  },
+  "vert-q10": {
+    "verdict": "correct",
+    "note": "VE 500 right; the article number was not asked."
+  },
+  "vert-q13": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q20": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q22": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q28": {
+    "verdict": "wrong",
+    "note": "Takes 322,33 EUR (the 'ab 1 VE' column) instead of the 'ab 10 VE' price 296,54 and calls it the price for 10 pieces; no-discount rule right."
+  },
+  "vert-q31": {
+    "verdict": "incomplete",
+    "note": "Right rule (written confirmation first) but does not say the order goes to the sales manager."
+  }
+}

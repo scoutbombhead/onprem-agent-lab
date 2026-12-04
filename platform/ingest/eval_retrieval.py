@@ -11,6 +11,7 @@ with their top score; answering "not in the documents" is tested once an LLM is 
     hit@k            share of questions with a relevant chunk in the top k
     evidence@k       share with an evidence chunk in the top k (the answer is actually in context)
     all_sources@k    share whose source documents are all in the top k (matters for "multi")
+                     (the top k includes chunks the version rule inserted among them, as the answer step sees it)
     mrr              mean of 1 / rank of the first relevant chunk (0 if not in the top `depth`)
     current_first    version questions: the first chunk from {current, superseded} sources is current
     ms_per_query     mean wall time per search (embedding + Qdrant)
@@ -35,7 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_parse import REPO, norm  # noqa: E402
-from search import search  # noqa: E402
+from search import search, top_k  # noqa: E402
 
 MODES = ("dense", "bm25", "hybrid")
 
@@ -61,14 +62,17 @@ def eval_questions(cfg, questions, k, depth):
             pts = search(cfg, q["question"], q["allowed_groups"], mode, depth)
             ms = (time.perf_counter() - t0) * 1000
             r = ranks(pts, sources)
-            m = {"ms": round(ms), "top": [p["payload"]["chunk_id"] for p in pts[:k]]}
+            # what the answer step sees: the top k plus chunks the version rule inserted among them
+            top = top_k(pts, k)
+            m = {"ms": round(ms), "top": [p["payload"]["chunk_id"] for p in top],
+                 "inserted": sum(bool(p.get("inserted")) for p in top)}
             if q["type"] == "none":
                 m["top_score"] = round(pts[0]["score"], 4) if pts else None
             else:
                 er = evidence_ranks(pts, sources, q["evidence"])
-                found = {pts[i - 1]["payload"]["doc_id"] for i in r if i <= k}
+                found = {p["payload"]["doc_id"] for p in top}
                 m |= {"first_rank": r[0] if r else None, "first_evidence_rank": er[0] if er else None,
-                      "hit": bool(r and r[0] <= k), "evidence": bool(er and er[0] <= k),
+                      "hit": bool(found & sources), "evidence": bool(evidence_ranks(top, sources, q["evidence"])),
                       "all_sources": sources <= found}
                 if old:
                     both = [p["payload"]["doc_id"] for p in pts if p["payload"]["doc_id"] in sources | old]
@@ -94,6 +98,7 @@ def summarise(per_q):
                     "evidence@k": round(sum(m["evidence"] for m in ms) / n, 3),
                     "all_sources@k": round(sum(m["all_sources"] for m in ms) / n, 3),
                     "mrr": round(sum(1 / m["first_rank"] for m in ms if m["first_rank"]) / n, 3)}
+            s[t]["inserted"] = sum(m.get("inserted", 0) for m in ms)
             cf = [m["current_first"] for m in ms if "current_first" in m]
             if cf:
                 s[t]["current_first"] = f"{sum(cf)}/{len(cf)}"

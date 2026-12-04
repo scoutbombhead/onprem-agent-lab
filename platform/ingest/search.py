@@ -10,13 +10,25 @@ Permissions are applied inside Qdrant as a filter on every candidate list, befor
 a chunk is visible only if its readable_by shares a group with the user, or holds the
 config's everyone-group. Chunks the user may not read never leave the database.
 
+Version rule (index.prefer_current, a rule in code rather than a ranking accident): when a result
+comes from a superseded document, the best-matching chunk of its successor is placed directly
+before it. A successor that was already further down is moved up; one that had to be fetched is
+added on top of the k results (marked "inserted") instead of pushing another source out. The model
+then always sees the current version first; the old one stays available for "what was it before?".
+
+Row cap (index.max_rows_per_table): lookup tables are indexed one row per chunk, and near-identical
+rows of one table can fill the whole top k. At most this many rows of one table are kept; the next
+candidates take the freed places.
+
     python ingest/search.py config/kessler.toml "Wie lange gilt die Rückgabefrist?" --groups Sales
 """
 
 import argparse
 import os
+import re
 import sys
 import tomllib
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -24,6 +36,7 @@ from lexical import query_vector  # noqa: E402
 from qdrant_http import call, embed  # noqa: E402
 
 REPO = Path(os.environ.get("REPO", "/repo"))
+ROW_CHUNK = re.compile(r"^(.*#t\d+)r\d+$")  # chunk ids of table rows: <doc>#t<table>r<row>
 
 
 def permission_filter(cfg, groups):
@@ -32,9 +45,64 @@ def permission_filter(cfg, groups):
 
 
 def search(cfg, query, groups, mode="hybrid", k=5):
+    """k ranked chunks, plus any successor chunks the version rule inserted (marked "inserted")."""
+    cap = cfg["index"].get("max_rows_per_table", 0)
+    points = ranked(cfg, query, groups, mode, k * 4 if cap else k)
+    points = cap_rows(points, cap)[:k] if cap else points
+    return prefer_current(cfg, query, groups, mode, points) if cfg["index"].get("prefer_current") else points
+
+
+def top_k(points, k):
+    """The first k ranked results together with the chunks inserted among them."""
+    out, n = [], 0
+    for p in points:
+        if not p.get("inserted"):
+            if n == k:
+                break
+            n += 1
+        out.append(p)
+    return out
+
+
+def cap_rows(points, cap):
+    seen = Counter()
+    out = []
+    for p in points:
+        m = ROW_CHUNK.match(p["payload"]["chunk_id"])
+        if m:
+            seen[m.group(1)] += 1
+            if seen[m.group(1)] > cap:
+                continue
+        out.append(p)
+    return out
+
+
+def prefer_current(cfg, query, groups, mode, points):
+    out, seen = [], set()
+    ids = lambda: {q["id"] for q in out}  # noqa: E731
+    for p in points:
+        successor = p["payload"].get("superseded_by")
+        if successor and successor not in seen:
+            best = next((q for q in points if q["payload"]["doc_id"] == successor), None)
+            if best is None:
+                best = next(iter(ranked(cfg, query, groups, mode, 1, doc_id=successor)), None)
+                if best:
+                    best["inserted"] = True
+            if best and best["id"] not in ids():
+                out.append(best)
+            seen.add(successor)
+        if p["id"] not in ids():
+            out.append(p)
+        seen.add(p["payload"]["doc_id"])
+    return out
+
+
+def ranked(cfg, query, groups, mode, k, doc_id=None):
     ix = cfg["index"]
     url = f"{ix['qdrant_url']}/collections/{ix['collection']}/points/query"
     flt = permission_filter(cfg, groups)
+    if doc_id:
+        flt["must"].append({"key": "doc_id", "match": {"value": doc_id}})
     dense = lambda: {"query": embed(ix["embed_url"], [query])[0], "using": "dense"}  # noqa: E731
     sparse = lambda: {"query": query_vector(query), "using": "bm25"}  # noqa: E731
     if mode == "hybrid":

@@ -5,6 +5,44 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1g: row chunks, version rule, three runs
+
+- `chunk.py`: tables with at least 15 rows (`row_chunks_min_rows`) become one chunk per row: label rows
+  (e.g. "Stahl 12.9, schwarz"), header, the row; workbook notes attached. 742 chunks (was 332), 476 of
+  them rows; still 152/153 evidence strings whole in one chunk. Embedding took 11.5 min (0.93 s/chunk;
+  the row chunks are short).
+- `lexical.py`: "M8 x 30" in the data sheets also yields the token "m8x30", as written in the price list.
+- `search.py`: rule `prefer_current`: if a result comes from a superseded document, the successor's best
+  chunk goes directly before it (fetched with the permission filter if missing), then cut back to k.
+- `eval_answers.py --runs 3`: one results file per run plus `_runs.json` (per-run scores, questions that
+  pass only sometimes). Each run about 4.5 min (156 calls one after another at ~1.5 s).
+- Retrieval: current version first 14/14 (10/14), table evidence@5 90% → 94%, overall evidence@5 98%;
+  but MRR 0.92 → 0.87 and all sources@5 99% → 97%. Causes: many questions are answered from an old
+  document whose successor only amends part of it, so the inserted successor sits on rank 1 and takes a
+  top-5 slot; the row chunks shifted BM25 statistics (gf-q08's meeting minutes now rank 6th); and
+  near-identical row chunks crowd out a second document (prod-q17).
+- Answers, after manual review (verdicts carried from run 1 where the text was identical):
+  103 / 100 / 103 of 111 correct (1e and 1f: 101), wrong 2 / 1 / 3 (1f: 5). Table questions 30/31 in
+  every run (1f: 28/31); vert-q07, q09 and q27 (neighbouring rows) correct in all three runs.
+  Version questions unchanged (12–13/14). New: prod-q17 lost its quality-rule source; in run 3 the model
+  invented a reason for it. Remaining wrong answers are reasoning slips (prod-q04, vert-q05 date
+  arithmetic in 2 of 3 runs). 10/10 unanswerable abstained, 0 refuse tests with reference facts.
+- Only 56/121 answers identical across the three runs; the spread between runs was 3 answers.
+- Follow-up tried the same day (`--tag 1g2`, three more runs):
+  - the version rule no longer cuts the list: a successor that had to be fetched is added on top of the
+    k results (marked `inserted`; 28 extra chunks over 111 questions); the retrieval evaluation now
+    measures exactly what the answer step sees (top k plus inserted chunks);
+  - `max_rows_per_table = 2`: at most two rows of one table in the results, the next candidates fill up.
+  - Retrieval: hit@5 99% → 100%, evidence@5 98% → 99% (vert-q16 found again); all sources@5 still 97%
+    (gf-q08 and prod-q17 still miss their second document: it ranks below other documents, not below
+    rows). Permission tests unchanged: 0 leaks, 35/35.
+  - Answers: 101 / 103 / 102 of 111 correct (mean 102, same as before the fix), 1 wrong per run
+    (before: 1–3). In one run an unanswerable question (qual-q19) got a guessed date instead of the
+    no-answer sentence. Within the noise of three runs, the fixes make no measurable difference; kept
+    because they remove a cut-off that could only lose sources.
+- Next: run questions in parallel to cut run time; prod-q17 and gf-q08 need better ranking of the
+  rule document, not more rows.
+
 ## 2026-12-04 · Phase 1 step 1f: spreadsheet notes, and a lesson about noise
 
 - In the workbooks, notes such as "Alle Preise in Euro je 100 Stück" are single-column cells, in the

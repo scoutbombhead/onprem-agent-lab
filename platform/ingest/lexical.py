@@ -25,13 +25,20 @@ TOKEN = re.compile(r"[0-9a-zäöüß]+(?:[-./,x][0-9a-zäöüß]+)*")
 PART = re.compile(r"[0-9a-zäöüß]+")
 
 
+DIMENSION = re.compile(r"\b([0-9a-zäöüß]{1,6})\s+x\s+([0-9a-zäöüß]{1,6})\b")
+
+
 def tokens(text):
+    text = text.lower()
     out = []
-    for t in TOKEN.findall(text.lower()):
+    for t in TOKEN.findall(text):
         out.append(t)
         parts = PART.findall(t)
         if len(parts) > 1:
             out.extend(parts)
+    # dimensions written with spaces ("M8 x 30") also match the compact form ("M8x30")
+    out.extend(f"{a}x{b}" for a, b in DIMENSION.findall(text)
+               if any(ch.isdigit() for ch in a) and any(ch.isdigit() for ch in b))
     return out
 
 

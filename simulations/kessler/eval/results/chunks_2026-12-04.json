@@ -5,28 +5,33 @@
     "tokenizer": "bge-m3",
     "max_tokens": 512,
     "spreadsheet_notes": true,
-    "notes_max_tokens": 150
+    "notes_max_tokens": 150,
+    "row_chunks_min_rows": 15
   },
-  "chunks": 332,
+  "chunks": 742,
   "documents": 59,
   "documents_without_chunks": [],
   "tokens": {
     "min": 17,
-    "median": 95,
-    "p90": 492,
-    "max": 512,
+    "median": 127,
+    "p90": 205,
+    "max": 505,
     "over_limit": 0
   },
   "chunks_per_document": {
-    "max": 51,
+    "max": 261,
     "top": [
       [
         "vert-30",
-        51
+        261
       ],
       [
         "vert-20",
-        24
+        171
+      ],
+      [
+        "vert-22",
+        61
       ],
       [
         "vert-02",
@@ -35,10 +40,6 @@
       [
         "vert-01",
         10
-      ],
-      [
-        "allg-01",
-        9
       ]
     ]
   },

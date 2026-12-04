@@ -187,11 +187,11 @@ orders are reported separately.
 | Step | Setup | Result |
 | --- | --- | --- |
 | Document parsing (59 documents: PDF, Word, Excel, one scan) | Docling 2.150.1, Tesseract 5.3 (German), CPU only, 2 vCPU, no network | 152/153 (99.3%) of the RAG questions' evidence strings found in the parsed text; scan character error rate 0.9%; 247 s in total |
-| Chunking | Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers | 323 chunks; 152/153 evidence strings whole inside one chunk; permission and version metadata correct on every chunk |
-| Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 323/323 chunks indexed; 1.32 s per chunk to embed (7 min in total); embedding server uses 3.1 GB RAM |
-| Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5 | Answer text in the top 5 for 98%; all source documents in the top 5 for 99%; MRR 0.91; 158 ms per query on CPU |
+| Chunking | Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers; tables with 15+ rows split into one chunk per row | 742 chunks (476 table rows); 152/153 evidence strings whole inside one chunk; permission and version metadata correct on every chunk |
+| Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 742/742 chunks indexed; 0.93 s per chunk to embed (11.5 min in total); embedding server uses 3.1 GB RAM |
+| Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5; at most 2 rows per table; current version added before a superseded one by rule | Answer text in the top 5 for 99%; all source documents in the top 5 for 97%; current version first in 14/14 version questions; MRR 0.87; 260 ms per query on CPU |
 | Permission tests (35) | Search as each test user, top 10 | 0 chunks from documents the user may not read; 35/35 expected outcomes (answer / partial / refuse) |
-| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required | 101/111 correct in each of two runs (3 and 5 wrong, mostly price and weight lookups in long tables); 10/10 unanswerable questions declined with the fixed sentence; 109–110 of 111 answers cite a source document; 1.4–1.9 s per answer via a hosted API |
+| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required; three repeated runs | 101, 103 and 102 of 111 correct (1 wrong per run); table lookups 30/31 correct in every run; unanswerable questions declined with the fixed sentence in 10, 9 and 10 of 10; 108–110 answers cite a source document; 1.6–1.8 s per answer via a hosted API |
 
 The first parsing run found 147/153: Excel numbers lost their display format (`9,80` → `9.8`)
 and the skewed scan came out in the wrong reading order (character error rate 21%). Rendering
@@ -199,14 +199,19 @@ numbers as displayed and deskewing image-only PDFs before layout analysis fixed 
 remaining miss is an OCR error in the scan's table. Details: `simulations/kessler/eval/results/`.
 
 Dense search alone scores about the same on single-document questions but finds all sources for only
-12 of 18 multi-document questions, and misses exact article numbers; keyword search alone finds the
-answer text for 79%. The corpus is small (323 chunks) and the generated questions share wording with
+11 of 18 multi-document questions, and misses exact article numbers; keyword search alone finds the
+answer text for 80%. The corpus is small (59 documents) and the generated questions share wording with
 the documents, so these numbers are likely higher than with real users.
 
 Answers are checked by rules in code (abstention, citations, key numbers and dates); every answer that
 fails the strict check is reviewed by hand, with the verdict and reason recorded next to the results.
-Two runs of the same pipeline differ by about two to three answers, so configurations are compared
-over repeated runs. The main remaining error is reading a neighbouring row in long price tables.
+Runs of the same pipeline differ by two to three answers (only 56 of 121 answers were word-for-word
+identical across three runs), so configurations are compared over three runs. Splitting long tables
+into one chunk per row removed the earlier errors where the model read a neighbouring row of a price
+or weight table. Two safeguards came with it: at most two rows of one table are kept in the results, and
+a current document fetched by the version rule is added on top of the top 5 instead of replacing a
+result. Neither changed the answer score measurably over three runs. The remaining wrong answers are
+reasoning slips, such as date arithmetic or the wrong price column.
 
 ## Tech stack
 

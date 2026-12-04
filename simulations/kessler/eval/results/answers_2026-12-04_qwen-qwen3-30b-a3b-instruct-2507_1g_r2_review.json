@@ -1,0 +1,163 @@
+{
+  "_about": "Verdicts copied from answers_2026-12-04_qwen-qwen3-30b-a3b-instruct-2507_1f.json where the answer text is identical; the rest reviewed by hand on 2026-12-04.",
+  "allg-q10": {
+    "verdict": "correct",
+    "note": "Parkplatz Nord; omits the name 'Sammelplatz A'.",
+    "carried": true
+  },
+  "pers-q14": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "prod-q04": {
+    "verdict": "wrong",
+    "note": "'alle zwei Stunden mit zwei Teilen pro Stunde' is self-contradictory; the rule is 2 parts per hour.",
+    "carried": true
+  },
+  "prod-q06": {
+    "verdict": "correct",
+    "note": "Concentration and check interval right; the pH range was not asked.",
+    "carried": true
+  },
+  "qual-q15": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "vert-q21": {
+    "verdict": "correct",
+    "note": "",
+    "carried": true
+  },
+  "allg-q01": {
+    "verdict": "correct",
+    "note": "",
+    "carried": "r1"
+  },
+  "allg-q05": {
+    "verdict": "correct",
+    "note": "",
+    "carried": "r1"
+  },
+  "gf-q04": {
+    "verdict": "correct",
+    "note": "1,2 Mio. Euro right; the year was not asked.",
+    "carried": "r1"
+  },
+  "bv-q02": {
+    "verdict": "correct",
+    "note": "",
+    "carried": "r1"
+  },
+  "vert-q19": {
+    "verdict": "correct",
+    "note": "",
+    "carried": "r1"
+  },
+  "vert-q24": {
+    "verdict": "correct",
+    "note": "",
+    "carried": "r1"
+  },
+  "allg-q08": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "gf-q01": {
+    "verdict": "incomplete",
+    "note": "4,5 % right; gives 'im November 2026' instead of the effective date 1. März 2027."
+  },
+  "gf-q08": {
+    "verdict": "incomplete",
+    "note": "85.000 Euro right; says only 'im Jahr 2026' for the decision (17. November 2026)."
+  },
+  "gf-q09": {
+    "verdict": "incomplete",
+    "note": "'Nein' and the 96 % target right; does not give the actual 95,2 %."
+  },
+  "pers-q06": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "pers-q08": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "pers-q10": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q07": {
+    "verdict": "correct",
+    "note": "When and where right; the duration was not asked."
+  },
+  "prod-q11": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "prod-q17": {
+    "verdict": "incomplete",
+    "note": "Black only and 39-44 HRC right; no reason, no routing to quality management; appends the no-answer sentence."
+  },
+  "qual-q04": {
+    "verdict": "incomplete",
+    "note": "20 working days right; misses cause and corrective action, appends the no-answer sentence."
+  },
+  "qual-q08": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "qual-q09": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "qual-q16": {
+    "verdict": "incomplete",
+    "note": "RFA, 3 parts per batch, replaces the hardness test right; misses the 2,0 % molybdenum limit."
+  },
+  "qual-q17": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "qual-q18": {
+    "verdict": "incomplete",
+    "note": "8 µm and 5 parts right; claims the calibration interval is not in the sources (every 6 months)."
+  },
+  "vert-q03": {
+    "verdict": "correct",
+    "note": "Threshold right; the fee below it was not asked."
+  },
+  "vert-q05": {
+    "verdict": "incomplete",
+    "note": "Yes, 30 days and the date (3 March) right; misses the 15 % fee."
+  },
+  "vert-q10": {
+    "verdict": "correct",
+    "note": "VE 500 right; the article number was not asked."
+  },
+  "vert-q11": {
+    "verdict": "incomplete",
+    "note": "Asked for one rod; gives 75,464 kg per 100 pieces without converting."
+  },
+  "vert-q13": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q20": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q22": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q23": {
+    "verdict": "correct",
+    "note": ""
+  },
+  "vert-q31": {
+    "verdict": "incomplete",
+    "note": "Right rule but does not say the order goes to the sales manager."
+  }
+}

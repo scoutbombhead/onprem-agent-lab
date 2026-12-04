@@ -15,7 +15,7 @@ an ERP system and a messy order inbox, all generated synthetically, so every res
 and the whole project can be public.
 
 > **Current status (Dec 2026):** design is complete; synthetic test data and the ERP are in place
-> and validated; document parsing, chunking and permission-aware hybrid search are built and measured.
+> and validated; document ingestion, permission-aware hybrid search and answer generation with citations are built and measured.
 > **Built so far:** architecture and design principles, a full specification of the first
 > simulated company, its data generators for the product catalogue (292 articles) and
 > customers (50, with part-number cross-references and price lists), each with ground truth and
@@ -23,7 +23,7 @@ and the whole project can be public.
 > and checked, 59 internal documents with 121 RAG questions and 35 permission tests, a
 > 100-order inbox with ground truth, and a parsing and chunking pipeline (Docling + Tesseract) checked
 > against that ground truth, and a permission-aware hybrid search index (bge-m3 on TEI + BM25 in Qdrant).
-> **Next:** answer generation with citations.
+> **Next:** fixing the remaining table errors, then the order agent.
 > The features below describe the target system; measured results will appear in
 > [Results](#how-results-are-measured) as each part is built.
 
@@ -191,6 +191,7 @@ orders are reported separately.
 | Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 323/323 chunks indexed; 1.32 s per chunk to embed (7 min in total); embedding server uses 3.1 GB RAM |
 | Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5 | Answer text in the top 5 for 98%; all source documents in the top 5 for 99%; MRR 0.91; 158 ms per query on CPU |
 | Permission tests (35) | Search as each test user, top 10 | 0 chunks from documents the user may not read; 35/35 expected outcomes (answer / partial / refuse) |
+| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required | 101/111 correct, 7 incomplete, 3 wrong (all table lookups); 10/10 unanswerable questions declined with the fixed sentence; 109/110 answers cite a source document; 1.4 s per answer via a hosted API |
 
 The first parsing run found 147/153: Excel numbers lost their display format (`9,80` → `9.8`)
 and the skewed scan came out in the wrong reading order (character error rate 21%). Rendering
@@ -201,6 +202,9 @@ Dense search alone scores about the same on single-document questions but finds 
 12 of 18 multi-document questions, and misses exact article numbers; keyword search alone finds the
 answer text for 79%. The corpus is small (323 chunks) and the generated questions share wording with
 the documents, so these numbers are likely higher than with real users.
+
+Answers are checked by rules in code (abstention, citations, key numbers and dates); every answer that
+fails the strict check is reviewed by hand, with the verdict and reason recorded next to the results.
 
 ## Tech stack
 
@@ -223,7 +227,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); ingestion and hybrid retrieval built and measured; answer generation next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); ingestion, retrieval and answer generation built and measured |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

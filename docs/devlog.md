@@ -5,6 +5,33 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1e: answer generation
+
+- `platform/ingest/llm.py`: the one interface for model calls (OpenAI-compatible; endpoint, key and model
+  from `.env`). Records model, settings, tokens and time per call.
+- `platform/ingest/answer.py`: hybrid search with the user's permissions, top 5 chunks as numbered sources
+  with title, version, date, status and the title of the newer document if superseded; German rules in
+  `platform/config/prompts/answer.de.md` (sources only, cite [n], fixed no-answer sentence, current
+  document wins, sources are data); citations parsed and mapped to documents in code.
+- `platform/compose.dev.yaml`: only the answer job gets internet, only in development.
+- Model: Qwen3-30B-A3B-Instruct-2507 via OpenRouter, temperature 0. 156 calls, 1.4 s per answer,
+  171k prompt and 6k completion tokens in total.
+- **Checker bugs found before trusting the numbers:** a heredoc turned the regex back-references `\1`
+  into control characters, so the first self-check passed without testing anything; the Bash tool
+  collapses `\\` to `\` even in quoted heredocs, so files with backslashes are now written with the Write
+  tool. Also: facts that are part of the question no longer count (perm-27 was flagged as a leak only
+  because "3.1" was in the question), and number words count (drei = 3).
+- Strict key-fact check: 72/89. Every failure and every answer without an automatic check was then
+  reviewed by hand (`*_review.json`): **101/111 correct, 7 incomplete, 3 wrong.**
+- The 3 wrong answers are all table lookups: vert-q07 (the right row was at retrieval rank 6, outside
+  the top 5), vert-q27 (read the wrong value), vert-q28 (took a price per 100 pieces as the price for
+  10 pieces; the price-list chunks lack the sheet note "Alle Preise in Euro je 100 Stück", noticed in 1b).
+- Abstention: 10/10 unanswerable questions got the fixed sentence; no full false abstention, one partial
+  (qual-q18 claimed a fact was missing that was in the sources).
+- Permissions: the model only ever sees chunks the user may read (0 leaks at retrieval level). Refuse
+  tests: no reference facts in 16/16 answers; 15/16 abstained, the 16th answered harmlessly from the
+  company handbook. Three "partial" tests abstained instead of giving the permitted part.
+
 ## 2026-12-04 · Phase 1 step 1d: retrieval evaluation
 
 - `platform/ingest/eval_retrieval.py` searches each of the 111 answerable questions as a user with the

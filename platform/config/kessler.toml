@@ -45,3 +45,20 @@ prefetch = 20                            # candidates per method before hybrid f
 
 [permissions]
 everyone_group = "Everyone"              # readable_by value that means "all employees"
+
+[answer]
+prompt = "config/prompts/answer.de.md"    # rules for the model, in the documents' language
+company_name = "Kessler Verbindungstechnik GmbH"
+no_answer = "Dazu enthalten die Dokumente keine Angabe."   # fixed abstention sentence
+k = 5                                     # chunks given to the model (retrieval: evidence@5 98%)
+temperature = 0.0
+max_tokens = 600
+
+[answer.labels]                           # words used when the sources are shown to the model
+sources = "Quellen"
+question = "Frage"
+version = "Version"
+date = "Stand"
+status = "Status"
+superseded_by = "ersetzt durch"
+section = "Abschnitt"

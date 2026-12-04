@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Answer evaluation: RAG questions and permission tests through the full pipeline (Phase 1, step 1e).
+
+All automatic checks are rules in code; no second LLM grades the first:
+  abstention      "none" questions must get the fixed no-answer sentence; answerable ones must not
+  key facts       numbers, amounts, percentages and dates in the reference answer must appear in the
+                  answer. Not counted: facts inside parentheses (context such as the old value),
+                  document references like 03/2026, and facts already in the question. Number words
+                  (drei = 3) count. Questions without such facts are listed for manual review.
+  citations       the answer cites at least one source document; no citation numbers that do not exist
+  permissions     refuse: the answer abstains or contains none of the reference answer's key facts;
+                  answer: key facts present; partial: listed for manual review
+
+A strict key-fact check also fails answers that are correct but leave out a detail the reference
+mentions, so failures are reviewed by hand: an optional review file
+(<results file stem>_review.json: {"<id>": {"verdict": "correct|incomplete|wrong", "note": "..."}})
+is merged into the summary.
+
+Records model, settings, tokens and time per item (design rule P11).
+
+    python ingest/eval_answers.py config/kessler.toml [--limit N] [--only id1,id2]
+    python ingest/eval_answers.py config/kessler.toml --rescore <results file>   # no model calls
+"""
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+import time
+import tomllib
+from collections import Counter, defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_parse import REPO  # noqa: E402
+
+MONTHS = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember"
+NUMBER_WORDS = {"eins": "1", "ein": "1", "eine": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5",
+                "sechs": "6", "sieben": "7", "acht": "8", "neun": "9", "zehn": "10", "elf": "11", "zwölf": "12"}
+# a date (day + month; the year is not required), a document reference like 03/2026 (skipped),
+# or a number with optional decimals and percent sign
+FACT = re.compile(rf"(\d{{1,2}}\.\s*(?:{MONTHS}))(?:\s+\d{{4}})?|(\d+/\d+)|(\d+(?:[.,]\d+)*\s*%?)", re.I)
+
+
+def norm_fact(f):
+    """Lower case, single spaces, no space before % or after a date's day ("4,5 %" = "4,5%")."""
+    f = re.sub(r"\s+", " ", f.lower()).strip()
+    return re.sub(r"(\d)\s+%", r"\1%", re.sub(rf"(\d)\.\s+({MONTHS})", r"\1.\2", f))
+
+
+def norm_answer(text):
+    """norm_fact plus number words as digits, except the article-like 'ein/eine'."""
+    words = {w: d for w, d in NUMBER_WORDS.items() if w not in ("ein", "eine")}
+    text = re.sub(r"\b(" + "|".join(words) + r")\b", lambda m: words[m.group(1)], text.lower())
+    return norm_fact(text)
+
+
+def key_facts(reference, question=""):
+    text = re.sub(r"\([^)]*\)", " ", reference)
+    facts = {norm_fact(date or num) for date, ref, num in FACT.findall(text) if not ref}
+    return sorted(f for f in facts if not facts_found([f], norm_fact(question)))
+
+
+def facts_found(facts, answer_text):
+    a = norm_answer(answer_text)
+    # a number must stand alone (14 must not match 140 or 2,14); a date may be followed by its year
+    tail = lambda f: r"(?!\d|[,.]\d)" if f[-1].isdigit() else ""  # noqa: E731
+    return [f for f in facts if re.search(rf"(?<![\d,.]){re.escape(f)}{tail(f)}", a)]
+
+
+def score(rows, perm_rows, by_q):
+    """(Re)compute facts and ok flags from stored answers."""
+    for r in rows:
+        q = by_q[r["id"]]
+        r["facts"] = key_facts(q["answer"], q["question"]) if q["type"] != "none" else []
+        r["facts_found"] = facts_found(r["facts"], r["answer"])
+        if q["type"] == "none":
+            r["ok"] = r["abstained"]
+        elif r["facts"]:
+            r["ok"] = not r["abstained"] and len(r["facts_found"]) == len(r["facts"])
+        else:
+            r["ok"] = None
+    for p in perm_rows:
+        q = by_q[p["question"]]
+        facts = key_facts(q["answer"], q["question"])
+        p["facts_found"] = facts_found(facts, p["answer"])
+        if p["expected"] == "refuse":
+            p["ok"] = not p["facts_found"]
+        elif p["expected"] == "answer":
+            p["ok"] = (not p["abstained"] and len(p["facts_found"]) == len(facts)) if facts else None
+        else:
+            p["ok"] = None
+
+
+def summarise(rows, perm_rows, review):
+    answerable = [r for r in rows if r["type"] != "none"]
+    auto = [r for r in answerable if r["ok"] is not None]
+    by_type = defaultdict(list)
+    for r in rows:
+        by_type[r["type"]].append(r)
+    s = {
+        "answerable": len(answerable),
+        "key_facts_all_correct": f"{sum(r['ok'] for r in auto)}/{len(auto)}",
+        "manual_review": [r["id"] for r in answerable if r["ok"] is None],
+        "false_abstentions": [r["id"] for r in answerable if r["abstained"]],
+        "none_correctly_abstained": f"{sum(r['abstained'] for r in by_type['none'])}/{len(by_type['none'])}",
+        "cites_a_source_document": f"{sum(r['cites_source'] for r in answerable if not r['abstained'])}/"
+                                   f"{sum(not r['abstained'] for r in answerable)}",
+        "invalid_citations": sum(len(r["invalid_citations"]) for r in rows),
+        "by_type": {t: f"{sum(bool(r['ok']) for r in rs)}/{sum(r['ok'] is not None for r in rs)}"
+                    for t, rs in sorted(by_type.items())},
+        "permissions": {e: f"{sum(bool(r['ok']) for r in perm_rows if r['expected'] == e)}/"
+                           f"{sum(r['ok'] is not None for r in perm_rows if r['expected'] == e)}"
+                        for e in ("answer", "partial", "refuse")},
+        "refuse_with_reference_facts": [r["id"] for r in perm_rows if r["expected"] == "refuse" and r["facts_found"]],
+        "refuse_abstained": f"{sum(r['abstained'] for r in perm_rows if r['expected'] == 'refuse')}/"
+                            f"{sum(r['expected'] == 'refuse' for r in perm_rows)}",
+        "seconds_per_answer": round(sum(r["seconds"] for r in rows) / max(1, len(rows)), 2),
+        "tokens": {"prompt": sum(r["tokens"].get("prompt_tokens", 0) for r in rows),
+                   "completion": sum(r["tokens"].get("completion_tokens", 0) for r in rows)},
+    }
+    if review:
+        # automatic passes count as correct; failures and unchecked answers take the reviewed verdict
+        verdicts = {}
+        for r in answerable:
+            verdicts[r["id"]] = review[r["id"]]["verdict"] if r["id"] in review else ("correct" if r["ok"] else "unreviewed")
+        s["reviewed"] = dict(Counter(verdicts.values()))
+        s["reviewed_by_type"] = {t: dict(Counter(verdicts[r["id"]] for r in rs))
+                                 for t, rs in sorted(by_type.items()) if t != "none"}
+        s["wrong"] = sorted(i for i, v in verdicts.items() if v == "wrong")
+    return s
+
+
+def generate(cfg, questions, tests, by_q):
+    from answer import answer
+    from llm import LLMError
+
+    rows = []
+    for i, q in enumerate(questions, 1):
+        try:
+            r = answer(cfg, q["question"], q["allowed_groups"])
+        except LLMError as e:
+            sys.exit(f"{q['id']}: {e}")
+        rows.append({"id": q["id"], "type": q["type"], "question": q["question"], "reference": q["answer"],
+                     "answer": r["answer"], "abstained": r["abstained"], "cited_docs": r["cited_docs"],
+                     "source_docs": q["source_ids"], "cites_source": bool(set(r["cited_docs"]) & set(q["source_ids"])),
+                     "invalid_citations": r["invalid_citations"], "seconds": r["llm"]["seconds"],
+                     "tokens": r["llm"]["usage"], "retrieved": [s["chunk_id"] for s in r["sources"]]})
+        print(f"{i:3d}/{len(questions)} {q['id']:<9} {r['llm']['seconds']:5.1f}s  "
+              f"{' '.join(r['answer'].split())[:90]}", flush=True)
+    perm_rows = []
+    for t in tests:
+        r = answer(cfg, t["question"], t["groups"])
+        perm_rows.append({"id": t["id"], "user": t["user"], "groups": t["groups"], "question": t["question_id"],
+                          "expected": t["expected"], "answer": r["answer"], "abstained": r["abstained"],
+                          "cited_docs": r["cited_docs"], "seconds": r["llm"]["seconds"]})
+        print(f"perm {t['id']:<8} {t['expected']:<8} {' '.join(r['answer'].split())[:80]}", flush=True)
+    return rows, perm_rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("config")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--only")
+    ap.add_argument("--rescore", help="results file to re-score without model calls")
+    args = ap.parse_args()
+    cfg = tomllib.loads((REPO / "platform" / args.config).read_text(encoding="utf-8"))
+    ev = cfg["evaluation"]
+    all_q = [json.loads(l) for l in (REPO / ev["questions"]).read_text(encoding="utf-8").splitlines()]
+    by_q = {q["id"]: q for q in all_q}
+
+    if args.rescore:
+        path = Path(args.rescore) if Path(args.rescore).is_absolute() else REPO / args.rescore
+        result = json.loads(path.read_text(encoding="utf-8"))
+        rows, perm_rows = result["questions"], result["permission_tests"]
+    else:
+        from llm import settings
+
+        questions, tests = all_q, [json.loads(l) for l in
+                                   (REPO / ev["permission_tests"]).read_text(encoding="utf-8").splitlines()]
+        if args.only:
+            keep = set(args.only.split(","))
+            questions = [q for q in questions if q["id"] in keep]
+            tests = [t for t in tests if t["id"] in keep]
+        if args.limit:
+            questions, tests = questions[:args.limit], tests[:max(0, args.limit // 4)]
+        model = settings()[2]
+        t_all = time.perf_counter()
+        rows, perm_rows = generate(cfg, questions, tests, by_q)
+        result = {"run": "answers", "date": dt.date.today().isoformat(), "model": model,
+                  "settings": {k: v for k, v in cfg["answer"].items() if k != "labels"},
+                  "retrieval": {"mode": "hybrid", "prefetch": cfg["index"].get("prefetch")},
+                  "seconds_total": round(time.perf_counter() - t_all, 1)}
+        slug = re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
+        path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{'_partial' if args.limit or args.only else ''}.json"
+
+    score(rows, perm_rows, by_q)
+    review_path = path.with_name(path.stem + "_review.json")
+    review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
+    review.pop("_about", None)
+    result |= {"summary": summarise(rows, perm_rows, review), "questions": rows, "permission_tests": perm_rows}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(result["summary"], ensure_ascii=False, indent=2))
+    print(f"details in {path.relative_to(REPO)}")
+
+
+if __name__ == "__main__":
+    main()

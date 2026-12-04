@@ -32,6 +32,7 @@ at the source before adding; record the pinned version once it is in use.
 | bge-m3 embedding model | `BAAI/bge-m3` revision `5617a9f`, ONNX export, fetched into the `models` volume with SHA-256 checks | MIT | Dense embeddings of chunks and queries | Licence from the Hugging Face model card |
 | Text Embeddings Inference (TEI) | Docker `ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1` | Apache-2.0 | Serves bge-m3 over HTTP on the internal network (`platform/compose.yaml`) | CPU build runs the ONNX model with ONNX Runtime (MIT) |
 | Qdrant | Docker `qdrant/qdrant:v1.20.3` | Apache-2.0 | Vector database: dense + sparse (BM25) vectors, payload filters for permissions | Telemetry disabled |
+| Qwen3-30B-A3B-Instruct-2507 | `qwen/qwen3-30b-a3b-instruct-2507` via OpenRouter (development); weights `Qwen/Qwen3-30B-A3B-Instruct-2507` | Apache-2.0 | Answer generation (`platform/ingest/answer.py`) | Licence from the Hugging Face model card; only synthetic data is sent to the hosted API |
 | Tesseract OCR + German data | Debian bookworm `tesseract-ocr` 5.3.0, `tesseract-ocr-deu` | Apache-2.0 | OCR of scanned pages | |
 
 ## Development infrastructure (not shipped)
@@ -44,6 +45,7 @@ Used only on the development VM (`infra/dev-vm/`); not part of the delivered sys
 | Docker Engine (docker-ce) | Apache-2.0 | Installed from Docker's apt repository |
 | Docker Compose plugin | Apache-2.0 | |
 | fail2ban | GPL-2.0 | Blocks repeated failed SSH logins |
+| OpenRouter (hosted API) | Commercial service, pay per token | Development LLM endpoint for synthetic data only; replaced by vLLM on-premise |
 
 ## Candidates (not yet used)
 
@@ -52,7 +54,7 @@ Listed so licence questions are visible before a choice is made. Move a row to
 
 | Component | Licence (to verify on adoption) | Notes |
 | --- | --- | --- |
-| Qwen open-weight models | Apache-2.0 for most sizes | Check each model card; some releases differ |
+| Qwen open-weight models (other sizes) | Apache-2.0 for most sizes | Check each model card; some releases differ |
 | gpt-oss | Apache-2.0 | |
 | Llama models | Custom Llama licence | Has use and attribution conditions; check before use |
 | vLLM | Apache-2.0 | |

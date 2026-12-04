@@ -1,0 +1,21 @@
+# Development override: lets the "answer" job reach a hosted LLM API over the internet.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml run --rm answer \
+#       python ingest/answer.py config/kessler.toml "Frage" --groups Sales
+#
+# Not part of the product. In production the LLM is vLLM on the same server, attached to the
+# internal "backend" network, and this file is not used: no container then has internet access.
+# Only synthetic data may be sent to a hosted API (docs/project-context.md, section 8).
+
+services:
+  answer:
+    image: onprem-lab/ingest:0.2
+    volumes:
+      - ..:/repo
+    env_file: ../.env            # LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (git-ignored)
+    networks: [backend, egress]
+    depends_on: [embed, qdrant]
+    profiles: ["jobs"]
+
+networks:
+  egress: {}

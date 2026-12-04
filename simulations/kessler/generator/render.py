@@ -25,7 +25,8 @@ strings that must appear in its source documents (checked here, again in step 6)
 Outputs (deterministic: fixed dates in metadata and zip entries):
     data/docs/<folder>/<file>.<ext>
     eval/documents_truth.json
-    eval/rag_questions.jsonl
+    eval/rag_questions.jsonl      (with the filled evidence strings)
+    eval/documents_text/<id>.md   reference text of each document, for parsing and OCR checks
     eval/permission_tests.jsonl   (users in company.toml x pairs in documents/permission_tests.toml)
 
     python generator/render.py
@@ -551,6 +552,7 @@ def build_questions(folder, qfile, docs, ctx, readable):
             "superseded_sources": [docs[s]["path"] for s in q.get("superseded", [])],
             "allowed_groups": sorted(groups | {"Management"}),
             "absent": q.get("absent", []),
+            "evidence": [] if q["type"] == "none" else evidence,
         })
     return out
 
@@ -652,6 +654,13 @@ def main():
         "document_count": len(docs),
         "documents": [{k: v for k, v in d.items() if k != "text"} for d in docs.values()],
     }
+    # reference text per document (filled Markdown source), for measuring parsing and OCR quality
+    text_dir = EVAL / "documents_text"
+    text_dir.mkdir(exist_ok=True)
+    for old in text_dir.glob("*.md"):
+        old.unlink()
+    for d in docs.values():
+        (text_dir / f"{d['id']}.md").write_text(d["text"], encoding="utf-8", newline="\n")
     with open(EVAL / "documents_truth.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(truth, f, ensure_ascii=False, indent=2)
         f.write("\n")

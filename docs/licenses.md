@@ -23,6 +23,12 @@ at the source before adding; record the pinned version once it is in use.
 | Bitstream Vera fonts | shipped inside `reportlab==5.1.3` | Bitstream Vera Fonts licence (permissive) | Text in fake scans (`render.py`) | Not redistributed separately; only rendered into images |
 | pypdf | `pypdf==7.2.0` | BSD-3-Clause | Text extraction from rendered PDFs for checks | |
 | lxml | `lxml==6.2.1` | BSD-3-Clause | python-docx dependency | Also charset-normalizer (MIT), et_xmlfile (MIT), typing_extensions (PSF) |
+| Python base image | Docker `python:3.12.16-slim-bookworm` | PSF (Python); Debian packages under their own free licences | Base of the ingest image (`platform/ingest/`) | |
+| Docling | `docling==2.150.1` | MIT | Document parsing (`platform/ingest/parse.py`) | Also docling-core 2.109.0, docling-parse 7.28.0, docling-ibm-models 4.0.5 (all MIT); full set in `platform/ingest/requirements.lock` |
+| Docling layout model (Heron) | `docling-project/docling-layout-heron`, downloaded at image build | Apache-2.0 | Page layout detection | Licence read from the model card in the image; the ONNX variant is also downloaded |
+| Docling TableFormer models | `docling-project/docling-models`, downloaded at image build | CDLA-Permissive-2.0 | Table structure recognition | Licence read from the model card in the image |
+| PyTorch (CPU) | `torch==2.15.0+cpu` | BSD-3-Clause style (package metadata lists Apache-2.0, BSD, MIT and others for bundled parts) | Runs the Docling models | Also torchvision 0.29.2+cpu (BSD-3-Clause) |
+| Tesseract OCR + German data | Debian bookworm `tesseract-ocr` 5.3.0, `tesseract-ocr-deu` | Apache-2.0 | OCR of scanned pages | |
 
 ## Development infrastructure (not shipped)
 
@@ -49,7 +55,6 @@ Listed so licence questions are visible before a choice is made. Move a row to
 | Ollama | MIT | |
 | Qdrant | Apache-2.0 | |
 | pgvector | PostgreSQL Licence | |
-| Docling | MIT | |
 | LangGraph | MIT | |
 | Haystack | Apache-2.0 | |
 | Keycloak | Apache-2.0 | |

@@ -1,0 +1,4 @@
+# Direct dependencies of the ingest image. The full resolved set is pinned in requirements.lock
+# (generated from the built image with pip freeze).
+docling==2.150.1
+torch==2.15.0

@@ -5,6 +5,25 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1a: document parsing
+
+- `platform/ingest/parse.py` converts the 59 Kessler documents with Docling 2.150.1 into
+  Markdown + Docling JSON, with a manifest that carries each file's permission and version metadata.
+  The image is CPU-only (1.35 GB), the layout and TableFormer models are baked in, and the job
+  runs with `network_mode: none`.
+- Time: 249 s for 59 files on 2 vCPU. Word and Excel files are instant; PDFs about 1.5 s per page,
+  table-heavy pages about 16 s (the 6-page DIN 933 data sheet took 97 s).
+- `platform/ingest/check_parse.py` compares against ground truth: 147/153 evidence strings
+  (96.1%) found; docx 33/33, pdf 99/101, scan 3/3, xlsx 12/16.
+- All 6 misses have one cause: Docling reads Excel cell *values*, not the displayed format,
+  so `9,80` becomes `9.8` and `65,0` becomes `65`. Content is right, but German keyword search
+  would miss it. To fix in 1b (format numbers from the cell's number format).
+- The scan: Tesseract read every word (word recall 100%), but the CER is 21% because the
+  layout model split wrapped lines and moved fragments to other sections. Word recall alone
+  would have hidden this; it matters for chunking.
+- Tesseract's orientation detection logs harmless "Too few characters" errors on small image
+  regions of vector PDFs.
+
 ## 2026-12-04 · Kessler step 6: validation script (test data complete)
 
 - `simulations/kessler/validate.py`, standard library only, checks all datasets in one run:

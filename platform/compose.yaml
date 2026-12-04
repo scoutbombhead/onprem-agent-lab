@@ -1,0 +1,20 @@
+# The platform (the product): ingestion now; vector DB, embedding server, assistant and agent later.
+# Separate from docker/erp/, which is the simulated company's ERP, not part of the product.
+#
+# Usage (on the dev VM, in platform/):
+#   docker compose build ingest
+#   docker compose run --rm ingest python ingest/parse.py config/kessler.toml
+#
+# Design rule P6: model containers get no internet. The ingest job has no network at all;
+# its models were downloaded when the image was built.
+
+name: platform
+
+services:
+  ingest:
+    build: ./ingest
+    image: onprem-lab/ingest:0.1
+    network_mode: none
+    volumes:
+      - ..:/repo
+    profiles: ["jobs"]

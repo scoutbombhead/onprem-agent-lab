@@ -1,0 +1,583 @@
+{
+  "run": "parse",
+  "date": "2026-12-04",
+  "docling": "2.150.1",
+  "settings": {
+    "ocr_engine": "tesseract",
+    "ocr_lang": [
+      "deu"
+    ],
+    "table_structure": true
+  },
+  "documents": 59,
+  "seconds_total": 248.6,
+  "evidence_recall": {
+    "found": 147,
+    "total": 153,
+    "rate": 0.9608,
+    "by_question_type": {
+      "fact": {
+        "found": 61,
+        "total": 61
+      },
+      "multi": {
+        "found": 35,
+        "total": 38
+      },
+      "table": {
+        "found": 34,
+        "total": 37
+      },
+      "version": {
+        "found": 17,
+        "total": 17
+      }
+    },
+    "by_format": {
+      "docx": {
+        "found": 33,
+        "total": 33
+      },
+      "pdf": {
+        "found": 99,
+        "total": 101
+      },
+      "scan": {
+        "found": 3,
+        "total": 3
+      },
+      "xlsx": {
+        "found": 12,
+        "total": 16
+      }
+    }
+  },
+  "word_recall_mean": {
+    "docx": 1.0,
+    "pdf": 1.0,
+    "pdf (scan)": 1.0,
+    "xlsx": 0.939
+  },
+  "documents_detail": [
+    {
+      "id": "allg-01",
+      "path": "allgemein/unternehmenshandbuch.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 6.29,
+      "word_recall": 1.0
+    },
+    {
+      "id": "allg-02",
+      "path": "allgemein/it-sicherheitsrichtlinie.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.03,
+      "word_recall": 1.0
+    },
+    {
+      "id": "allg-03",
+      "path": "allgemein/reisekostenrichtlinie.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 5.45,
+      "word_recall": 1.0
+    },
+    {
+      "id": "allg-04",
+      "path": "allgemein/rundschreiben_2026-03_reisekosten.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "allg-05",
+      "path": "allgemein/sicherheitsregeln_werksgelaende.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 4.56,
+      "word_recall": 1.0
+    },
+    {
+      "id": "allg-06",
+      "path": "allgemein/organigramm.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 11.58,
+      "word_recall": 1.0
+    },
+    {
+      "id": "bv-01",
+      "path": "personal/betriebsvereinbarungen/bv_it_und_ki_systeme.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 2.98,
+      "word_recall": 1.0
+    },
+    {
+      "id": "bv-02",
+      "path": "personal/betriebsvereinbarungen/bv_it_und_ki_nachtrag_2026.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.44,
+      "word_recall": 1.0
+    },
+    {
+      "id": "bv-03",
+      "path": "personal/betriebsvereinbarungen/bv_gleitzeit.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.42,
+      "word_recall": 1.0
+    },
+    {
+      "id": "gf-01",
+      "path": "geschaeftsfuehrung/protokoll_gf_runde_2026-06.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "gf-02",
+      "path": "geschaeftsfuehrung/jahresplanung_2027_entwurf.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9651
+    },
+    {
+      "id": "gf-03",
+      "path": "geschaeftsfuehrung/protokoll_gf_runde_2026-11.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "gf-04",
+      "path": "geschaeftsfuehrung/investitionsplan_2026-2028.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.975
+    },
+    {
+      "id": "gf-05",
+      "path": "geschaeftsfuehrung/kennzahlen_q3_2026.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.35,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-01",
+      "path": "personal/arbeitszeitrichtlinie.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-02",
+      "path": "personal/urlaubsregelung_2025.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.45,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-03",
+      "path": "personal/personalinfo_2026-01_urlaub.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-04",
+      "path": "personal/gehaltsbaender_2025.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9794
+    },
+    {
+      "id": "pers-05",
+      "path": "personal/gehaltsbaender_2026.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9831
+    },
+    {
+      "id": "pers-06",
+      "path": "personal/onboarding_checkliste.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.03,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-07",
+      "path": "personal/krankmeldung.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.53,
+      "word_recall": 1.0
+    },
+    {
+      "id": "pers-08",
+      "path": "personal/betriebliche_altersvorsorge.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.43,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-01",
+      "path": "produktion/arbeitsanweisung_kaltumformpresse_kp3.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.47,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-02",
+      "path": "produktion/arbeitsanweisung_gewindewalzmaschine_gw2.pdf",
+      "format": "pdf",
+      "scanned": true,
+      "seconds": 6.25,
+      "word_recall": 1.0,
+      "cer": 0.2121
+    },
+    {
+      "id": "prod-03",
+      "path": "produktion/arbeitsanweisung_cnc_drehzentrum_dz1.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.48,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-04",
+      "path": "produktion/wartungsplan_2026.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9837
+    },
+    {
+      "id": "prod-05",
+      "path": "produktion/betriebsanweisung_kuehlschmierstoff.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.46,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-06",
+      "path": "produktion/betriebsanweisung_korrosionsschutzoel.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.47,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-07",
+      "path": "produktion/uebersicht_oberflaechen.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 4.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-08",
+      "path": "produktion/produktionsplanungsregeln.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.43,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-09",
+      "path": "produktion/schichtmodell_produktion.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.01,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-10",
+      "path": "produktion/stoerungsmeldung_instandhaltung.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.03,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-11",
+      "path": "produktion/produktionsinfo_2026-02_frozen_zone.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "prod-12",
+      "path": "produktion/arbeitsanweisung_verpackung.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.47,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-01",
+      "path": "qualitaet/qualitaetshandbuch.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 4.35,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-02",
+      "path": "qualitaet/pruefanweisung_wareneingang.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.03,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-03",
+      "path": "qualitaet/pruefanweisung_endpruefung.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 4.7,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-04",
+      "path": "qualitaet/prozess_abnahmepruefzeugnis_31.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.27,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-05",
+      "path": "qualitaet/reklamationsmanagement.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-06",
+      "path": "qualitaet/lieferantenbewertung_verfahren.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 4.67,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-07",
+      "path": "qualitaet/lieferantenbewertung_2025.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9204
+    },
+    {
+      "id": "qual-08",
+      "path": "qualitaet/pruefmittelueberwachung.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.48,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-09",
+      "path": "qualitaet/qualitaetsziele_2025.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 2.95,
+      "word_recall": 1.0
+    },
+    {
+      "id": "qual-10",
+      "path": "qualitaet/qualitaetsziele_2026.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.16,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-01",
+      "path": "vertrieb/agb_2024.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.55,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-02",
+      "path": "vertrieb/agb_2026.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 2.95,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-03",
+      "path": "vertrieb/lieferbedingungen.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.96,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-04",
+      "path": "vertrieb/preis_und_rabattrichtlinie.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 3.2,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-05",
+      "path": "vertrieb/retourenprozess.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 1.41,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-06",
+      "path": "vertrieb/vertriebsinfo_2026-01_retouren.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-07",
+      "path": "vertrieb/arbeitsanweisung_auftragserfassung.docx",
+      "format": "docx",
+      "scanned": false,
+      "seconds": 0.03,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-20",
+      "path": "vertrieb/datenblatt_sechskantschrauben_din933.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 97.48,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-21",
+      "path": "vertrieb/datenblatt_sechskantmuttern_din934.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 11.41,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-22",
+      "path": "vertrieb/datenblatt_zylinderschrauben_din912.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.01,
+      "word_recall": 0.9156
+    },
+    {
+      "id": "vert-23",
+      "path": "vertrieb/datenblatt_unterlegscheiben_din125.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 9.02,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-24",
+      "path": "vertrieb/datenblatt_gewindestangen_din976.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 9.73,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-25",
+      "path": "vertrieb/datenblatt_duebel.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 7.78,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-26",
+      "path": "vertrieb/uebersicht_drehteile.pdf",
+      "format": "pdf",
+      "scanned": false,
+      "seconds": 6.22,
+      "word_recall": 1.0
+    },
+    {
+      "id": "vert-30",
+      "path": "vertrieb/preisliste_2026.xlsx",
+      "format": "xlsx",
+      "scanned": false,
+      "seconds": 0.05,
+      "word_recall": 0.7898
+    }
+  ],
+  "evidence_misses": [
+    {
+      "question": "qual-q14",
+      "evidence": "| Galvano Schuster GmbH | Galvanisch verzinken, Passivieren | 78 | 72 | 85 | 77,6 | B |",
+      "sources": [
+        "qualitaet/lieferantenbewertung_2025.xlsx"
+      ]
+    },
+    {
+      "question": "qual-q15",
+      "evidence": "| Stangen-Service Ruhland | Automatenstahl für Drehteile | 60 | 58 | 88 | 65,0 | C |",
+      "sources": [
+        "qualitaet/lieferantenbewertung_2025.xlsx"
+      ]
+    },
+    {
+      "question": "qual-q17",
+      "evidence": "77,6 | B",
+      "sources": [
+        "qualitaet/lieferantenbewertung_2025.xlsx",
+        "qualitaet/lieferantenbewertung_verfahren.pdf"
+      ]
+    },
+    {
+      "question": "vert-q09",
+      "evidence": "| KV-933-08030-VZ | Sechskantschraube DIN 933 M8x30 8.8 verzinkt | VE 100 (100 Stück) | 9,80 | 9,02 | 8,33 |",
+      "sources": [
+        "vertrieb/preisliste_2026.xlsx"
+      ]
+    },
+    {
+      "question": "vert-q27",
+      "evidence": "| 9,80 | 9,02 | 8,33 |",
+      "sources": [
+        "vertrieb/preis_und_rabattrichtlinie.pdf",
+        "vertrieb/preisliste_2026.xlsx"
+      ]
+    },
+    {
+      "question": "vert-q28",
+      "evidence": "| KV-DRT-Z10437 | Gewindebolzen nach Zeichnung Z-10437, Automatenstahl 11SMnPb30 | Stück | 322,33 | 296,54 | 273,98 |",
+      "sources": [
+        "vertrieb/preis_und_rabattrichtlinie.pdf",
+        "vertrieb/preisliste_2026.xlsx"
+      ]
+    }
+  ]
+}

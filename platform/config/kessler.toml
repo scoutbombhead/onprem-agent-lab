@@ -1,0 +1,26 @@
+# Platform configuration for the Kessler simulation.
+# The platform code is company-agnostic: everything company-specific comes from a file like this.
+# Paths are relative to the repository root (mounted at /repo in the containers).
+
+company = "kessler"
+
+[documents]
+root = "simulations/kessler/data/docs"
+# Optional sidecar with metadata per file (version, status, date, readable_by). At a real client
+# this would come from the document-management system or the file share's access rights.
+metadata = "simulations/kessler/eval/documents_truth.json"
+metadata_base = "simulations/kessler"   # the sidecar's paths are relative to this folder
+formats = ["pdf", "docx", "xlsx"]
+
+[parse]
+ocr_engine = "tesseract"
+ocr_lang = ["deu"]
+table_structure = true
+
+[evaluation]
+questions = "simulations/kessler/eval/rag_questions.jsonl"
+reference_texts = "simulations/kessler/eval/documents_text"   # one <doc id>.md per document
+results = "simulations/kessler/eval/results"
+
+[work]
+dir = "platform/work/kessler"   # derived data (parsed documents, chunks); not committed

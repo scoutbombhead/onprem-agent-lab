@@ -14,13 +14,16 @@ It is tested against **simulated companies**: fictional firms with realistic doc
 an ERP system and a messy order inbox, all generated synthetically, so every result can be measured
 and the whole project can be public.
 
-> **Current status (Dec 2026):** design is complete; synthetic data and the ERP are in place.
+> **Current status (Dec 2026):** design is complete; synthetic test data and the ERP are in place
+> and validated; document parsing is built and measured.
 > **Built so far:** architecture and design principles, a full specification of the first
 > simulated company, its data generators for the product catalogue (292 articles) and
 > customers (50, with part-number cross-references and price lists), each with ground truth and
 > reproducible from a fixed seed, and an Odoo 19 ERP in Docker with all of this data imported
-> and checked.
-> **Next:** internal documents, then document ingestion and retrieval.
+> and checked, 59 internal documents with 121 RAG questions and 35 permission tests, a
+> 100-order inbox with ground truth, and a parsing pipeline (Docling + Tesseract) checked against
+> that ground truth.
+> **Next:** chunking, embeddings and retrieval evaluation.
 > The features below describe the target system; measured results will appear in
 > [Results](#how-results-are-measured) as each part is built.
 
@@ -179,7 +182,16 @@ Every dataset is generated together with its **ground truth**, so results are nu
 orders are reported separately.
 
 <!-- RESULTS: replace this block with measured results as phases complete. -->
-**Results:** none yet. They will be published here as each phase is completed.
+**Results so far**
+
+| Step | Setup | Result |
+| --- | --- | --- |
+| Document parsing (59 documents: PDF, Word, Excel, one scan) | Docling 2.150.1, Tesseract 5.3 (German), CPU only, 2 vCPU, no network | 147/153 (96.1%) of the RAG questions' evidence strings found in the parsed text; 249 s in total |
+
+All 6 misses come from Excel numbers losing their German display format (`9,80` → `9.8`).
+The scanned page keeps every word, but its reading order is partly wrong (character error
+rate 21%). Both are being addressed in the chunking step. Details:
+`simulations/kessler/eval/results/parse_2026-12-04.json`.
 
 ## Tech stack
 
@@ -202,7 +214,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); ingestion and retrieval next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); document parsing built and measured; chunking and retrieval next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

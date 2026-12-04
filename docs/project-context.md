@@ -276,7 +276,8 @@ Rules:
 - [x] Kessler build step 5: `generator/orders.py` (100 order specs + ground truth in `eval/orders/`, `eval/injection_cases.jsonl`) and `generator/inbox.py` (100 `.eml` files in `data/inbox/`); counts match the spec; 457 consistency checks between ground truth and rendered mails; deterministic (2026-12-03)
 - [x] Kessler build step 6: `simulations/kessler/validate.py` (stdlib only) re-checks all test data with independently re-implemented rules; 7,443 checks, 0 failures; six planted errors all caught; report in `eval/validation_report.json` (2026-12-04)
 - [ ] 15 hand-written orders (by Saud, reported separately)
-- [ ] Phase 1 platform work
+- [x] Phase 1 step 1a: `platform/ingest/` (Docling 2.150.1 + Tesseract deu, CPU-only image, no network at run time) parses all 59 documents in 249 s on the dev VM; `check_parse.py` finds 147/153 (96.1%) of RAG evidence strings in the parsed text; all 6 misses are Excel numbers losing their German display format; the scan has all words but reading-order errors (CER 21%) (2026-12-04)
+- [ ] Phase 1 step 1b: chunking with metadata; fix Excel number formatting and check the scan's reading order
 
 ## 11. Decision log
 
@@ -338,3 +339,6 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Email wording from phrase banks written by Claude, chosen by seed; the model under test will be an open model (Qwen or gpt-oss) | Keeps the "different generator model" rule for honest evaluation (section 7) |
 | 2026-12-04 | The validator re-implements price, date and permission rules instead of importing them from the generators; exit code 1 on any failure | A shared bug in imported code would confirm itself; an exit code lets it run in CI later |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |
+| 2026-12-04 | Parse with Docling + Tesseract (deu) in a CPU-only container without network; models baked in at build time | Keeps tables and headings as Markdown; P6; runs on the 8 GB dev VM |
+| 2026-12-04 | Measure parsing against ground truth (evidence recall, word recall, CER) before chunking | Parse errors make answers unfindable; catch them before they look like retrieval errors |
+| 2026-12-04 | `platform/` config per company (`config/<company>.toml`); package not named `platform` | Company-agnostic; avoids clashing with Python's `platform` module |

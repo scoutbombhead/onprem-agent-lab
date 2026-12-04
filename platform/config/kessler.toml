@@ -31,3 +31,14 @@ dir = "platform/work/kessler"   # derived data (parsed documents, chunks); not c
 [chunk]
 tokenizer = "bge-m3"   # tokenizer of the embedding model, baked into the ingest image
 max_tokens = 512       # per chunk incl. headings; small enough for precise retrieval, large enough for a table section
+
+[index]
+collection = "kessler"
+embed_url = "http://embed:80"            # TEI server with BAAI/bge-m3 (see platform/compose.yaml)
+model_revision = "5617a9f61b028005a4858fdac845db406aefb181"
+qdrant_url = "http://qdrant:6333"
+batch = 16
+prefetch = 20                            # candidates per method before hybrid fusion
+
+[permissions]
+everyone_group = "Everyone"              # readable_by value that means "all employees"

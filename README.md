@@ -15,15 +15,15 @@ an ERP system and a messy order inbox, all generated synthetically, so every res
 and the whole project can be public.
 
 > **Current status (Dec 2026):** design is complete; synthetic test data and the ERP are in place
-> and validated; document parsing and chunking are built and measured.
+> and validated; document parsing, chunking and the hybrid search index are built.
 > **Built so far:** architecture and design principles, a full specification of the first
 > simulated company, its data generators for the product catalogue (292 articles) and
 > customers (50, with part-number cross-references and price lists), each with ground truth and
 > reproducible from a fixed seed, and an Odoo 19 ERP in Docker with all of this data imported
 > and checked, 59 internal documents with 121 RAG questions and 35 permission tests, a
 > 100-order inbox with ground truth, and a parsing and chunking pipeline (Docling + Tesseract) checked
-> against that ground truth.
-> **Next:** embeddings, hybrid search and retrieval evaluation.
+> against that ground truth, and a permission-aware hybrid search index (bge-m3 on TEI + BM25 in Qdrant).
+> **Next:** retrieval evaluation.
 > The features below describe the target system; measured results will appear in
 > [Results](#how-results-are-measured) as each part is built.
 
@@ -188,6 +188,7 @@ orders are reported separately.
 | --- | --- | --- |
 | Document parsing (59 documents: PDF, Word, Excel, one scan) | Docling 2.150.1, Tesseract 5.3 (German), CPU only, 2 vCPU, no network | 152/153 (99.3%) of the RAG questions' evidence strings found in the parsed text; scan character error rate 0.9%; 247 s in total |
 | Chunking | Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers | 323 chunks; 152/153 evidence strings whole inside one chunk; permission and version metadata correct on every chunk |
+| Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 323/323 chunks indexed; 1.32 s per chunk to embed (7 min in total); embedding server uses 3.1 GB RAM |
 
 The first parsing run found 147/153: Excel numbers lost their display format (`9,80` → `9.8`)
 and the skewed scan came out in the wrong reading order (character error rate 21%). Rendering
@@ -215,7 +216,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); document parsing and chunking built and measured; embeddings and retrieval next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); parsing, chunking and hybrid index built; retrieval evaluation next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

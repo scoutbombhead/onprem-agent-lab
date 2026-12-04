@@ -278,7 +278,8 @@ Rules:
 - [ ] 15 hand-written orders (by Saud, reported separately)
 - [x] Phase 1 step 1a: `platform/ingest/` (Docling 2.150.1 + Tesseract deu, CPU-only image, no network at run time) parses all 59 documents in 249 s on the dev VM; `check_parse.py` finds 147/153 (96.1%) of RAG evidence strings in the parsed text; all 6 misses are Excel numbers losing their German display format; the scan has all words but reading-order errors (CER 21%) (2026-12-04)
 - [x] Phase 1 step 1b: `prepare.py` (Excel numbers shown as displayed, with the config's separators; image-only scans deskewed) and `chunk.py` (Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers, permission and version metadata per chunk); parse evidence recall 96.1% → 99.3%, scan CER 21.2% → 0.9%; 323 chunks, 152/153 evidence strings whole in one chunk, 0 metadata errors (2026-12-04)
-- [ ] Phase 1 step 1c: embeddings (TEI + bge-m3) and Qdrant hybrid index
+- [x] Phase 1 step 1c: TEI 1.10.1 (CPU) serving bge-m3 and Qdrant 1.20.3 on an internal Compose network (no internet, no published ports); `fetch_model.py` downloads pinned model files with SHA-256 checks; `index.py` loads 323 chunks with dense + BM25 sparse vectors and permission/version payload indexes; `search.py` does dense, BM25 or hybrid (RRF) search with the permission filter inside Qdrant. Embedding takes 1.32 s per chunk on 2 vCPU (7 min in total); TEI uses 3.1 GB RAM (2026-12-04)
+- [ ] Phase 1 step 1d: retrieval evaluation (hit@k, MRR per question type and mode; permission tests)
 
 ## 11. Decision log
 
@@ -346,3 +347,7 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-04 | Fix inputs before parsing (Excel display formats, deskew image-only scans) instead of patching parser output | Measured: fixes 5 of 6 parse misses and the scan's reading order; both are generic, not tuned to Kessler |
 | 2026-12-04 | Chunk with Docling's HybridChunker, counted in bge-m3 tokens, max 512, tables as Markdown with repeated header | Structure-aware; every chunk stays within the embedder's view; table rows keep their column names |
 | 2026-12-04 | Test Excel files now carry number formats (`0.00`) | A real price list shows 9,80, not 9,8; the old files tested a case real sheets rarely have |
+| 2026-12-04 | Embeddings: bge-m3 served by TEI (CPU, ONNX); vector DB: Qdrant with dense + sparse vectors | Multilingual, MIT, 8k context; TEI is a small dedicated server; Qdrant does hybrid search and payload filters in one place |
+| 2026-12-04 | BM25 written in-house (stdlib tokenizer, TF on the client, IDF in Qdrant) instead of a library | Keeps article numbers and German prices as tokens; no extra model download; easy to tune in 1d |
+| 2026-12-04 | Permission filter applied inside Qdrant on every candidate list, before ranking | Chunks a user may not read never leave the database (P8) |
+| 2026-12-04 | Model files fetched once by a separate container with checksums; model and DB containers on an internal network | P6: runtime containers have no internet; at a client the models volume ships with the package |

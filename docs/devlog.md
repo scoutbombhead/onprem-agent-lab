@@ -5,6 +5,29 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1c: embeddings and hybrid index
+
+- `platform/compose.yaml` now has TEI 1.10.1 (CPU) serving bge-m3, Qdrant 1.20.3 and an `index`
+  job, all on an `internal: true` network: no internet, no published ports. Only `fetch-models`
+  has internet; it runs once to fill the `models` volume.
+- **Download trouble:** `hf download` stalled twice on the 2.3 GB ONNX weights (at 619 MB with
+  the Xet backend, at 0 bytes without it), although the same file came at 19 MB/s with curl on
+  the VM and fast with urllib in a container. Replaced it with `ingest/fetch_model.py` (stdlib,
+  resumable, checks each large file against the Hub's SHA-256 for the pinned revision).
+- **Memory trouble:** TEI's default `--max-batch-tokens` (16384) made its warm-up take 6.8 GB.
+  The 8 GB VM went into swap (3.2 GB) and pushed Odoo out. Set `--max-batch-tokens 2048`
+  (chunks are at most 512 tokens) and `mem_limit: 4g`; TEI now runs at 3.1 GB.
+- `ingest/index.py`: 323/323 chunks indexed with dense (1024-d, cosine) and BM25 sparse vectors
+  (`lexical.py`; TF on the client, IDF in Qdrant), payload indexes on readable_by, status and doc_id.
+  Embedding takes 1.32 s per chunk on 2 vCPU (426 s in total); upsert 0.2 s.
+- `ingest/search.py`: dense, BM25 or hybrid (RRF over 20 candidates each); the permission filter runs
+  inside Qdrant on every candidate list.
+- Sample searches: the Resturlaub question finds the current Personalinfo first and the old rule
+  second for an HR user; for a Sales user the HR documents never appear. For "Was kostet
+  KV-933-08030-VZ ab 10 VE?" BM25 finds the right price-list chunk at rank 1, dense alone does not
+  find it in the top 3 (all price-list chunks look alike to the embedding), and hybrid puts it at rank 1.
+- No retrieval metrics yet; that is step 1d.
+
 ## 2026-12-04 · Phase 1 step 1b: input fixes and chunking
 
 - **Excel:** the generated workbooks stored numbers with the format "General", so even Excel would

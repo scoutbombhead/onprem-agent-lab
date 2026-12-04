@@ -1,21 +1,85 @@
-# The platform (the product): ingestion now; vector DB, embedding server, assistant and agent later.
+# The platform (the product): ingestion, embedding server and vector DB; assistant and agent later.
 # Separate from docker/erp/, which is the simulated company's ERP, not part of the product.
 #
 # Usage (on the dev VM, in platform/):
 #   docker compose build ingest
+#   docker compose run --rm fetch-models            # once: model weights into the "models" volume
+#   docker compose up -d embed qdrant
 #   docker compose run --rm ingest python ingest/parse.py config/kessler.toml
 #   docker compose run --rm ingest python ingest/chunk.py config/kessler.toml
+#   docker compose run --rm index  python ingest/index.py config/kessler.toml
+#   docker compose run --rm index  python ingest/search.py config/kessler.toml "Frage" --groups Sales
 #
-# Design rule P6: model containers get no internet. The ingest jobs have no network at all;
-# their models and the tokenizer were downloaded when the image was built.
+# Design rule P6: model containers get no internet.
+#   - ingest has no network at all; its models and tokenizer were baked in at image build.
+#   - embed, qdrant and index share "backend", an internal network with no route outside.
+#     No ports are published; Docker does not publish ports of containers on internal networks.
+#   - fetch-models is the only container with internet access. It runs once, by hand, and only
+#     downloads pinned model files into the "models" volume. At a client, that volume is
+#     delivered with the package instead.
 
 name: platform
 
+x-ingest-image: &ingest-image
+  build: ./ingest
+  image: onprem-lab/ingest:0.2
+  volumes:
+    - ..:/repo
+
 services:
   ingest:
-    build: ./ingest
-    image: onprem-lab/ingest:0.1
+    <<: *ingest-image
     network_mode: none
-    volumes:
-      - ..:/repo
     profiles: ["jobs"]
+
+  index:
+    <<: *ingest-image
+    networks: [backend]
+    depends_on: [embed, qdrant]
+    profiles: ["jobs"]
+
+  fetch-models:
+    image: onprem-lab/ingest:0.2
+    volumes:
+      - ./ingest:/app:ro
+      - models:/models
+    # bge-m3, pinned revision: ONNX export (what TEI's CPU build runs) + tokenizer and pooling config.
+    # Explicit file list; the PyTorch weights (pytorch_model.bin) are not needed. Checksums verified.
+    command: >
+      python /app/fetch_model.py BAAI/bge-m3 5617a9f61b028005a4858fdac845db406aefb181 /models/bge-m3
+      config.json tokenizer.json tokenizer_config.json special_tokens_map.json sentencepiece.bpe.model
+      modules.json sentence_bert_config.json 1_Pooling/config.json
+      onnx/model.onnx onnx/model.onnx_data onnx/Constant_7_attr__value onnx/config.json
+      onnx/tokenizer.json onnx/tokenizer_config.json onnx/special_tokens_map.json onnx/sentencepiece.bpe.model
+    profiles: ["setup"]
+
+  embed:
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1
+    # --max-batch-tokens: TEI sizes its warm-up and batch buffers from this; the default (16384)
+    # took 6.8 GB on CPU and pushed the 8 GB VM into swap. Chunks are <= 512 tokens, so 2048 = 4 per pass.
+    command: ["--model-id", "/models/bge-m3", "--port", "80", "--pooling", "cls",
+              "--max-batch-tokens", "2048", "--max-client-batch-size", "64", "--auto-truncate"]
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - models:/models:ro
+    networks: [backend]
+    mem_limit: 4g          # a misconfiguration kills this container, not the VM
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes:
+      - qdrant:/qdrant/storage
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:
+    internal: true
+
+volumes:
+  models:
+  qdrant:

@@ -29,6 +29,9 @@ at the source before adding; record the pinned version once it is in use.
 | Docling TableFormer models | `docling-project/docling-models`, downloaded at image build | CDLA-Permissive-2.0 | Table structure recognition | Licence read from the model card in the image |
 | PyTorch (CPU) | `torch==2.15.0+cpu` | BSD-3-Clause style (package metadata lists Apache-2.0, BSD, MIT and others for bundled parts) | Runs the Docling models | Also torchvision 0.29.2+cpu (BSD-3-Clause) |
 | bge-m3 tokenizer | `BAAI/bge-m3` revision `5617a9f`, tokenizer files only, downloaded at image build | MIT | Counting chunk sizes in the embedding model's tokens (`platform/ingest/chunk.py`) | Licence from the Hugging Face model card; loaded with transformers 5.26.0 (Apache-2.0) |
+| bge-m3 embedding model | `BAAI/bge-m3` revision `5617a9f`, ONNX export, fetched into the `models` volume with SHA-256 checks | MIT | Dense embeddings of chunks and queries | Licence from the Hugging Face model card |
+| Text Embeddings Inference (TEI) | Docker `ghcr.io/huggingface/text-embeddings-inference:cpu-1.10.1` | Apache-2.0 | Serves bge-m3 over HTTP on the internal network (`platform/compose.yaml`) | CPU build runs the ONNX model with ONNX Runtime (MIT) |
+| Qdrant | Docker `qdrant/qdrant:v1.20.3` | Apache-2.0 | Vector database: dense + sparse (BM25) vectors, payload filters for permissions | Telemetry disabled |
 | Tesseract OCR + German data | Debian bookworm `tesseract-ocr` 5.3.0, `tesseract-ocr-deu` | Apache-2.0 | OCR of scanned pages | |
 
 ## Development infrastructure (not shipped)
@@ -54,7 +57,6 @@ Listed so licence questions are visible before a choice is made. Move a row to
 | Llama models | Custom Llama licence | Has use and attribution conditions; check before use |
 | vLLM | Apache-2.0 | |
 | Ollama | MIT | |
-| Qdrant | Apache-2.0 | |
 | pgvector | PostgreSQL Licence | |
 | LangGraph | MIT | |
 | Haystack | Apache-2.0 | |

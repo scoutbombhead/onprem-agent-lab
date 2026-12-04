@@ -191,7 +191,7 @@ orders are reported separately.
 | Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 323/323 chunks indexed; 1.32 s per chunk to embed (7 min in total); embedding server uses 3.1 GB RAM |
 | Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5 | Answer text in the top 5 for 98%; all source documents in the top 5 for 99%; MRR 0.91; 158 ms per query on CPU |
 | Permission tests (35) | Search as each test user, top 10 | 0 chunks from documents the user may not read; 35/35 expected outcomes (answer / partial / refuse) |
-| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required | 101/111 correct, 7 incomplete, 3 wrong (all table lookups); 10/10 unanswerable questions declined with the fixed sentence; 109/110 answers cite a source document; 1.4 s per answer via a hosted API |
+| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required | 101/111 correct in each of two runs (3 and 5 wrong, mostly price and weight lookups in long tables); 10/10 unanswerable questions declined with the fixed sentence; 109–110 of 111 answers cite a source document; 1.4–1.9 s per answer via a hosted API |
 
 The first parsing run found 147/153: Excel numbers lost their display format (`9,80` → `9.8`)
 and the skewed scan came out in the wrong reading order (character error rate 21%). Rendering
@@ -205,6 +205,8 @@ the documents, so these numbers are likely higher than with real users.
 
 Answers are checked by rules in code (abstention, citations, key numbers and dates); every answer that
 fails the strict check is reviewed by hand, with the verdict and reason recorded next to the results.
+Two runs of the same pipeline differ by about two to three answers, so configurations are compared
+over repeated runs. The main remaining error is reading a neighbouring row in long price tables.
 
 ## Tech stack
 

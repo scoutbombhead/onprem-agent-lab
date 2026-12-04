@@ -165,6 +165,7 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--only")
     ap.add_argument("--rescore", help="results file to re-score without model calls")
+    ap.add_argument("--tag", default="", help="added to the results file name, e.g. the build step")
     args = ap.parse_args()
     cfg = tomllib.loads((REPO / "platform" / args.config).read_text(encoding="utf-8"))
     ev = cfg["evaluation"]
@@ -194,7 +195,9 @@ def main():
                   "retrieval": {"mode": "hybrid", "prefetch": cfg["index"].get("prefetch")},
                   "seconds_total": round(time.perf_counter() - t_all, 1)}
         slug = re.sub(r"[^a-z0-9.]+", "-", model.lower()).strip("-")
-        path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{'_partial' if args.limit or args.only else ''}.json"
+        tag = f"_{args.tag}" if args.tag else ""
+        result["tag"] = args.tag
+        path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{tag}{'_partial' if args.limit or args.only else ''}.json"
 
     score(rows, perm_rows, by_q)
     review_path = path.with_name(path.stem + "_review.json")

@@ -34,6 +34,8 @@ dir = "platform/work/kessler"   # derived data (parsed documents, chunks); not c
 [chunk]
 tokenizer = "bge-m3"   # tokenizer of the embedding model, baked into the ingest image
 max_tokens = 512       # per chunk incl. headings; small enough for precise retrieval, large enough for a table section
+spreadsheet_notes = true   # attach a workbook's note cells (e.g. units) to every data-table chunk
+notes_max_tokens = 150
 
 [index]
 collection = "kessler"
@@ -62,3 +64,4 @@ date = "Stand"
 status = "Status"
 superseded_by = "ersetzt durch"
 section = "Abschnitt"
+notes = "Hinweise zum Dokument"

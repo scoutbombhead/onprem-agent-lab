@@ -13,7 +13,10 @@ How chunks are made (Docling's HybridChunker):
 
 Output: <work dir>/chunks.jsonl, one chunk per line:
     id, doc_id, path, title, version, date, status, superseded_by, readable_by, scanned,
-    headings, pages, tokens, text (the chunk itself), embed_text (title + headings + text)
+    headings, pages, notes, tokens, text (the chunk itself), embed_text (title + headings + notes + text)
+
+Spreadsheets: notes in single-column cells (units, validity, weighting) are attached to every chunk
+that holds a data table, because they often sit on another sheet than the table they explain.
 
     python ingest/chunk.py config/kessler.toml
 """
@@ -64,6 +67,28 @@ def make_chunker(c):
     return chunker, base
 
 
+def has_data_table(ch):
+    from docling_core.types.doc import TableItem
+
+    return any(isinstance(i, TableItem) and i.data.num_cols > 1 for i in ch.meta.doc_items)
+
+
+def spreadsheet_notes(doc, tokenizer, max_tokens):
+    """In a workbook, notes such as 'Alle Preise in Euro je 100 Stück' sit in single-column cells,
+    often on another sheet than the data table they explain. Collect them (all single-column tables
+    except the first, which is the title) so every data-table chunk can carry them."""
+    from docling_core.types.doc import TableItem
+
+    single = [i for i, _ in doc.iterate_items() if isinstance(i, TableItem) and i.data.num_cols == 1]
+    lines = [cell.text.strip() for t in single[1:] for cell in t.data.table_cells if cell.text.strip()]
+    out = []
+    for line in lines:
+        if tokenizer.count_tokens(" ".join(out + [line])) > max_tokens:
+            break
+        out.append(line)
+    return " ".join(out)
+
+
 def main():
     from docling_core.types.doc import DoclingDocument
 
@@ -77,15 +102,19 @@ def main():
     for f in manifest["files"]:
         doc = DoclingDocument.load_from_json(work / "parsed" / f["parsed"].replace(".md", ".json"))
         meta = {"doc_id": f.get("id", f["path"]), **{k: f[k] for k in META_KEYS[1:] if k in f}}
-        # the title is prepended to every chunk's embed_text, so leave room for it
-        chunker = make(c["max_tokens"] - tokenizer.count_tokens(meta.get("title", "") + "\n"))
+        notes = spreadsheet_notes(doc, tokenizer, c.get("notes_max_tokens", 150)) \
+            if f["format"] == "xlsx" and c.get("spreadsheet_notes", True) else ""
+        # title (and notes) are prepended to every chunk's embed_text, so leave room for them
+        chunker = make(c["max_tokens"] - tokenizer.count_tokens(meta.get("title", "") + "\n" + notes + "\n"))
         for n, ch in enumerate(chunker.chunk(dl_doc=doc), start=1):
             headings = list(ch.meta.headings or [])
             pages = sorted({p.page_no for item in ch.meta.doc_items for p in (item.prov or [])})
             context = [meta.get("title", "")] + [h for h in headings if h != meta.get("title")]
-            embed_text = "\n".join([x for x in context if x] + [ch.text])
+            chunk_notes = notes if notes and has_data_table(ch) else ""
+            embed_text = "\n".join([x for x in context + [chunk_notes] if x] + [ch.text])
             rows.append({"id": f"{meta['doc_id']}#{n:03d}", **meta, "headings": headings, "pages": pages,
-                         "tokens": tokenizer.count_tokens(embed_text), "text": ch.text, "embed_text": embed_text})
+                         "notes": chunk_notes, "tokens": tokenizer.count_tokens(embed_text), "text": ch.text,
+                         "embed_text": embed_text})
 
     out = work / "chunks.jsonl"
     with out.open("w", encoding="utf-8", newline="\n") as fh:

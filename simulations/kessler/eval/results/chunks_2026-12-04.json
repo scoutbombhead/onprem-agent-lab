@@ -3,24 +3,26 @@
   "date": "2026-12-04",
   "settings": {
     "tokenizer": "bge-m3",
-    "max_tokens": 512
+    "max_tokens": 512,
+    "spreadsheet_notes": true,
+    "notes_max_tokens": 150
   },
-  "chunks": 323,
+  "chunks": 332,
   "documents": 59,
   "documents_without_chunks": [],
   "tokens": {
     "min": 17,
-    "median": 91,
-    "p90": 494,
+    "median": 95,
+    "p90": 492,
     "max": 512,
     "over_limit": 0
   },
   "chunks_per_document": {
-    "max": 42,
+    "max": 51,
     "top": [
       [
         "vert-30",
-        42
+        51
       ],
       [
         "vert-20",

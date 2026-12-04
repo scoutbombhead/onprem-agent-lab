@@ -5,6 +5,32 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1f: spreadsheet notes, and a lesson about noise
+
+- In the workbooks, notes such as "Alle Preise in Euro je 100 Stück" are single-column cells, in the
+  price list on another sheet ("Übersicht") than the data table. `chunk.py` now collects them per
+  workbook and attaches them as `notes` to every data-table chunk (also in `embed_text`); `answer.py`
+  shows them to the model as "Hinweise zum Dokument". 332 chunks (was 323), still no evidence split.
+- Re-indexed and re-ran retrieval and answer evaluation (`--tag 1f`; `carry_review.py` copies verdicts
+  for answers with identical text, 10 of 39; the other 29 reviewed by hand).
+- Result: 101/111 correct, 5 incomplete, 5 wrong (1e: 101/7/3).
+  - Fixed: vert-q28 now gives 296,54 Euro per 100 pieces, 2,9654 per piece.
+  - New errors: vert-q09 and vert-q27 give 9,28 Euro, the M8x35 price from the neighbouring row. In
+    q09 the right chunk was in the context at rank 5; in q27 it was not retrieved and the model
+    substituted the nearest row instead of saying so. vert-q07 still gives the M8x35 weight.
+  - New slips in answers whose sources did not change: prod-q04 ("alle zwei Stunden"), vert-q05
+    (three weeks after 10 February computed as 10 March).
+- Only 61 of 121 answers were word-for-word identical between the two runs at temperature 0
+  (changed context, plus the hosted API may route to different providers). Retrieval also shifted:
+  two version questions put the outdated document first although their documents were untouched,
+  because BM25 statistics changed across the corpus. One run per configuration is not enough to
+  compare configurations; the noise is about as large as the effect.
+- Hybrid retrieval after the change: evidence@5 98% → 96% (table 94% → 90%); price-list chunks now share
+  the notes text and look more alike.
+- Conclusion: the unit fix is right, but long tables split into ~20-row chunks remain the weak spot.
+  Next candidates: one chunk per table row (with header and notes), current-before-superseded ordering
+  in code, and repeated runs. For agents, prices and weights come from the ERP, not from retrieval.
+
 ## 2026-12-04 · Phase 1 step 1e: answer generation
 
 - `platform/ingest/llm.py`: the one interface for model calls (OpenAI-compatible; endpoint, key and model

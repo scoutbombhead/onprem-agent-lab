@@ -46,7 +46,9 @@ def format_sources(points, labels, names):
         if pl.get("superseded_by"):
             head.append(f"{labels['superseded_by']}: {names.get(pl['superseded_by'], pl['superseded_by'])}")
         section = " > ".join(pl.get("headings") or [])
-        blocks.append(" | ".join(head) + (f"\n{labels['section']}: {section}" if section else "") + f"\n{pl['text']}")
+        notes = f"\n{labels['notes']}: {pl['notes']}" if pl.get("notes") else ""
+        blocks.append(" | ".join(head) + (f"\n{labels['section']}: {section}" if section else "") + notes
+                      + f"\n{pl['text']}")
     return "\n\n".join(blocks)
 
 

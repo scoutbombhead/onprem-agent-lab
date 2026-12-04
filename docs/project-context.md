@@ -277,7 +277,8 @@ Rules:
 - [x] Kessler build step 6: `simulations/kessler/validate.py` (stdlib only) re-checks all test data with independently re-implemented rules; 7,443 checks, 0 failures; six planted errors all caught; report in `eval/validation_report.json` (2026-12-04)
 - [ ] 15 hand-written orders (by Saud, reported separately)
 - [x] Phase 1 step 1a: `platform/ingest/` (Docling 2.150.1 + Tesseract deu, CPU-only image, no network at run time) parses all 59 documents in 249 s on the dev VM; `check_parse.py` finds 147/153 (96.1%) of RAG evidence strings in the parsed text; all 6 misses are Excel numbers losing their German display format; the scan has all words but reading-order errors (CER 21%) (2026-12-04)
-- [ ] Phase 1 step 1b: chunking with metadata; fix Excel number formatting and check the scan's reading order
+- [x] Phase 1 step 1b: `prepare.py` (Excel numbers shown as displayed, with the config's separators; image-only scans deskewed) and `chunk.py` (Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers, permission and version metadata per chunk); parse evidence recall 96.1% → 99.3%, scan CER 21.2% → 0.9%; 323 chunks, 152/153 evidence strings whole in one chunk, 0 metadata errors (2026-12-04)
+- [ ] Phase 1 step 1c: embeddings (TEI + bge-m3) and Qdrant hybrid index
 
 ## 11. Decision log
 
@@ -342,3 +343,6 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-04 | Parse with Docling + Tesseract (deu) in a CPU-only container without network; models baked in at build time | Keeps tables and headings as Markdown; P6; runs on the 8 GB dev VM |
 | 2026-12-04 | Measure parsing against ground truth (evidence recall, word recall, CER) before chunking | Parse errors make answers unfindable; catch them before they look like retrieval errors |
 | 2026-12-04 | `platform/` config per company (`config/<company>.toml`); package not named `platform` | Company-agnostic; avoids clashing with Python's `platform` module |
+| 2026-12-04 | Fix inputs before parsing (Excel display formats, deskew image-only scans) instead of patching parser output | Measured: fixes 5 of 6 parse misses and the scan's reading order; both are generic, not tuned to Kessler |
+| 2026-12-04 | Chunk with Docling's HybridChunker, counted in bge-m3 tokens, max 512, tables as Markdown with repeated header | Structure-aware; every chunk stays within the embedder's view; table rows keep their column names |
+| 2026-12-04 | Test Excel files now carry number formats (`0.00`) | A real price list shows 9,80, not 9,8; the old files tested a case real sheets rarely have |

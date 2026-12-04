@@ -350,8 +350,14 @@ def render_xlsx(path, meta, blocks, company):
                 for ci, text in enumerate(r, start=1):
                     value = plain(text)
                     # German decimals become numbers; long digit strings (EAN) stay text
-                    num = re.fullmatch(r"-?\d{1,9}(?:,\d+)?", value) if ri else None
-                    c = ws.cell(row, ci, float(value.replace(",", ".")) if num else value)
+                    num = re.fullmatch(r"-?\d{1,9}(?:,(\d+))?", value) if ri else None
+                    if num:
+                        # keep the source's decimals as the cell's display format, as a real sheet would
+                        dec = len(num.group(1) or "")
+                        c = ws.cell(row, ci, float(value.replace(",", ".")) if dec else int(value))
+                        c.number_format = "0." + "0" * dec if dec else "0"
+                    else:
+                        c = ws.cell(row, ci, value)
                     if ri == 0:
                         c.font = Font(bold=True)
                         c.fill = PatternFill("solid", fgColor="E6E6E6")

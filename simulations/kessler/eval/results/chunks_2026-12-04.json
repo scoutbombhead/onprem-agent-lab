@@ -1,0 +1,72 @@
+{
+  "run": "chunks",
+  "date": "2026-12-04",
+  "settings": {
+    "tokenizer": "bge-m3",
+    "max_tokens": 512
+  },
+  "chunks": 323,
+  "documents": 59,
+  "documents_without_chunks": [],
+  "tokens": {
+    "min": 17,
+    "median": 91,
+    "p90": 494,
+    "max": 512,
+    "over_limit": 0
+  },
+  "chunks_per_document": {
+    "max": 42,
+    "top": [
+      [
+        "vert-30",
+        42
+      ],
+      [
+        "vert-20",
+        24
+      ],
+      [
+        "vert-02",
+        11
+      ],
+      [
+        "vert-01",
+        10
+      ],
+      [
+        "allg-01",
+        9
+      ]
+    ]
+  },
+  "evidence": {
+    "total": 153,
+    "in_parsed_text": 152,
+    "whole_in_one_chunk": 152,
+    "by_question_type": {
+      "fact": {
+        "total": 61,
+        "in_parsed_text": 61,
+        "whole_in_one_chunk": 61
+      },
+      "multi": {
+        "total": 38,
+        "in_parsed_text": 38,
+        "whole_in_one_chunk": 38
+      },
+      "table": {
+        "total": 37,
+        "in_parsed_text": 36,
+        "whole_in_one_chunk": 36
+      },
+      "version": {
+        "total": 17,
+        "in_parsed_text": 17,
+        "whole_in_one_chunk": 17
+      }
+    }
+  },
+  "metadata_errors": [],
+  "evidence_split_by_chunking": []
+}

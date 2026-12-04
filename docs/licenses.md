@@ -28,6 +28,7 @@ at the source before adding; record the pinned version once it is in use.
 | Docling layout model (Heron) | `docling-project/docling-layout-heron`, downloaded at image build | Apache-2.0 | Page layout detection | Licence read from the model card in the image; the ONNX variant is also downloaded |
 | Docling TableFormer models | `docling-project/docling-models`, downloaded at image build | CDLA-Permissive-2.0 | Table structure recognition | Licence read from the model card in the image |
 | PyTorch (CPU) | `torch==2.15.0+cpu` | BSD-3-Clause style (package metadata lists Apache-2.0, BSD, MIT and others for bundled parts) | Runs the Docling models | Also torchvision 0.29.2+cpu (BSD-3-Clause) |
+| bge-m3 tokenizer | `BAAI/bge-m3` revision `5617a9f`, tokenizer files only, downloaded at image build | MIT | Counting chunk sizes in the embedding model's tokens (`platform/ingest/chunk.py`) | Licence from the Hugging Face model card; loaded with transformers 5.26.0 (Apache-2.0) |
 | Tesseract OCR + German data | Debian bookworm `tesseract-ocr` 5.3.0, `tesseract-ocr-deu` | Apache-2.0 | OCR of scanned pages | |
 
 ## Development infrastructure (not shipped)

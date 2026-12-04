@@ -16,6 +16,9 @@ formats = ["pdf", "docx", "xlsx"]
 ocr_engine = "tesseract"
 ocr_lang = ["deu"]
 table_structure = true
+deskew_scans = true            # straighten image-only PDFs before layout analysis
+decimal_separator = ","        # Excel numbers are rendered as the cell displays them
+thousands_separator = "."
 
 [evaluation]
 questions = "simulations/kessler/eval/rag_questions.jsonl"
@@ -24,3 +27,7 @@ results = "simulations/kessler/eval/results"
 
 [work]
 dir = "platform/work/kessler"   # derived data (parsed documents, chunks); not committed
+
+[chunk]
+tokenizer = "bge-m3"   # tokenizer of the embedding model, baked into the ingest image
+max_tokens = 512       # per chunk incl. headings; small enough for precise retrieval, large enough for a table section

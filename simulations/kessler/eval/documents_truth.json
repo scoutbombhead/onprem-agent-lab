@@ -136,7 +136,7 @@
         "Management"
       ],
       "source": "generator/documents/geschaeftsfuehrung/02_jahresplanung_2027_entwurf.md",
-      "sha256": "4cb7a6b010421b6a300b08e1c3baafeeaa35987454f0cbf74a8ef1e54e33fd5b"
+      "sha256": "4eb14f8f3742429ebd053af688a2a75452d613939ae36626f6a9221403273a14"
     },
     {
       "id": "gf-03",
@@ -170,7 +170,7 @@
         "Management"
       ],
       "source": "generator/documents/geschaeftsfuehrung/04_investitionsplan_2026-2028.md",
-      "sha256": "097caf0af6fcdfccc507b77f41eaed3955d33fcefec9f8b3f88a656ab13345cb"
+      "sha256": "fe330ccff81b41fffc548b210cfed12b3fdd183b8cf27f05b6504c4d9a3a3b31"
     },
     {
       "id": "gf-05",
@@ -756,7 +756,7 @@
         "Management"
       ],
       "source": "generator/documents/qualitaet/07_lieferantenbewertung_2025.md",
-      "sha256": "2a42890937672532848113cb5aa13166bb8f7be62170e94b5da8ac1d0744ee19"
+      "sha256": "eda2a31bec512d45e7066142a32142164114d31beb183e9651bedff6391d080c"
     },
     {
       "id": "qual-08",
@@ -996,7 +996,7 @@
         "Management"
       ],
       "source": "generator/documents/vertrieb/22_datenblatt_zylinderschrauben_din912.md",
-      "sha256": "f6540fa5a2b7b7b1b65e31e10a6866752d9b732db98abe969163f1bd3cac90e0"
+      "sha256": "8350b9878488fe6bcc323d078451bd8d2632e0d69843ab43c70fc37a76876329"
     },
     {
       "id": "vert-23",
@@ -1086,7 +1086,7 @@
         "Management"
       ],
       "source": "generator/documents/vertrieb/30_preisliste_2026.md",
-      "sha256": "0fea6abd8c2e7f5776f1402d32de8198116bc5d8779aabff581b510635b9be28"
+      "sha256": "4b4ead0f6bf479fa4bdde1fe58405b41ad41fbb1eb7bc3e5534b9b647ebb594b"
     }
   ]
 }

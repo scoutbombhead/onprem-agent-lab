@@ -4,9 +4,10 @@
 # Usage (on the dev VM, in platform/):
 #   docker compose build ingest
 #   docker compose run --rm ingest python ingest/parse.py config/kessler.toml
+#   docker compose run --rm ingest python ingest/chunk.py config/kessler.toml
 #
-# Design rule P6: model containers get no internet. The ingest job has no network at all;
-# its models were downloaded when the image was built.
+# Design rule P6: model containers get no internet. The ingest jobs have no network at all;
+# their models and the tokenizer were downloaded when the image was built.
 
 name: platform
 

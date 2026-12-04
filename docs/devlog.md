@@ -5,6 +5,33 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Phase 1 step 1b: input fixes and chunking
+
+- **Excel:** the generated workbooks stored numbers with the format "General", so even Excel would
+  show 9,8. `render.py` now writes the source's decimals as the number format (`0.00`), and
+  `platform/ingest/prepare.py` replaces each number with the text the cell displays, using the
+  decimal and thousands separators from the company config. xlsx evidence 12/16 → 16/16.
+- **Scan:** tried three variants on the skewed page. Plain Tesseract: CER 13.7% and the table
+  is lost. Deskew + Tesseract alone: worse (19.6%). Deskew (projection-profile search, ±3°) +
+  Docling: CER 21.2% → 0.9%. `prepare.py` now deskews PDFs that have no text layer.
+- One scan miss remains: Tesseract read the table border as a `|` in one cell. Left as a genuine
+  OCR error rather than patched.
+- Parse evidence recall overall: 147/153 → 152/153 (99.3%).
+- **Chunking:** `platform/ingest/chunk.py` uses Docling's HybridChunker with the bge-m3 tokenizer
+  (pinned revision, baked into the image), max 512 tokens including the document title, tables as
+  Markdown with the header repeated in every piece. Every chunk carries doc id, title, version,
+  date, status, superseded_by, readable_by, headings and pages.
+- Found a HybridChunker behaviour that put each bold run of a sentence on its own line ("bis zum
+  
+**30. Juni**
+ genommen"): it re-joins the items of every multi-item chunk with newlines, even
+  when the chunk fits. A small subclass keeps fitting chunks unchanged.
+- Result (`check_chunks.py`): 323 chunks, median 91 tokens, max 512, none over the limit;
+  152/153 evidence strings whole inside one chunk (no losses from chunking); metadata matches
+  ground truth for all chunks.
+- Noticed for retrieval: price-list chunks carry the table but not the sheet's note "Alle Preise
+  in Euro je 100 Stück"; check in 1d whether answers miss the unit.
+
 ## 2026-12-04 · Phase 1 step 1a: document parsing
 
 - `platform/ingest/parse.py` converts the 59 Kessler documents with Docling 2.150.1 into

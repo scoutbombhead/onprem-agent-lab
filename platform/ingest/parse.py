@@ -8,7 +8,9 @@ German language data are baked into the image.
 Outputs, under the config's work dir:
     parsed/<folder>/<file>.md     Markdown export (headings, lists, tables)
     parsed/<folder>/<file>.json   Docling's structured document (for chunking in step 1b)
-    parsed/manifest.json          per file: metadata, pages, seconds, characters
+    parsed/manifest.json          per file: metadata, pages, seconds, characters, fix-ups applied
+
+Before conversion, prepare.py localises Excel numbers and straightens image-only scans.
 
     python ingest/parse.py config/kessler.toml
 """
@@ -16,6 +18,7 @@ Outputs, under the config's work dir:
 import json
 import os
 import sys
+import tempfile
 import time
 import tomllib
 from importlib.metadata import version
@@ -58,6 +61,22 @@ def converter(cfg):
     )
 
 
+def prepare(f, cfg, tmp):
+    """Apply the fix-ups from prepare.py; returns (file to convert, notes for the manifest)."""
+    from prepare import deskew_scan, localise_xlsx
+
+    p = cfg["parse"]
+    if f.suffix == ".xlsx" and p.get("decimal_separator"):
+        out = localise_xlsx(f, tmp, p["decimal_separator"], p.get("thousands_separator", ""))
+        if out:
+            return out, {"localised_numbers": True}
+    if f.suffix == ".pdf" and p.get("deskew_scans"):
+        res = deskew_scan(f, tmp)
+        if res:
+            return res[0], {"deskewed_degrees": res[1]}
+    return f, {}
+
+
 def main():
     cfg = tomllib.loads((REPO / "platform" / sys.argv[1]).read_text(encoding="utf-8"))
     root = REPO / cfg["documents"]["root"]
@@ -70,7 +89,9 @@ def main():
     for f in files:
         rel = f.relative_to(root).as_posix()
         t0 = time.perf_counter()
-        doc = conv.convert(f).document
+        with tempfile.TemporaryDirectory() as tmp:
+            src, notes = prepare(f, cfg, tmp)
+            doc = conv.convert(src).document
         seconds = round(time.perf_counter() - t0, 2)
         md = doc.export_to_markdown()
         target = out / Path(rel).with_suffix("")
@@ -80,7 +101,7 @@ def main():
                                                encoding="utf-8", newline="\n")
         entry = {"path": rel, "parsed": target.relative_to(out).as_posix() + ".md", "format": f.suffix[1:],
                  "pages": len(doc.pages) if doc.pages else None, "seconds": seconds, "chars": len(md),
-                 **meta.get(rel, {})}
+                 **notes, **meta.get(rel, {})}
         manifest["files"].append(entry)
         print(f"{seconds:7.2f}s  {len(md):7d} chars  {rel}", flush=True)
     manifest["seconds_total"] = round(time.perf_counter() - t_all, 1)

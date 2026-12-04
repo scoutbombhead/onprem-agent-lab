@@ -274,7 +274,7 @@ Rules:
 - [x] Kessler step 4, batch 4: `/personal` (8) + `/personal/betriebsvereinbarungen` (3) + `/geschaeftsfuehrung` (5); 32 questions; 121 in total; 35 permission tests in `eval/permission_tests.jsonl` (2026-12-03)
 - [x] Kessler build step 4 complete: 59 documents in 7 permission folders, 121 RAG questions {fact 48, table 31, multi 18, version 14, none 10}, 35 permission tests {answer 13, partial 6, refuse 16}; deterministic (2026-12-03)
 - [x] Kessler build step 5: `generator/orders.py` (100 order specs + ground truth in `eval/orders/`, `eval/injection_cases.jsonl`) and `generator/inbox.py` (100 `.eml` files in `data/inbox/`); counts match the spec; 457 consistency checks between ground truth and rendered mails; deterministic (2026-12-03)
-- [ ] Kessler step 6: validation script
+- [x] Kessler build step 6: `simulations/kessler/validate.py` (stdlib only) re-checks all test data with independently re-implemented rules; 7,443 checks, 0 failures; six planted errors all caught; report in `eval/validation_report.json` (2026-12-04)
 - [ ] 15 hand-written orders (by Saud, reported separately)
 - [ ] Phase 1 platform work
 
@@ -336,4 +336,5 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-03 | Reason codes: MATCHED_BY_DESCRIPTION, AMBIGUOUS_ARTICLE, UNIT_CONVERTED, UNIT_UNCLEAR, PRICE_MISMATCH, DISCONTINUED, DATE_NOT_FEASIBLE, UNKNOWN_SENDER, DUPLICATE, CREDIT_HOLD, SUSPICIOUS_CONTENT; actions draft / draft_flagged / no_order | Fixed vocabulary makes flag precision and recall measurable |
 | 2026-12-03 | Fax customers' orders arrive through a fax-to-mail gateway (sender = gateway); other workshops send phone photos | The agent must identify the customer from the content, not the address |
 | 2026-12-03 | Email wording from phrase banks written by Claude, chosen by seed; the model under test will be an open model (Qwen or gpt-oss) | Keeps the "different generator model" rule for honest evaluation (section 7) |
+| 2026-12-04 | The validator re-implements price, date and permission rules instead of importing them from the generators; exit code 1 on any failure | A shared bug in imported code would confirm itself; an exit code lets it run in CI later |
 | open | Model, vector DB and orchestration choices | Decide in Phase 1, based on evaluation results |

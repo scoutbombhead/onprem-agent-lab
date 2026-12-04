@@ -1,0 +1,43 @@
+{
+  "validator": "simulations/kessler/validate.py",
+  "data": {
+    "articles": 292,
+    "customers": 50,
+    "documents": 59,
+    "rag_questions": 121,
+    "orders": 100,
+    "order_lines": 469
+  },
+  "checks": {
+    "catalogue": {
+      "checks": 1752,
+      "failed": 0
+    },
+    "customers": {
+      "checks": 1061,
+      "failed": 0
+    },
+    "documents": {
+      "checks": 179,
+      "failed": 0
+    },
+    "rag_questions": {
+      "checks": 376,
+      "failed": 0
+    },
+    "permission_tests": {
+      "checks": 105,
+      "failed": 0
+    },
+    "orders": {
+      "checks": 3965,
+      "failed": 0
+    },
+    "order_files": {
+      "checks": 5,
+      "failed": 0
+    }
+  },
+  "total_checks": 7443,
+  "total_failed": 0
+}

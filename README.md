@@ -157,6 +157,8 @@ A fictional industrial-fastener maker with 140 employees, built as a complete te
 | **Order inbox** ✅ | 100 orders as `.eml` files (PDF purchase orders, plain emails, Excel lists, faxes and phone photos, thread replies): 52 clean, 48 with deliberate problems, including **8 prompt-injection attempts** (white text in a PDF, a hidden Excel sheet, a note on a fax…). Each order has a ground-truth file with the expected customer, lines, prices, dates, flags and action ([specs](simulations/kessler/generator/orders.py), [rendering](simulations/kessler/generator/inbox.py)) |
 | **ERP** ✅ | Odoo 19 Community in Docker, loaded with the catalogue, stock, customers, price lists and customer part numbers by an idempotent import script that checks every price rule on real draft quotations ([compose](docker/erp/compose.yaml), [import](simulations/kessler/erp/import_odoo.py)) |
 
+A [validation script](simulations/kessler/validate.py) re-checks all of it in one run, with the business rules re-implemented independently of the generators: 7,443 checks across catalogue, customers, documents, questions, permission tests and orders, all passing. Six deliberately planted errors (a price off by one cent, an infeasible date, a removed flag, one changed byte in a PDF, a flipped permission test, a missing email) were all caught.
+
 All names, companies and data are invented. More simulated companies from other industries may follow.
 
 ## How results are measured
@@ -200,7 +202,7 @@ Choices marked "or" are decided by evaluation results in Phase 1 and recorded in
 | Phase | Content | Status |
 | --- | --- | --- |
 | 0 | Architecture, design principles, simulated-company spec | ✅ Done |
-| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete (catalogue, customers, ERP, documents, order inbox); validation script next |
+| 1 | Simulated data for Kessler; document ingestion, retrieval and evaluation | 🔄 In progress: Kessler test data complete and validated (catalogue, customers, ERP, documents, order inbox); ingestion and retrieval next |
 | 2 | Permissions, SSO, citations, audit logging | ⏳ Planned |
 | 3 | Order agent with human approval and ERP integration | ⏳ Planned |
 | 4 | Packaging: one-command install, hardware sizing guide, compliance documentation | ⏳ Planned |

@@ -5,6 +5,23 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-04 · Kessler step 6: validation script (test data complete)
+
+- `simulations/kessler/validate.py`, standard library only, checks all datasets in one run:
+  catalogue (EAN check digits, price tiers, successors), customers (price lists, addresses,
+  customer part numbers, tricky cases), documents (files and hashes, version links), RAG questions
+  (sources, allowed groups recomputed), permission tests (outcomes recomputed from company.toml),
+  orders (article, units, price rule, totals, dates against lead times and the calendar, flags vs.
+  what the order shows, actions, duplicates, one parseable .eml per order, combined stock demand),
+  summary and injection files.
+- Price, date and permission rules are written again in the validator rather than imported, so a
+  generator bug cannot confirm itself.
+- Result: 7,443 checks, 0 failures on the first run. To make sure it can fail, six errors were
+  planted in a scratch copy (price +1 cent, infeasible date, credit-hold flag removed, one byte in a
+  PDF, a flipped permission test, a deleted .eml): all six caught, 13 failures reported.
+- With this, all Kessler test data for Phase 1 exists: catalogue, customers, ERP, 59 documents,
+  121 questions, 35 permission tests, 100 orders.
+
 ## 2026-12-03 · Kessler step 5: order inbox
 
 - `orders.py` builds 100 order specs from the ERP data (SEED=42): 52 clean, 8 customer part numbers,

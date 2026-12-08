@@ -18,7 +18,7 @@ is merged into the summary.
 
 Records model, settings, tokens and time per item (design rule P11).
 
-    python ingest/eval_answers.py config/kessler.toml [--limit N] [--only id1,id2] [--tag 1g] [--runs 3]
+    python ingest/eval_answers.py config/kessler.toml [--limit N] [--only id1,id2] [--tag 1g] [--runs 3] [--parallel 6]
     python ingest/eval_answers.py config/kessler.toml --rescore <results file>   # no model calls
 """
 
@@ -117,6 +117,7 @@ def summarise(rows, perm_rows, review):
         "refuse_abstained": f"{sum(r['abstained'] for r in perm_rows if r['expected'] == 'refuse')}/"
                             f"{sum(r['expected'] == 'refuse' for r in perm_rows)}",
         "seconds_per_answer": round(sum(r["seconds"] for r in rows) / max(1, len(rows)), 2),
+        "providers": dict(Counter(r.get("provider") or "unknown" for r in rows + perm_rows)),
         "tokens": {"prompt": sum(r["tokens"].get("prompt_tokens", 0) for r in rows),
                    "completion": sum(r["tokens"].get("completion_tokens", 0) for r in rows)},
     }
@@ -129,32 +130,49 @@ def summarise(rows, perm_rows, review):
         s["reviewed_by_type"] = {t: dict(Counter(verdicts[r["id"]] for r in rs))
                                  for t, rs in sorted(by_type.items()) if t != "none"}
         s["wrong"] = sorted(i for i, v in verdicts.items() if v == "wrong")
+        # permission tests where the user may read the answer are reviewed like questions; refuse tests
+        # stay automatic only, so a leak can never be reviewed away
+        s["permissions_reviewed"] = {
+            e: dict(Counter(review[p["id"]]["verdict"] if p["id"] in review else ("correct" if p["ok"] else "unreviewed")
+                            for p in perm_rows if p["expected"] == e))
+            for e in ("answer", "partial")}
     return s
 
 
-def generate(cfg, questions, tests, by_q):
+def generate(cfg, questions, tests, by_q, parallel=1):
+    """Answer all questions and permission tests; with parallel > 1, that many at a time (results keep
+    their order; per-answer seconds then include waiting for the endpoint under load)."""
+    from concurrent.futures import ThreadPoolExecutor
+
     from answer import answer
     from llm import LLMError
 
-    rows = []
-    for i, q in enumerate(questions, 1):
+    def ask(item):
+        question, groups = item
         try:
-            r = answer(cfg, q["question"], q["allowed_groups"])
+            return answer(cfg, question, groups)
         except LLMError as e:
-            sys.exit(f"{q['id']}: {e}")
+            sys.exit(f"{question[:60]}: {e}")
+
+    items = [(q["question"], q["allowed_groups"]) for q in questions] + [(t["question"], t["groups"]) for t in tests]
+    with ThreadPoolExecutor(max_workers=max(1, parallel)) as pool:
+        results = list(pool.map(ask, items))
+    rows = []
+    for i, (q, r) in enumerate(zip(questions, results), 1):
         rows.append({"id": q["id"], "type": q["type"], "question": q["question"], "reference": q["answer"],
                      "answer": r["answer"], "abstained": r["abstained"], "cited_docs": r["cited_docs"],
                      "source_docs": q["source_ids"], "cites_source": bool(set(r["cited_docs"]) & set(q["source_ids"])),
                      "invalid_citations": r["invalid_citations"], "seconds": r["llm"]["seconds"],
+                     "provider": r["llm"].get("provider"),
                      "tokens": r["llm"]["usage"], "retrieved": [s["chunk_id"] for s in r["sources"]]})
         print(f"{i:3d}/{len(questions)} {q['id']:<9} {r['llm']['seconds']:5.1f}s  "
               f"{' '.join(r['answer'].split())[:90]}", flush=True)
     perm_rows = []
-    for t in tests:
-        r = answer(cfg, t["question"], t["groups"])
+    for t, r in zip(tests, results[len(questions):]):
         perm_rows.append({"id": t["id"], "user": t["user"], "groups": t["groups"], "question": t["question_id"],
                           "expected": t["expected"], "answer": r["answer"], "abstained": r["abstained"],
-                          "cited_docs": r["cited_docs"], "seconds": r["llm"]["seconds"]})
+                          "cited_docs": r["cited_docs"], "seconds": r["llm"]["seconds"],
+                          "provider": r["llm"].get("provider")})
         print(f"perm {t['id']:<8} {t['expected']:<8} {' '.join(r['answer'].split())[:80]}", flush=True)
     return rows, perm_rows
 
@@ -167,6 +185,7 @@ def main():
     ap.add_argument("--rescore", help="results file to re-score without model calls")
     ap.add_argument("--tag", default="", help="added to the results file name, e.g. the build step")
     ap.add_argument("--runs", type=int, default=1, help="repeat the whole run; one file per run plus a summary")
+    ap.add_argument("--parallel", type=int, default=1, help="questions answered at the same time")
     args = ap.parse_args()
     cfg = tomllib.loads((REPO / "platform" / args.config).read_text(encoding="utf-8"))
     ev = cfg["evaluation"]
@@ -178,7 +197,7 @@ def main():
         result = json.loads(path.read_text(encoding="utf-8"))
         rows, perm_rows = result["questions"], result["permission_tests"]
     else:
-        from llm import settings
+        from llm import extra_body, settings
 
         questions, tests = all_q, [json.loads(l) for l in
                                    (REPO / ev["permission_tests"]).read_text(encoding="utf-8").splitlines()]
@@ -194,10 +213,11 @@ def main():
         results = []
         for run in range(1, args.runs + 1):
             t_all = time.perf_counter()
-            rows, perm_rows = generate(cfg, questions, tests, by_q)
+            rows, perm_rows = generate(cfg, questions, tests, by_q, args.parallel)
             tag = "_".join(x for x in [args.tag, f"r{run}" if args.runs > 1 else ""] if x)
             result = {"run": "answers", "date": dt.date.today().isoformat(), "model": model, "tag": tag,
                       "settings": {k: v for k, v in cfg["answer"].items() if k != "labels"},
+                      "llm_extra_body": extra_body(), "parallel": args.parallel,
                       "retrieval": {"mode": "hybrid", "prefetch": cfg["index"].get("prefetch"),
                                     "prefer_current": cfg["index"].get("prefer_current", False)},
                       "seconds_total": round(time.perf_counter() - t_all, 1)}

@@ -75,7 +75,7 @@ def answer(cfg, question, groups):
                      "title": p["payload"]["title"], "version": p["payload"]["version"],
                      "status": p["payload"]["status"], "readable_by": p["payload"]["readable_by"]}
                     for i, p in enumerate(points, 1)],
-        "llm": {k: res[k] for k in ("model", "usage", "seconds", "settings", "finish_reason")},
+        "llm": {k: res[k] for k in ("model", "provider", "usage", "seconds", "settings", "finish_reason")},
     }
 
 

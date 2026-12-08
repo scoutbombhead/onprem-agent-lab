@@ -66,6 +66,9 @@
     "refuse_with_reference_facts": [],
     "refuse_abstained": "15/16",
     "seconds_per_answer": 1.82,
+    "providers": {
+      "unknown": 156
+    },
     "tokens": {
       "prompt": 165106,
       "completion": 5664
@@ -96,7 +99,17 @@
     },
     "wrong": [
       "prod-q04"
-    ]
+    ],
+    "permissions_reviewed": {
+      "answer": {
+        "correct": 11,
+        "incomplete": 2
+      },
+      "partial": {
+        "incomplete": 3,
+        "correct": 3
+      }
+    }
   },
   "questions": [
     {

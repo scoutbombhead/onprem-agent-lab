@@ -5,6 +5,28 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-08 · Evaluation fixes: parallel runs, permission review, provider pinning
+
+- Decided to postpone the self-hosted GPU run to the end of Phase 1: most failures are retrieval, prompt
+  or rules-in-code problems that a GPU does not fix.
+- `eval_answers.py --parallel N`: questions answered N at a time. A full run (156 answers) takes 45–60 s
+  instead of 4.5 min; per-answer seconds now include waiting under load (recorded with `parallel`).
+- `llm.py` records the provider that served each call (OpenRouter reports it) and merges optional
+  `LLM_EXTRA_BODY` (JSON) into every request. The first parallel run: Nebius 144, SiliconFlow 12.
+- Permission tests where the user may read the answer are now reviewed by hand like the questions
+  (`carry_review.py` lists them; refuse tests stay automatic so a leak can never be reviewed away).
+  Back-filled for the three 1g2 runs: answer 11/13 correct, 2 incomplete (the 2,0 % molybdenum limit);
+  partial 3/6 correct, 3 decline completely instead of giving the part the user may read. No leaks.
+  The automatic "6/10" printed so far was the strict key-fact check, not failures.
+- Pinned the provider in the VM's `.env` (Nebius, no fallbacks) and ran three parallel runs: 67–71 of
+  121 answers identical between two runs, the same as unpinned (61–71). Routing is not the source of the
+  noise; the serving side is nondeterministic itself (batched GPU inference). This will also hold for
+  vLLM under concurrent load, so repeated runs stay necessary. Pin kept so the quantisation and
+  hardware stay the same across days; the cost is that a provider outage stops a run. These runs were
+  for repeatability only and are not reviewed by hand.
+- qual-q19 (unanswerable) got a guessed date in 2 of the last 7 runs; next: prompt fixes for partial
+  answers and guessing.
+
 ## 2026-12-04 · Phase 1 step 1g: row chunks, version rule, three runs
 
 - `chunk.py`: tables with at least 15 rows (`row_chunks_min_rows`) become one chunk per row: label rows

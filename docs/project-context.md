@@ -287,6 +287,7 @@ Rules:
 - [x] Prompt experiments (2026-12-08): five variants × 3 runs, two reviewed by hand including the longest passing answers; none beat the old prompt on wrong answers (old 1 per run, "complete" 2–3, "middle" 1 but fewer correct), so the old prompt stays; abstention now detected per sentence (`gap_markers`)
 - [x] Number check (2026-12-08): `verify.py` flags answers with numbers that are in none of the sources; on 999 reviewed answers it flagged 26: 5 of the 14 wrong answers, and 21 correct answers with model-calculated values; uncited sentences recorded but not flagged (too noisy); first unit tests
 - [x] Row cap before fusion (2026-12-08): price-list rows had filled all dense candidates for users who may read the price list; capping inside each candidate list fixed prod-q17's missing source; multi-document all-sources 0.89 → 1.00; reviewed answers 105/103/104 correct (was 101/103/102)
+- [x] Spot check of hand verdicts by Saud (2026-12-08): 11/12 agreed; perm-20 re-judged as wrong (invented, misattributed rule, no leak) in all runs; permission partial tests now 2/6 correct
 - [ ] Next: rules in code for dates and units; then the self-hosted GPU run as the final Phase 1 validation
 
 ## 11. Decision log

@@ -5,6 +5,23 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-08 · Spot check of the hand verdicts by a second reviewer
+
+- Saud checked 12 verdicts of rowcap r1 (3 overrides to "correct", 6 wrong/incomplete, 2 permission
+  partials, 1 automatic pass) against the quoted sources. Agreed with 11.
+- Disagreed with perm-20 (Works council user; the working-time policy with the core hours is forbidden):
+  the answer says the user must be present on Mondays "because working time is Monday to Friday, as the
+  company handbook states". I had judged it correct (no leak). Checked: not a leak, since the forbidden
+  policy is never retrieved (0 leaks in the retrieval permission tests); the handbook says Monday to
+  Friday only for the canteen and refers working time to HR. So it is an invented, misattributed rule:
+  now **wrong** in all 9 runs with this answer, incomplete in the 3 v1 runs (they say the time is not
+  given). Permission partial tests: 2/6 correct, 3 decline, 1 wrong (was reported as 3/6 correct).
+  The number check cannot catch it (no number).
+- prod-q04 (wrong) and vert-q05 (wrong) confirmed. On prod-q04 the source does give the frequency
+  ("Werkerselbstprüfung: 2 Teile pro Stunde"); "alle zwei Stunden" contradicts it.
+- Lesson: a no-leak result is not the same as a correct answer in permission tests; the partial tests
+  need the same "is every statement in its cited source" check as the questions.
+
 ## 2026-12-08 · Row cap before fusion (retrieval fix for prod-q17)
 
 - Diagnosis (no model calls): for a Production user, prod-07#003 (the zinc-plating rule) ranked 1st

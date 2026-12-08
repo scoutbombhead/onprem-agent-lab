@@ -127,8 +127,8 @@
       "prod-q17"
     ],
     "flagged_by_verdict": {
-      "correct": 2,
-      "wrong": 1
+      "wrong": 1,
+      "correct": 2
     },
     "wrong_flagged": "1/2",
     "permissions_reviewed": {
@@ -137,8 +137,8 @@
         "incomplete": 1
       },
       "partial": {
-        "incomplete": 2,
-        "correct": 4
+        "incomplete": 3,
+        "correct": 3
       }
     }
   },

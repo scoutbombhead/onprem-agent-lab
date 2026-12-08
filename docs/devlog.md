@@ -5,6 +5,41 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-08 · Prompt experiments: the old prompt stays
+
+- Goal: fix three weak spots by prompt alone: answers that leave out conditions, partial answers to
+  multi-part questions, and guessing on unanswerable questions. Five variants in
+  `platform/config/prompts/experiments/`, each run three times (`--tag exp-…`):
+  v1 "complete" (direct answer, then conditions, limits and next steps), v2-partial (v1 plus a
+  "say which part is missing" rule), v2-noguess (v1 plus "do not derive a value that is not stated"),
+  v3 (full rewrite), v4 "middle" (at most four sentences; conditions only if they change the answer;
+  reasons only if a source states them).
+- Automatic key-fact passes (of 89): old 73–75, v1 78–80, v2-partial 77–78, v2-noguess 77–78,
+  v3 72–74, v4 74–77. Unanswerable questions declined: 9–10/10 for all. No leaks in any run.
+- The automatic count favours longer answers (more key facts get mentioned), so v1 and v4 were
+  reviewed by hand like the old prompt, and the 15 longest *passing* answers of one run were also
+  checked against the sources:
+
+  | Prompt | Correct (of 111, 3 runs) | Wrong per run | Hidden errors in 15 longest passing | Permission answer / partial |
+  | --- | --- | --- | --- | --- |
+  | old | 101, 103, 102 | 1 | 1 (invents that a meeting confirmed the plan) | 11/13, 3/6 |
+  | v1 complete | 102, 103, 104 | 2–3 | 3 | 12–13/13, 4/6 |
+  | v4 middle | 101, 101, 99 | 1 | 2, plus 2 answers ending in the no-answer sentence | 11/13, 3/6 |
+
+- v1 gains one or two correct answers but makes two to three times as many wrong ones, mostly reasons
+  the sources do not give (prod-q17: "zinc plating would reduce the hardness"; the source says hydrogen
+  embrittlement) and misread numbers. v4 removes most of those but loses the gain. The differences are
+  inside the run-to-run noise (2–3 answers), except the wrong-answer count, which matters most for an
+  assistant whose answers people act on. Decision: keep the old prompt; v1–v4 stay as experiment files.
+- Lesson: longer answers hide errors inside answers the key-fact check passes. A prompt comparison
+  needs a review of passing answers, not just failures.
+- Code kept from this step: abstention is now detected per sentence (`gap_markers` in config): an
+  answer counts as abstained when every sentence says the information is missing, and as "partial"
+  when only some do. Unanswerable questions also pass when the fixed no-answer sentence appears.
+  Scores of earlier runs did not change.
+- Still open, not fixable by prompt: the no-answer sentence appended after a full answer (seen with the
+  old prompt, v1 and v4), the missing 2,0 % molybdenum limit (qual-q16), retrieval for gf-q08 and prod-q17.
+
 ## 2026-12-08 · Evaluation fixes: parallel runs, permission review, provider pinning
 
 - Decided to postpone the self-hosted GPU run to the end of Phase 1: most failures are retrieval, prompt

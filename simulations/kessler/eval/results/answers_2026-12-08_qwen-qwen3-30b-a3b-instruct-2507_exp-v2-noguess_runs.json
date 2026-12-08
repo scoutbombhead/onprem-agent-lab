@@ -1,0 +1,41 @@
+{
+  "run": "answers_repeated",
+  "date": "2026-12-08",
+  "model": "qwen/qwen3-30b-a3b-instruct-2507",
+  "runs": [
+    "exp-v2-noguess_r1",
+    "exp-v2-noguess_r2",
+    "exp-v2-noguess_r3"
+  ],
+  "auto_correct_per_run": [
+    "87/99",
+    "86/99",
+    "88/99"
+  ],
+  "auto_correct_mean": 87.0,
+  "auto_correct_range": [
+    86,
+    88
+  ],
+  "always_pass": 85,
+  "never_pass": [
+    "gf-q03",
+    "gf-q04",
+    "prod-q06",
+    "prod-q07",
+    "prod-q17",
+    "qual-q14",
+    "qual-q15",
+    "qual-q18",
+    "vert-q03",
+    "vert-q10",
+    "vert-q11"
+  ],
+  "unstable": [
+    "gf-q08",
+    "qual-q19",
+    "vert-q05"
+  ],
+  "identical_answers_all_runs": 58,
+  "refuse_with_reference_facts": []
+}

@@ -55,6 +55,9 @@ everyone_group = "Everyone"              # readable_by value that means "all emp
 prompt = "config/prompts/answer.de.md"    # rules for the model, in the documents' language
 company_name = "Kessler Verbindungstechnik GmbH"
 no_answer = "Dazu enthalten die Dokumente keine Angabe."   # fixed abstention sentence
+# phrases that mark a sentence as "not in the sources" (lower case); used in code to detect abstentions
+gap_markers = ["enthalten die dokumente keine angabe", "nicht in den quellen", "in den quellen nicht",
+               "nicht explizit in den quellen", "in den dokumenten nicht", "nicht in den dokumenten"]
 k = 5                                     # chunks given to the model (retrieval: evidence@5 98%)
 temperature = 0.0
 max_tokens = 600

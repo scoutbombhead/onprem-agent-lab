@@ -216,6 +216,13 @@ a current document fetched by the version rule is added on top of the top 5 inst
 result. Neither changed the answer score measurably over three runs. The remaining wrong answers are
 reasoning slips, such as date arithmetic or the wrong price column.
 
+Five prompt variants were compared over three runs each. A prompt asking for complete answers
+(conditions, limits, next steps) passed more key-fact checks (78–80 of 89 against 73–75), but the hand
+review found two to three wrong answers per run instead of one, mostly reasons the sources do not give;
+a shorter middle variant removed those errors and the gain with them. Checking the 15 longest passing
+answers found invented details there too (1 with the original prompt, 3 with the complete one), so
+prompt comparisons review passing answers as well. The original prompt stays.
+
 ## Tech stack
 
 | Area | Tools |

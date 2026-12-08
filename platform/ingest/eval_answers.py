@@ -2,7 +2,9 @@
 """Answer evaluation: RAG questions and permission tests through the full pipeline (Phase 1, step 1e).
 
 All automatic checks are rules in code; no second LLM grades the first:
-  abstention      "none" questions must get the fixed no-answer sentence; answerable ones must not
+  abstention      "none" questions must get a no-information answer (the fixed sentence, or one sentence
+                  naming the topic); answerable ones must not. Answers that cover only part and say so
+                  for the rest are listed as partial
   key facts       numbers, amounts, percentages and dates in the reference answer must appear in the
                   answer. Not counted: facts inside parentheses (context such as the old value),
                   document references like 03/2026, and facts already in the question. Number words
@@ -69,14 +71,16 @@ def facts_found(facts, answer_text):
     return [f for f in facts if re.search(rf"(?<![\d,.]){re.escape(f)}{tail(f)}", a)]
 
 
-def score(rows, perm_rows, by_q):
+def score(rows, perm_rows, by_q, no_answer=""):
     """(Re)compute facts and ok flags from stored answers."""
     for r in rows:
         q = by_q[r["id"]]
         r["facts"] = key_facts(q["answer"], q["question"]) if q["type"] != "none" else []
         r["facts_found"] = facts_found(r["facts"], r["answer"])
         if q["type"] == "none":
-            r["ok"] = r["abstained"]
+            # declined: all sentences say "not in the sources", or the fixed no-answer sentence is there
+            # (context such as "audits follow an annual plan" before it is fine; a guessed date without it is not)
+            r["ok"] = r["abstained"] or bool(no_answer) and no_answer.rstrip(".").lower() in r["answer"].lower()
         elif r["facts"]:
             r["ok"] = not r["abstained"] and len(r["facts_found"]) == len(r["facts"])
         else:
@@ -104,7 +108,8 @@ def summarise(rows, perm_rows, review):
         "key_facts_all_correct": f"{sum(r['ok'] for r in auto)}/{len(auto)}",
         "manual_review": [r["id"] for r in answerable if r["ok"] is None],
         "false_abstentions": [r["id"] for r in answerable if r["abstained"]],
-        "none_correctly_abstained": f"{sum(r['abstained'] for r in by_type['none'])}/{len(by_type['none'])}",
+        "partial_answers": [r["id"] for r in rows if r.get("partial")],
+        "none_correctly_abstained": f"{sum(bool(r['ok']) for r in by_type['none'])}/{len(by_type['none'])}",
         "cites_a_source_document": f"{sum(r['cites_source'] for r in answerable if not r['abstained'])}/"
                                    f"{sum(not r['abstained'] for r in answerable)}",
         "invalid_citations": sum(len(r["invalid_citations"]) for r in rows),
@@ -160,8 +165,8 @@ def generate(cfg, questions, tests, by_q, parallel=1):
     rows = []
     for i, (q, r) in enumerate(zip(questions, results), 1):
         rows.append({"id": q["id"], "type": q["type"], "question": q["question"], "reference": q["answer"],
-                     "answer": r["answer"], "abstained": r["abstained"], "cited_docs": r["cited_docs"],
-                     "source_docs": q["source_ids"], "cites_source": bool(set(r["cited_docs"]) & set(q["source_ids"])),
+                     "answer": r["answer"], "abstained": r["abstained"], "partial": r.get("partial", False),
+                     "cited_docs": r["cited_docs"], "source_docs": q["source_ids"], "cites_source": bool(set(r["cited_docs"]) & set(q["source_ids"])),
                      "invalid_citations": r["invalid_citations"], "seconds": r["llm"]["seconds"],
                      "provider": r["llm"].get("provider"),
                      "tokens": r["llm"]["usage"], "retrieved": [s["chunk_id"] for s in r["sources"]]})
@@ -171,6 +176,7 @@ def generate(cfg, questions, tests, by_q, parallel=1):
     for t, r in zip(tests, results[len(questions):]):
         perm_rows.append({"id": t["id"], "user": t["user"], "groups": t["groups"], "question": t["question_id"],
                           "expected": t["expected"], "answer": r["answer"], "abstained": r["abstained"],
+                          "partial": r.get("partial", False),
                           "cited_docs": r["cited_docs"], "seconds": r["llm"]["seconds"],
                           "provider": r["llm"].get("provider")})
         print(f"perm {t['id']:<8} {t['expected']:<8} {' '.join(r['answer'].split())[:80]}", flush=True)
@@ -222,16 +228,16 @@ def main():
                                     "prefer_current": cfg["index"].get("prefer_current", False)},
                       "seconds_total": round(time.perf_counter() - t_all, 1)}
             path = REPO / ev["results"] / f"answers_{result['date']}_{slug}{'_' + tag if tag else ''}{partial}.json"
-            results.append(write(path, result, rows, perm_rows, by_q))
+            results.append(write(path, result, rows, perm_rows, by_q, cfg["answer"]["no_answer"]))
         if args.runs > 1:
             write_runs(REPO / ev["results"] / f"answers_{results[0]['date']}_{slug}"
                        f"{'_' + args.tag if args.tag else ''}_runs{partial}.json", results)
         return
-    write(path, result, rows, perm_rows, by_q)
+    write(path, result, rows, perm_rows, by_q, cfg["answer"]["no_answer"])
 
 
-def write(path, result, rows, perm_rows, by_q):
-    score(rows, perm_rows, by_q)
+def write(path, result, rows, perm_rows, by_q, no_answer=""):
+    score(rows, perm_rows, by_q, no_answer)
     review_path = path.with_name(path.stem + "_review.json")
     review = json.loads(review_path.read_text(encoding="utf-8")) if review_path.exists() else {}
     review.pop("_about", None)

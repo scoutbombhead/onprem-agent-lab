@@ -52,11 +52,23 @@ def format_sources(points, labels, names):
     return "\n\n".join(blocks)
 
 
+def gaps(text, a):
+    """abstained: every sentence says the information is not in the sources (the fixed sentence, or
+    sentences naming the topic). partial: an answer that also says a part is not covered."""
+    markers = [m.lower() for m in a.get("gap_markers", [a["no_answer"].rstrip(".")])]
+    plain = CITATION.sub("", text).strip()
+    # a sentence ends at . ! ? before a capital letter, but not after a day number ("am 17. November")
+    sentences = [x for x in re.split(r"(?<=[.!?])(?<!\d\.)\s+(?=[A-ZÄÖÜ])", plain) if x.strip()]
+    flagged = [x for x in sentences if any(m in x.lower() for m in markers)]
+    abstained = bool(flagged) and len(flagged) == len(sentences)
+    return {"abstained": abstained, "partial": bool(flagged) and not abstained}
+
+
 def answer(cfg, question, groups):
     a = cfg["answer"]
     points = search(cfg, question, groups, "hybrid", a.get("k", 5))
     system = (REPO / "platform" / a["prompt"]).read_text(encoding="utf-8").format(
-        company_name=a["company_name"], no_answer=a["no_answer"])
+        company_name=a["company_name"], no_answer=a["no_answer"], missing_part=a.get("missing_part", a["no_answer"]))
     user = f"{a['labels']['sources']}:\n\n{format_sources(points, a['labels'], titles(cfg['work']['dir']))}\n\n{a['labels']['question']}: {question}"
     res = chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
                temperature=a.get("temperature", 0.0), max_tokens=a.get("max_tokens", 600))
@@ -67,7 +79,7 @@ def answer(cfg, question, groups):
         "question": question,
         "groups": groups,
         "answer": text,
-        "abstained": a["no_answer"].rstrip(".").lower() in text.lower(),
+        **gaps(text, a),
         "citations": valid,
         "invalid_citations": [n for n in nums if n not in valid],
         "cited_docs": sorted({points[n - 1]["payload"]["doc_id"] for n in valid}),

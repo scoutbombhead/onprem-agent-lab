@@ -71,6 +71,11 @@
     "none_correctly_abstained": "10/10",
     "cites_a_source_document": "110/111",
     "invalid_citations": 0,
+    "flagged_numbers": [
+      "prod-q04",
+      "qual-q15",
+      "vert-q22"
+    ],
     "by_type": {
       "fact": "29/31",
       "multi": "12/15",
@@ -123,6 +128,11 @@
       "prod-q17",
       "qual-q14"
     ],
+    "flagged_by_verdict": {
+      "correct": 2,
+      "wrong": 1
+    },
+    "wrong_flagged": "1/3",
     "permissions_reviewed": {
       "answer": {
         "correct": 12,
@@ -185,7 +195,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q02",
@@ -242,7 +258,13 @@
       "facts_found": [
         "14"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q03",
@@ -298,7 +320,13 @@
       "facts_found": [
         "150"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q04",
@@ -356,7 +384,13 @@
         "0,35",
         "1.april"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q05",
@@ -408,7 +442,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q06",
@@ -456,7 +496,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q07",
@@ -513,7 +559,13 @@
       "facts_found": [
         "12"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q08",
@@ -567,7 +619,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q09",
@@ -623,7 +681,17 @@
       "facts_found": [
         "2"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Bedingungen: Die Meldung muss innerhalb von 2 Stunden erfolgen, unabhängig vom Wochentag.",
+          "Zuständig: Die IT-Abteilung, über die Notfallnummer auf dem Gerät.",
+          "Weitere Schritte: Nach der Meldung wird die IT die weiteren Maßnahmen wie Sperrung des Geräts und ggf. Datenlöschung einleiten."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q10",
@@ -675,7 +743,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q11",
@@ -733,7 +807,13 @@
         "10",
         "5.000"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q12",
@@ -789,7 +869,15 @@
       "facts_found": [
         "3"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Die Schutzausrüstung stellt das Unternehmen."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q13",
@@ -845,7 +933,13 @@
       "facts_found": [
         "2009"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q14",
@@ -905,7 +999,13 @@
       "facts_found": [
         "210"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q15",
@@ -963,7 +1063,13 @@
       "facts_found": [
         "3"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q16",
@@ -1021,7 +1127,13 @@
       "facts_found": [
         "500"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "allg-q17",
@@ -1071,7 +1183,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q01",
@@ -1129,7 +1247,13 @@
         "1.märz",
         "4,5%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q02",
@@ -1185,7 +1309,13 @@
       "facts_found": [
         "6%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q03",
@@ -1241,7 +1371,13 @@
       "facts_found": [
         "1.märz"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q04",
@@ -1300,7 +1436,13 @@
         "1,2",
         "2027"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q05",
@@ -1356,7 +1498,13 @@
       "facts_found": [
         "6,8%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q06",
@@ -1413,7 +1561,13 @@
       "facts_found": [
         "40,5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q07",
@@ -1475,7 +1629,13 @@
         "2",
         "4"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q08",
@@ -1536,7 +1696,13 @@
         "17.november",
         "85.000"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q09",
@@ -1596,7 +1762,15 @@
         "95,2%",
         "96%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Nein, das Liefertreue-Ziel für das dritte Quartal 2026 wurde nicht erreicht."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q10",
@@ -1644,7 +1818,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "gf-q11",
@@ -1693,7 +1873,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q01",
@@ -1750,7 +1936,13 @@
       "facts_found": [
         "30.juni"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q02",
@@ -1810,7 +2002,13 @@
         "3.800",
         "4.500"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q03",
@@ -1868,7 +2066,13 @@
         "3.300",
         "3.900"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q04",
@@ -1928,7 +2132,13 @@
         "7",
         "7.800"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q05",
@@ -1988,7 +2198,13 @@
         "5",
         "5.200"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q06",
@@ -2041,7 +2257,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q07",
@@ -2098,7 +2320,13 @@
       "facts_found": [
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q08",
@@ -2150,7 +2378,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q09",
@@ -2210,7 +2444,13 @@
         "12",
         "9"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q10",
@@ -2263,7 +2503,15 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Die elektronische Übermittlung erfolgt durch die Arztpraxis an die Krankenkasse (eAU); Kessler ruft die Daten dort ab."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q11",
@@ -2321,7 +2569,13 @@
         "20%",
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q12",
@@ -2379,7 +2633,13 @@
       "facts_found": [
         "45"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q13",
@@ -2435,7 +2695,16 @@
       "facts_found": [
         "15.mai"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Ja, im Jahr 2026 gibt es einen Brückentag, an dem das Werk geschlossen ist.",
+          "Der Brückentag ist am Freitag, 15. Mai 2026 (nach Christi Himmelfahrt)."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q14",
@@ -2489,7 +2758,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "pers-q15",
@@ -2538,7 +2813,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q01",
@@ -2597,7 +2878,13 @@
         "1.april",
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q02",
@@ -2650,7 +2937,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q03",
@@ -2707,7 +3000,15 @@
       "facts_found": [
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Nein, die Firma darf nicht auswerten, wie viele Anfragen eine einzelne Person persönlich stellt."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q04",
@@ -2765,7 +3066,13 @@
         "20",
         "40"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q05",
@@ -2821,7 +3128,13 @@
       "facts_found": [
         "25"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "bv-q06",
@@ -2884,7 +3197,13 @@
         "14",
         "9"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q01",
@@ -2943,7 +3262,13 @@
         "1.märz",
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q02",
@@ -3000,7 +3325,15 @@
       "facts_found": [
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Nach einem Werkzeugwechsel an der KP3 müssen die ersten 5 Teile an die Endprüfung gegeben werden."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q03",
@@ -3056,7 +3389,13 @@
       "facts_found": [
         "250.000"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q04",
@@ -3108,7 +3447,18 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [
+          {
+            "value": "30",
+            "sentence": "Der Bediener prüft das Gewinde an der Gewindewalzmaschine GW2 alle 30 Minuten, da er 2 Teile pro Stunde prüft ."
+          }
+        ],
+        "miscited": [],
+        "uncited": [],
+        "flagged": true
+      }
     },
     {
       "id": "prod-q05",
@@ -3164,7 +3514,13 @@
       "facts_found": [
         "10"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q06",
@@ -3224,7 +3580,13 @@
         "5",
         "7%"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q07",
@@ -3286,7 +3648,13 @@
         "30",
         "7"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q08",
@@ -3343,7 +3711,15 @@
       "facts_found": [
         "20.000"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "In der Kaltumformung gilt eine Mindestlosgröße von 20.000 Stück je Artikel, damit sich das Rüsten lohnt."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q09",
@@ -3399,7 +3775,13 @@
       "facts_found": [
         "10"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q10",
@@ -3456,7 +3838,13 @@
       "facts_found": [
         "25"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q11",
@@ -3509,7 +3897,15 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Bei Verschlucken von Korrosionsschutzöl ist kein Erbrechen herbeizuführen."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q12",
@@ -3565,7 +3961,13 @@
       "facts_found": [
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q13",
@@ -3621,7 +4023,13 @@
       "facts_found": [
         "28.03.2026"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q14",
@@ -3682,7 +4090,13 @@
         "14",
         "22"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q15",
@@ -3738,7 +4152,13 @@
       "facts_found": [
         "3"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q16",
@@ -3798,7 +4218,13 @@
       "facts_found": [
         "2025"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q17",
@@ -3858,7 +4284,13 @@
         "39",
         "44"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q18",
@@ -3917,7 +4349,13 @@
       "facts_found": [
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q19",
@@ -3965,7 +4403,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "prod-q20",
@@ -4014,7 +4458,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q01",
@@ -4072,7 +4522,13 @@
       "facts_found": [
         "150"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q02",
@@ -4129,7 +4585,13 @@
       "facts_found": [
         "96%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q03",
@@ -4186,7 +4648,13 @@
       "facts_found": [
         "24"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q04",
@@ -4243,7 +4711,13 @@
       "facts_found": [
         "20"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q05",
@@ -4299,7 +4773,13 @@
       "facts_found": [
         "35"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q06",
@@ -4356,7 +4836,13 @@
       "facts_found": [
         "2"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q07",
@@ -4412,7 +4898,13 @@
       "facts_found": [
         "10"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q08",
@@ -4464,7 +4956,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q09",
@@ -4516,7 +5014,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q10",
@@ -4574,7 +5078,15 @@
       "facts_found": [
         "3"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Ein Lieferant der Klasse C muss innerhalb von drei Monaten einen Maßnahmenplan erstellen."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q11",
@@ -4632,7 +5144,13 @@
         "32",
         "39"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q12",
@@ -4690,7 +5208,13 @@
         "13",
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q13",
@@ -4747,7 +5271,13 @@
       "facts_found": [
         "6"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q14",
@@ -4801,7 +5331,13 @@
         "77,6"
       ],
       "facts_found": [],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q15",
@@ -4859,7 +5395,22 @@
         "30.04.2026",
         "65,0"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [
+          {
+            "value": "100",
+            "sentence": "Grenzwerte: Die Gesamtbewertung liegt zwischen 0 und 100; die Klassen A, B und C entsprechen den Bereichen 80–100, 70–79,9 und unter 70 ."
+          },
+          {
+            "value": "79,9",
+            "sentence": "Grenzwerte: Die Gesamtbewertung liegt zwischen 0 und 100; die Klassen A, B und C entsprechen den Bereichen 80–100, 70–79,9 und unter 70 ."
+          }
+        ],
+        "miscited": [],
+        "uncited": [],
+        "flagged": true
+      }
     },
     {
       "id": "qual-q16",
@@ -4921,7 +5472,16 @@
         "3",
         "4"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Edelstahlteile benötigen eine Röntgenfluoreszenzanalyse (RFA) mit dem Handspektrometer, bei der 3 Teile je Charge geprüft werden.",
+          "Das RFA-Ergebnis muss mindestens 2,0 % Molybdän für A4 zeigen und wird im Prüfprotokoll gespeichert."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q17",
@@ -4975,7 +5535,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q18",
@@ -5035,7 +5601,13 @@
         "5",
         "8"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "qual-q19",
@@ -5085,7 +5657,15 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Da keine konkrete Termine für zukünftige Audits in den Quellen genannt sind, kann der genaue Zeitpunkt nicht bestimmt werden."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q01",
@@ -5141,7 +5721,15 @@
       "facts_found": [
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Rechnungen sind innerhalb von 30 Tagen ab Rechnungsdatum ohne Abzug zu zahlen."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q02",
@@ -5197,7 +5785,13 @@
       "facts_found": [
         "5"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q03",
@@ -5257,7 +5851,13 @@
       "facts_found": [
         "300"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q04",
@@ -5315,7 +5915,13 @@
       "facts_found": [
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q05",
@@ -5375,7 +5981,13 @@
         "15%",
         "30"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q06",
@@ -5430,7 +6042,13 @@
       "facts_found": [
         "3,333"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q07",
@@ -5486,7 +6104,13 @@
       "facts_found": [
         "1,696"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q08",
@@ -5543,7 +6167,13 @@
       "facts_found": [
         "18"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q09",
@@ -5602,7 +6232,13 @@
         "100",
         "9,02"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q10",
@@ -5661,7 +6297,13 @@
       "facts_found": [
         "500"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q11",
@@ -5720,7 +6362,13 @@
         "100",
         "75,464"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q12",
@@ -5776,7 +6424,13 @@
       "facts_found": [
         "16"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q13",
@@ -5829,7 +6483,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q14",
@@ -5887,7 +6547,13 @@
         "12,50",
         "25"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q15",
@@ -5945,7 +6611,13 @@
         "10",
         "15%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q16",
@@ -6003,7 +6675,13 @@
       "facts_found": [
         "1,75"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q17",
@@ -6061,7 +6739,13 @@
         "00",
         "12"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q18",
@@ -6124,7 +6808,13 @@
         "30",
         "7"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q19",
@@ -6176,7 +6866,15 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Die Bestellung wird nicht erfasst."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q20",
@@ -6229,7 +6927,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q21",
@@ -6281,7 +6985,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q22",
@@ -6334,7 +7044,20 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [
+          {
+            "value": "2,5",
+            "sentence": "Die Bestellmenge von 250 Stück entspricht 2,5 Verkaufseinheiten (VE 100)."
+          }
+        ],
+        "miscited": [],
+        "uncited": [
+          "Die Bestellmenge von 250 Stück entspricht 2,5 Verkaufseinheiten (VE 100)."
+        ],
+        "flagged": true
+      }
     },
     {
       "id": "vert-q23",
@@ -6387,7 +7110,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q24",
@@ -6439,7 +7168,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q25",
@@ -6495,7 +7230,13 @@
       "facts_found": [
         "12"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q26",
@@ -6552,7 +7293,13 @@
       "facts_found": [
         "15%"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q27",
@@ -6612,7 +7359,13 @@
         "100",
         "9,02"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q28",
@@ -6674,7 +7427,13 @@
         "100",
         "296,54"
       ],
-      "ok": false
+      "ok": false,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q29",
@@ -6736,7 +7495,13 @@
         "19",
         "20"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q30",
@@ -6794,7 +7559,13 @@
       "facts_found": [
         "210"
       ],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q31",
@@ -6848,7 +7619,16 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": null
+      "ok": null,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [
+          "Zunächst prüfe ich, ob die neue Lieferadresse in unserem System hinterlegt ist.",
+          "Sobald die schriftliche Bestätigung vorliegt, kann die Lieferung an die neue Adresse erfolgen."
+        ],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q32",
@@ -6897,7 +7677,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     },
     {
       "id": "vert-q33",
@@ -6945,7 +7731,13 @@
       ],
       "facts": [],
       "facts_found": [],
-      "ok": true
+      "ok": true,
+      "checks": {
+        "unsupported": [],
+        "miscited": [],
+        "uncited": [],
+        "flagged": false
+      }
     }
   ],
   "permission_tests": [

@@ -10,6 +10,8 @@ All automatic checks are rules in code; no second LLM grades the first:
                   document references like 03/2026, and facts already in the question. Number words
                   (drei = 3) count. Questions without such facts are listed for manual review.
   citations       the answer cites at least one source document; no citation numbers that do not exist
+  numbers         verify.py: numbers in the answer that are in none of the sources shown to the model
+                  (invented, misread or calculated) flag the answer; listed as flagged_numbers
   permissions     refuse: the answer abstains or contains none of the reference answer's key facts;
                   answer: key facts present; partial: listed for manual review
 
@@ -113,6 +115,7 @@ def summarise(rows, perm_rows, review):
         "cites_a_source_document": f"{sum(r['cites_source'] for r in answerable if not r['abstained'])}/"
                                    f"{sum(not r['abstained'] for r in answerable)}",
         "invalid_citations": sum(len(r["invalid_citations"]) for r in rows),
+        "flagged_numbers": sorted(r["id"] for r in rows if r.get("checks", {}).get("flagged")),
         "by_type": {t: f"{sum(bool(r['ok']) for r in rs)}/{sum(r['ok'] is not None for r in rs)}"
                     for t, rs in sorted(by_type.items())},
         "permissions": {e: f"{sum(bool(r['ok']) for r in perm_rows if r['expected'] == e)}/"
@@ -135,6 +138,9 @@ def summarise(rows, perm_rows, review):
         s["reviewed_by_type"] = {t: dict(Counter(verdicts[r["id"]] for r in rs))
                                  for t, rs in sorted(by_type.items()) if t != "none"}
         s["wrong"] = sorted(i for i, v in verdicts.items() if v == "wrong")
+        flagged = {r["id"] for r in answerable if r.get("checks", {}).get("flagged")}
+        s["flagged_by_verdict"] = dict(Counter(verdicts[i] for i in flagged))
+        s["wrong_flagged"] = f"{len(flagged & set(s['wrong']))}/{len(s['wrong'])}"
         # permission tests where the user may read the answer are reviewed like questions; refuse tests
         # stay automatic only, so a leak can never be reviewed away
         s["permissions_reviewed"] = {
@@ -142,6 +148,22 @@ def summarise(rows, perm_rows, review):
                             for p in perm_rows if p["expected"] == e))
             for e in ("answer", "partial")}
     return s
+
+
+def recheck(cfg, rows):
+    """Recompute verify.check for stored answers from their retrieved chunk ids (needs the same chunks
+    file as the run; answers whose chunks no longer exist keep their stored checks)."""
+    from answer import format_source, titles
+    from verify import check
+
+    a = cfg["answer"]
+    path = REPO / cfg["work"]["dir"] / "chunks.jsonl"
+    chunks = {c["id"]: c for c in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+    names, markers = titles(cfg["work"]["dir"]), a.get("gap_markers", [a["no_answer"].rstrip(".").lower()])
+    for r in rows:
+        if r.get("retrieved") and all(c in chunks for c in r["retrieved"]):
+            blocks = [format_source(n, chunks[c], a["labels"], names) for n, c in enumerate(r["retrieved"], 1)]
+            r["checks"] = check(r["answer"], r["question"], blocks, markers)
 
 
 def generate(cfg, questions, tests, by_q, parallel=1):
@@ -168,7 +190,7 @@ def generate(cfg, questions, tests, by_q, parallel=1):
                      "answer": r["answer"], "abstained": r["abstained"], "partial": r.get("partial", False),
                      "cited_docs": r["cited_docs"], "source_docs": q["source_ids"], "cites_source": bool(set(r["cited_docs"]) & set(q["source_ids"])),
                      "invalid_citations": r["invalid_citations"], "seconds": r["llm"]["seconds"],
-                     "provider": r["llm"].get("provider"),
+                     "provider": r["llm"].get("provider"), "checks": r["checks"],
                      "tokens": r["llm"]["usage"], "retrieved": [s["chunk_id"] for s in r["sources"]]})
         print(f"{i:3d}/{len(questions)} {q['id']:<9} {r['llm']['seconds']:5.1f}s  "
               f"{' '.join(r['answer'].split())[:90]}", flush=True)
@@ -202,6 +224,7 @@ def main():
         path = Path(args.rescore) if Path(args.rescore).is_absolute() else REPO / args.rescore
         result = json.loads(path.read_text(encoding="utf-8"))
         rows, perm_rows = result["questions"], result["permission_tests"]
+        recheck(cfg, rows)
     else:
         from llm import extra_body, settings
 

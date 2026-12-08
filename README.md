@@ -223,6 +223,12 @@ a shorter middle variant removed those errors and the gain with them. Checking t
 answers found invented details there too (1 with the original prompt, 3 with the complete one), so
 prompt comparisons review passing answers as well. The original prompt stays.
 
+Every answer is also checked in code against its sources: a number that appears in none of the
+sources shown to the model (and not in the question) flags the answer for a check before use. Over
+999 hand-reviewed answers this flagged 26: 5 of the 14 wrong answers, and 21 correct answers in which
+the model had calculated a value itself (a price per piece, a number of packing units). Errors without a
+number, such as an invented reason, are not caught by this check.
+
 ## Tech stack
 
 | Area | Tools |

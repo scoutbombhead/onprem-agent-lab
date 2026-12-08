@@ -5,6 +5,32 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-08 · Number check: answers flagged when a number is not in the sources
+
+- First tried stripping the no-answer sentence the model appends after a full answer. Dropped before
+  writing code: in 18 answers to the unanswerable qual-q19 that sentence is the model's honest "cannot
+  tell", sometimes after a guessed date. Stripping it would turn a flagged guess into a plain one. It
+  stays, and the answer stays marked as partial.
+- New `verify.py`, called by `answer.py` for every answer: every number in the answer (digits or number
+  words, citation markers removed) must appear in the sources shown to the model or in the question.
+  If not, the answer is flagged ("check before use"). Also recorded, without flagging: numbers that are
+  in a source other than the cited one, and sentences without a citation.
+- Measured offline on the nine hand-reviewed runs (old prompt, v1, v4; 999 answers): 26 answers flagged.
+  5 are wrong answers (5 of 14 wrong ones: "every 30 minutes", the wrong price column); the other 21 are
+  correct answers where the model calculated a value itself (2,5 VE, 2,9654 € per piece). Those are
+  worth a check anyway: calculations belong in code (Phase 3).
+- Flagging uncited sentences was measured too and dropped: 80 answers, nearly all correct (restatements,
+  or one citation covering two sentences).
+- Not caught: errors without a number (invented reasons, a meeting that "confirmed" a plan), a wrong value
+  that appears elsewhere in the same table (quality score 95), and garbled reasoning with correct
+  numbers ("every two hours, two parts per hour").
+- Bug found on the way: abbreviations ("1,2 Mio. Euro", "Artikel-Nr.") split sentences; the splitter
+  now joins them (shared with the abstention check). The local `chunks.jsonl` was from before step 1g;
+  replaced with the VM's copy so stored results can be re-checked.
+- First unit tests in the repo (`platform/tests/test_verify.py`, stdlib unittest, 10 tests).
+  `--rescore` now recomputes the check from the stored chunk ids; summaries list `flagged_numbers`,
+  `flagged_by_verdict` and `wrong_flagged`.
+
 ## 2026-12-08 · Prompt experiments: the old prompt stays
 
 - Goal: fix three weak spots by prompt alone: answers that leave out conditions, partial answers to

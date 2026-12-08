@@ -18,7 +18,9 @@ then always sees the current version first; the old one stays available for "wha
 
 Row cap (index.max_rows_per_table): lookup tables are indexed one row per chunk, and near-identical
 rows of one table can fill the whole top k. At most this many rows of one table are kept; the next
-candidates take the freed places.
+candidates take the freed places. The cap applies inside each method's candidate list, before fusion
+(the fusion is then done here instead of in Qdrant): a price list of 400 similar rows otherwise filled
+all dense candidates, and the one chunk with the rule never reached the fusion (prod-q17, 2026-12-08).
 
     python ingest/search.py config/kessler.toml "Wie lange gilt die Rückgabefrist?" --groups Sales
 """
@@ -97,6 +99,36 @@ def prefer_current(cfg, query, groups, mode, points):
     return out
 
 
+def candidates(url, method, flt, n, cap):
+    """The first n results of one method, with at most `cap` rows of one table. Rows of a large table
+    can fill whole pages, so results are fetched page by page until n are collected (or 10 pages)."""
+    out, seen, size = [], Counter(), max(2 * n, 20)
+    for page in range(10):
+        pts = call("POST", url, {**method, "filter": flt, "limit": size, "offset": page * size,
+                                 "with_payload": True})["result"]["points"]
+        for p in pts:
+            m = ROW_CHUNK.match(p["payload"]["chunk_id"])
+            if m:
+                seen[m.group(1)] += 1
+                if seen[m.group(1)] > cap:
+                    continue
+            out.append(p)
+            if len(out) == n:
+                return out
+        if len(pts) < size:
+            break
+    return out
+
+
+def rrf(lists, k):
+    """Reciprocal rank fusion as Qdrant computes it: score = sum of 1 / (rank + 1), rank counted from 1."""
+    fused = {}
+    for pts in lists:
+        for rank, p in enumerate(pts, 1):
+            fused.setdefault(p["id"], {**p, "score": 0.0})["score"] += 1 / (rank + 1)
+    return sorted(fused.values(), key=lambda p: -p["score"])[:k]
+
+
 def ranked(cfg, query, groups, mode, k, doc_id=None):
     ix = cfg["index"]
     url = f"{ix['qdrant_url']}/collections/{ix['collection']}/points/query"
@@ -105,6 +137,14 @@ def ranked(cfg, query, groups, mode, k, doc_id=None):
         flt["must"].append({"key": "doc_id", "match": {"value": doc_id}})
     dense = lambda: {"query": embed(ix["embed_url"], [query])[0], "using": "dense"}  # noqa: E731
     sparse = lambda: {"query": query_vector(query), "using": "bm25"}  # noqa: E731
+    cap = ix.get("max_rows_per_table", 0)
+    if cap and not doc_id:
+        # row cap inside each candidate list, before fusion: otherwise near-identical rows of one table
+        # fill a method's whole candidate list and push other documents out before fusion sees them
+        n = ix.get("prefetch", 20) if mode == "hybrid" else k
+        lists = [candidates(url, m(), flt, n, cap) for m in ((dense, sparse) if mode == "hybrid"
+                                                             else (dense,) if mode == "dense" else (sparse,))]
+        return rrf(lists, k) if mode == "hybrid" else lists[0][:k]
     if mode == "hybrid":
         n = ix.get("prefetch", 20)
         body = {"prefetch": [{**dense(), "limit": n, "filter": flt}, {**sparse(), "limit": n, "filter": flt}],

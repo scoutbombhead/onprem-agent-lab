@@ -5,6 +5,28 @@ Newest entries at the top. Source material for blog posts, the case study and in
 
 ---
 
+## 2026-12-08 · Row cap before fusion (retrieval fix for prod-q17)
+
+- Diagnosis (no model calls): for a Production user, prod-07#003 (the zinc-plating rule) ranked 1st
+  in dense search. For the eval's Management user, who may read the price list, the price list's rows
+  ("Zylinderschrauben 12.9 …", dense scores 0.662–0.666) filled all 20 dense candidates; prod-07#003
+  was not among them and ended 18th after fusion. The row cap (2 per table) ran after Qdrant's fusion,
+  too late to give the freed candidate slots to other documents.
+- `search.py`: with a row cap, each method's candidate list is fetched page by page and capped before
+  fusion; the reciprocal rank fusion is then done in code with Qdrant's formula (1 / (rank + 1)). No
+  re-indexing. Permission filter unchanged (still inside Qdrant on every page).
+- gf-q08 was not a retrieval problem: both sources were retrieved; the model wrote "im November 2026"
+  although the heading gives 17. November 2026. With the new ranking the minutes rank 5th instead of
+  being inserted 6th, and the model now gives the exact date in all three runs.
+- Retrieval eval, hybrid: all sources in the top 5 0.97 → 0.99 (multi 0.89 → 1.00), MRR 0.86 → 0.89,
+  evidence@5 0.99 unchanged; two questions' evidence moved from rank 1 to 2; 0 leaks; same speed.
+- Three answer runs (old prompt), reviewed by hand: correct 105/103/104 of 111 (before 101/103/102),
+  incomplete 4/7/5 (before 9/7/8), wrong 2/1/2 (before 1/1/1; the extra ones are vert-q05's date
+  arithmetic, whose retrieval did not change). prod-q17 now gives the documented reason (hydrogen
+  embrittlement) in all runs. 19 passing answers whose sources changed were checked against the
+  documents: no invented details (one loose paraphrase).
+- 3 more unit tests (fusion scores, cap across pages, caps per table).
+
 ## 2026-12-08 · Number check: answers flagged when a number is not in the sources
 
 - First tried stripping the no-answer sentence the model appends after a full answer. Dropped before

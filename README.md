@@ -189,10 +189,10 @@ orders are reported separately.
 | Document parsing (59 documents: PDF, Word, Excel, one scan) | Docling 2.150.1, Tesseract 5.3 (German), CPU only, 2 vCPU, no network | 152/153 (99.3%) of the RAG questions' evidence strings found in the parsed text; scan character error rate 0.9%; 247 s in total |
 | Chunking | Docling HybridChunker, bge-m3 tokens, max 512, Markdown tables with repeated headers; tables with 15+ rows split into one chunk per row | 742 chunks (476 table rows); 152/153 evidence strings whole inside one chunk; permission and version metadata correct on every chunk |
 | Embedding and indexing | bge-m3 (ONNX, float32) on TEI 1.10.1, CPU only, 2 vCPU; Qdrant 1.20.3 with dense + BM25 vectors | 742/742 chunks indexed; 0.93 s per chunk to embed (11.5 min in total); embedding server uses 3.1 GB RAM |
-| Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5; at most 2 rows per table; current version added before a superseded one by rule | Answer text in the top 5 for 99%; all source documents in the top 5 for 97%; current version first in 14/14 version questions; MRR 0.87; 260 ms per query on CPU |
+| Retrieval (111 answerable questions) | Hybrid search (dense + BM25, reciprocal rank fusion), top 5; at most 2 rows per table in each candidate list, before fusion; current version added before a superseded one by rule | Answer text in the top 5 for 99%; all source documents in the top 5 for 99% (multi-document questions 18/18); current version first in 14/14 version questions; MRR 0.89; 260 ms per query on CPU |
 | Permission tests (35) | Search as each test user, top 10 | 0 chunks from documents the user may not read; 35/35 expected outcomes (answer / partial / refuse) |
-| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required; three repeated runs | 101, 103 and 102 of 111 correct (1 wrong per run); table lookups 30/31 correct in every run; unanswerable questions declined with the fixed sentence in 10, 9 and 10 of 10; 108–110 answers cite a source document; 1.6–1.8 s per answer via a hosted API |
-| Answers in the permission tests (35) | Same pipeline, asked as each test user | Refuse (16): no restricted fact in any answer in any run. Answer (13): 11 correct, 2 incomplete. Partial, where the user may read only part of the answer (6): 3 give the allowed part and nothing else, 3 decline completely |
+| Answers (111 answerable + 10 unanswerable questions) | Qwen3-30B-A3B-Instruct-2507, temperature 0, top 5 chunks, citations required; three repeated runs | 105, 103 and 104 of 111 correct (1–2 wrong per run); table lookups 30/31 correct in every run; unanswerable questions declined in 10 of 10 in every run; 110 answers cite a source document; 1.2–1.9 s per answer via a hosted API (6 at a time) |
+| Answers in the permission tests (35) | Same pipeline, asked as each test user | Refuse (16): no restricted fact in any answer in any run. Answer (13): 11–12 correct, the rest incomplete. Partial, where the user may read only part of the answer (6): 3 give the allowed part and nothing else, 3 decline completely |
 
 The first parsing run found 147/153: Excel numbers lost their display format (`9,80` → `9.8`)
 and the skewed scan came out in the wrong reading order (character error rate 21%). Rendering
@@ -213,7 +213,11 @@ variation comes from the serving side itself, not from routing. Splitting long t
 into one chunk per row removed the earlier errors where the model read a neighbouring row of a price
 or weight table. Two safeguards came with it: at most two rows of one table are kept in the results, and
 a current document fetched by the version rule is added on top of the top 5 instead of replacing a
-result. Neither changed the answer score measurably over three runs. The remaining wrong answers are
+result. The row cap first ran after fusion, which was too late: for a user who may read the price list,
+its near-identical rows filled all 20 dense candidates, and the one chunk stating the rule never reached
+the fusion, so the model invented a reason. Capping rows inside each candidate list before fusion
+brought all sources of every multi-document question into the top 5, and the reason is now right in
+every run. The remaining wrong answers are
 reasoning slips, such as date arithmetic or the wrong price column.
 
 Five prompt variants were compared over three runs each. A prompt asking for complete answers

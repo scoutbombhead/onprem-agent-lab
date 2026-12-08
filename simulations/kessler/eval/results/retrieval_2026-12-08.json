@@ -1,0 +1,7689 @@
+{
+  "run": "retrieval",
+  "date": "2026-12-08",
+  "k": 5,
+  "depth": 10,
+  "index": {
+    "collection": "kessler",
+    "points": 742,
+    "chunks": 742,
+    "embedding": {
+      "model": "/models/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "tei_version": "1.10.1",
+      "dim": 1024,
+      "dtype": "float32",
+      "pooling": {
+        "embedding": {
+          "pooling": "cls"
+        }
+      }
+    },
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "avg_len": 65.5
+    },
+    "seconds": {
+      "embed": 687.8,
+      "upsert": 0.5,
+      "embed_per_chunk": 0.927
+    }
+  },
+  "settings": {
+    "chunk": {
+      "tokenizer": "bge-m3",
+      "max_tokens": 512,
+      "spreadsheet_notes": true,
+      "notes_max_tokens": 150,
+      "row_chunks_min_rows": 15
+    },
+    "index": {
+      "prefetch": 20
+    }
+  },
+  "questions": 121,
+  "summary": {
+    "dense": {
+      "all": {
+        "n": 111,
+        "hit@k": 1.0,
+        "evidence@k": 0.982,
+        "all_sources@k": 0.937,
+        "mrr": 0.898,
+        "inserted": 15,
+        "current_first": "14/14"
+      },
+      "fact": {
+        "n": 48,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 1.0,
+        "mrr": 0.878,
+        "inserted": 9
+      },
+      "multi": {
+        "n": 18,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 0.611,
+        "mrr": 0.898,
+        "inserted": 2
+      },
+      "table": {
+        "n": 31,
+        "hit@k": 1.0,
+        "evidence@k": 0.935,
+        "all_sources@k": 1.0,
+        "mrr": 0.882,
+        "inserted": 2
+      },
+      "version": {
+        "n": 14,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 1.0,
+        "mrr": 1.0,
+        "inserted": 2,
+        "current_first": "14/14"
+      },
+      "ms_per_query": 219
+    },
+    "bm25": {
+      "all": {
+        "n": 111,
+        "hit@k": 0.91,
+        "evidence@k": 0.802,
+        "all_sources@k": 0.838,
+        "mrr": 0.7,
+        "inserted": 59,
+        "current_first": "14/14"
+      },
+      "fact": {
+        "n": 48,
+        "hit@k": 0.896,
+        "evidence@k": 0.75,
+        "all_sources@k": 0.896,
+        "mrr": 0.656,
+        "inserted": 32
+      },
+      "multi": {
+        "n": 18,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 0.556,
+        "mrr": 0.917,
+        "inserted": 5
+      },
+      "table": {
+        "n": 31,
+        "hit@k": 0.903,
+        "evidence@k": 0.871,
+        "all_sources@k": 0.903,
+        "mrr": 0.67,
+        "inserted": 13
+      },
+      "version": {
+        "n": 14,
+        "hit@k": 0.857,
+        "evidence@k": 0.571,
+        "all_sources@k": 0.857,
+        "mrr": 0.638,
+        "inserted": 9,
+        "current_first": "14/14"
+      },
+      "ms_per_query": 5
+    },
+    "hybrid": {
+      "all": {
+        "n": 111,
+        "hit@k": 1.0,
+        "evidence@k": 0.991,
+        "all_sources@k": 0.991,
+        "mrr": 0.887,
+        "inserted": 24,
+        "current_first": "14/14"
+      },
+      "fact": {
+        "n": 48,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 1.0,
+        "mrr": 0.878,
+        "inserted": 16
+      },
+      "multi": {
+        "n": 18,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 1.0,
+        "mrr": 0.935,
+        "inserted": 2
+      },
+      "table": {
+        "n": 31,
+        "hit@k": 1.0,
+        "evidence@k": 0.968,
+        "all_sources@k": 0.968,
+        "mrr": 0.855,
+        "inserted": 3
+      },
+      "version": {
+        "n": 14,
+        "hit@k": 1.0,
+        "evidence@k": 1.0,
+        "all_sources@k": 1.0,
+        "mrr": 0.929,
+        "inserted": 3,
+        "current_first": "14/14"
+      },
+      "ms_per_query": 263
+    }
+  },
+  "permissions": {
+    "tests": 35,
+    "leaks": 0,
+    "outcome_ok": 35,
+    "by_expected": {
+      "answer": "13/13",
+      "partial": "6/6",
+      "refuse": "16/16"
+    }
+  },
+  "seconds_total": 68.8,
+  "per_question": [
+    {
+      "id": "allg-q01",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 165,
+          "top": [
+            "allg-04#002",
+            "allg-03#006",
+            "allg-04#001",
+            "allg-04#003",
+            "vert-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "pers-03#003",
+            "pers-06#002",
+            "allg-04#002",
+            "allg-03#006",
+            "prod-02#005",
+            "prod-01#005"
+          ],
+          "inserted": 1,
+          "first_rank": 4,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 140,
+          "top": [
+            "allg-04#002",
+            "allg-03#006",
+            "pers-03#003",
+            "pers-06#002",
+            "allg-04#001"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q02",
+      "type": "table",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 178,
+          "top": [
+            "allg-04#002",
+            "allg-03#005",
+            "allg-03#004",
+            "allg-03#003",
+            "allg-01#007"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 8,
+          "top": [
+            "allg-04#001",
+            "allg-03#005",
+            "pers-01#006",
+            "vert-06#002",
+            "vert-05#001",
+            "bv-03#002",
+            "vert-02#002",
+            "vert-01#002"
+          ],
+          "inserted": 3,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 537,
+          "top": [
+            "allg-04#002",
+            "allg-03#005",
+            "pers-01#006",
+            "allg-03#004",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q03",
+      "type": "table",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 296,
+          "top": [
+            "allg-04#003",
+            "allg-03#004",
+            "allg-03#005",
+            "vert-30#001",
+            "vert-30#t01r113"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "allg-04#003",
+            "allg-03#004",
+            "prod-12#004",
+            "bv-03#002",
+            "allg-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 157,
+          "top": [
+            "allg-04#003",
+            "allg-03#004",
+            "allg-03#005",
+            "prod-12#004",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q04",
+      "type": "version",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 376,
+          "top": [
+            "allg-04#001",
+            "allg-03#003",
+            "allg-04#002",
+            "vert-02#005",
+            "vert-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "allg-04#001",
+            "allg-03#003",
+            "prod-12#002",
+            "allg-01#004",
+            "prod-10#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 8,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 360,
+          "top": [
+            "allg-04#001",
+            "allg-03#003",
+            "allg-04#002",
+            "vert-02#005",
+            "prod-12#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "allg-q05",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 146,
+          "top": [
+            "allg-04#002",
+            "allg-03#003",
+            "prod-09#001",
+            "pers-01#003",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "allg-04#001",
+            "allg-03#003",
+            "qual-06#003",
+            "pers-06#004",
+            "prod-06#005"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 145,
+          "top": [
+            "allg-04#001",
+            "allg-03#003",
+            "prod-09#001",
+            "qual-06#003",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q06",
+      "type": "none",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 134,
+          "top": [
+            "pers-08#002",
+            "pers-08#001",
+            "allg-04#001",
+            "vert-04#004",
+            "allg-03#002"
+          ],
+          "inserted": 0,
+          "top_score": 0.5234
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "pers-08#002",
+            "bv-03#002",
+            "allg-01#006",
+            "gf-01#005",
+            "allg-01#001"
+          ],
+          "inserted": 0,
+          "top_score": 15.6362
+        },
+        "hybrid": {
+          "ms": 135,
+          "top": [
+            "pers-08#002",
+            "pers-08#001",
+            "bv-03#002",
+            "gf-01#005",
+            "allg-04#001"
+          ],
+          "inserted": 0,
+          "top_score": 1.0
+        }
+      }
+    },
+    {
+      "id": "allg-q07",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 147,
+          "top": [
+            "allg-02#002",
+            "bv-02#002",
+            "bv-02#003",
+            "pers-06#002",
+            "bv-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-02#005",
+            "allg-02#002",
+            "vert-06#002",
+            "vert-05#002",
+            "qual-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 149,
+          "top": [
+            "allg-02#002",
+            "prod-02#005",
+            "bv-02#002",
+            "bv-02#003",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q08",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 396,
+          "top": [
+            "allg-02#006",
+            "gf-01#004",
+            "gf-03#004",
+            "bv-02#002",
+            "bv-01#005",
+            "bv-01#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "vert-07#007",
+            "bv-02#004",
+            "bv-01#003",
+            "bv-03#002",
+            "allg-01#006",
+            "gf-03#002"
+          ],
+          "inserted": 1,
+          "first_rank": 7,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 480,
+          "top": [
+            "allg-02#006",
+            "vert-07#007",
+            "bv-02#004",
+            "bv-01#003",
+            "gf-01#004",
+            "gf-03#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q09",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 149,
+          "top": [
+            "allg-02#005",
+            "allg-05#005",
+            "pers-01#005",
+            "vert-03#004",
+            "prod-05#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-09#003",
+            "allg-01#004",
+            "pers-07#002",
+            "prod-04#002",
+            "allg-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": null,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 154,
+          "top": [
+            "allg-02#005",
+            "prod-09#003",
+            "allg-05#005",
+            "allg-01#004",
+            "pers-07#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q10",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 247,
+          "top": [
+            "allg-05#005",
+            "prod-05#006",
+            "pers-01#005",
+            "prod-11#001",
+            "prod-08#005",
+            "allg-05#006"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "allg-05#005",
+            "allg-05#007",
+            "vert-04#002",
+            "vert-02#009",
+            "vert-01#009",
+            "prod-11#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 250,
+          "top": [
+            "allg-05#005",
+            "allg-05#007",
+            "prod-05#006",
+            "pers-01#005",
+            "vert-04#002",
+            "prod-11#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q11",
+      "type": "fact",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 146,
+          "top": [
+            "allg-01#008",
+            "qual-06#003",
+            "gf-01#005",
+            "bv-02#003",
+            "gf-03#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "allg-01#006",
+            "allg-01#001",
+            "allg-02#005",
+            "allg-01#007",
+            "allg-05#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 6,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "allg-01#008",
+            "allg-01#006",
+            "qual-06#003",
+            "allg-01#001",
+            "gf-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q12",
+      "type": "table",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 315,
+          "top": [
+            "allg-05#003",
+            "prod-01#005",
+            "prod-03#005",
+            "prod-06#003",
+            "allg-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "allg-05#003",
+            "qual-08#003",
+            "allg-01#003",
+            "pers-06#002",
+            "prod-09#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "allg-05#003",
+            "prod-01#005",
+            "qual-08#003",
+            "prod-03#005",
+            "allg-01#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q13",
+      "type": "table",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 156,
+          "top": [
+            "allg-01#003",
+            "allg-01#002",
+            "vert-02#008",
+            "qual-01#001",
+            "vert-26#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "allg-01#003",
+            "prod-07#002",
+            "vert-02#008",
+            "allg-01#008",
+            "allg-04#002",
+            "allg-03#006"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 305,
+          "top": [
+            "allg-01#003",
+            "vert-02#008",
+            "allg-01#002",
+            "prod-07#002",
+            "qual-01#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q14",
+      "type": "multi",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 362,
+          "top": [
+            "allg-04#001",
+            "allg-03#002",
+            "allg-01#005",
+            "allg-06#004",
+            "allg-06#002",
+            "allg-06#001"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "allg-06#003",
+            "allg-06#002",
+            "pers-03#003",
+            "pers-02#005",
+            "pers-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 543,
+          "top": [
+            "allg-04#003",
+            "allg-03#002",
+            "allg-06#003",
+            "allg-06#002",
+            "allg-01#005",
+            "allg-06#004"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q15",
+      "type": "multi",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 360,
+          "top": [
+            "allg-01#006",
+            "pers-06#003",
+            "allg-06#002",
+            "pers-06#002",
+            "vert-07#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "allg-01#006",
+            "pers-06#003",
+            "pers-06#002",
+            "pers-03#003",
+            "prod-10#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 184,
+          "top": [
+            "allg-01#006",
+            "pers-06#003",
+            "pers-06#002",
+            "allg-06#002",
+            "pers-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q16",
+      "type": "multi",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 178,
+          "top": [
+            "allg-05#003",
+            "allg-05#004",
+            "prod-03#005",
+            "allg-01#009",
+            "allg-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "allg-06#003",
+            "allg-05#003",
+            "allg-06#002",
+            "vert-03#005",
+            "vert-21#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 179,
+          "top": [
+            "allg-05#003",
+            "allg-06#003",
+            "allg-06#002",
+            "allg-05#004",
+            "prod-03#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "allg-q17",
+      "type": "none",
+      "groups": [
+        "Everyone",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 128,
+          "top": [
+            "allg-01#002",
+            "bv-02#001",
+            "bv-01#001",
+            "bv-03#001",
+            "allg-06#001"
+          ],
+          "inserted": 0,
+          "top_score": 0.5428
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "allg-01#001",
+            "allg-01#006",
+            "vert-06#002",
+            "vert-05#004",
+            "allg-05#003",
+            "allg-02#005"
+          ],
+          "inserted": 1,
+          "top_score": 16.7251
+        },
+        "hybrid": {
+          "ms": 255,
+          "top": [
+            "allg-01#001",
+            "allg-01#002",
+            "bv-02#001",
+            "bv-01#001",
+            "allg-01#006",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "top_score": 0.625
+        }
+      }
+    },
+    {
+      "id": "gf-q01",
+      "type": "version",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 162,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-04#001",
+            "vert-30#001",
+            "vert-30#t01r010"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-01#005",
+            "vert-04#006",
+            "allg-01#008",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 161,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-01#005",
+            "gf-04#001",
+            "vert-04#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "gf-q02",
+      "type": "fact",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 161,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "gf-04#001",
+            "vert-30#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "prod-12#002",
+            "vert-26#001",
+            "gf-01#005",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 309,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-04#001",
+            "gf-05#003",
+            "prod-12#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q03",
+      "type": "fact",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 157,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "allg-04#001",
+            "gf-01#005",
+            "vert-04#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "qual-05#002",
+            "qual-04#001",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 149,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "allg-04#001",
+            "gf-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q04",
+      "type": "table",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 155,
+          "top": [
+            "gf-04#001",
+            "gf-01#003",
+            "gf-03#003",
+            "vert-30#t01r088",
+            "vert-30#t02r007"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "gf-03#003",
+            "gf-01#003",
+            "allg-01#004",
+            "qual-06#004",
+            "gf-04#001"
+          ],
+          "inserted": 0,
+          "first_rank": 5,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 158,
+          "top": [
+            "gf-03#003",
+            "gf-04#001",
+            "gf-01#003",
+            "allg-01#004",
+            "vert-30#t01r088"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q05",
+      "type": "table",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 159,
+          "top": [
+            "gf-05#002",
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "gf-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "gf-05#002",
+            "gf-03#003",
+            "qual-10#002",
+            "gf-02#001",
+            "gf-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "gf-05#002",
+            "gf-03#003",
+            "gf-02#001",
+            "qual-10#002",
+            "gf-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q06",
+      "type": "table",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 157,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "gf-04#001",
+            "gf-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "gf-05#003",
+            "gf-03#002",
+            "gf-02#001",
+            "gf-04#001",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 145,
+          "top": [
+            "gf-03#002",
+            "gf-02#001",
+            "gf-05#003",
+            "gf-04#001",
+            "gf-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q07",
+      "type": "table",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 153,
+          "top": [
+            "gf-03#005",
+            "gf-02#001",
+            "gf-04#001",
+            "gf-03#002",
+            "gf-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 10,
+          "top": [
+            "gf-03#005",
+            "gf-02#001",
+            "vert-06#002",
+            "vert-06#001",
+            "gf-03#002",
+            "prod-11#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 295,
+          "top": [
+            "gf-03#005",
+            "gf-02#001",
+            "gf-04#001",
+            "gf-03#002",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q08",
+      "type": "multi",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 188,
+          "top": [
+            "bv-02#001",
+            "bv-01#003",
+            "gf-04#001",
+            "gf-03#004",
+            "allg-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "gf-04#001",
+            "bv-02#004",
+            "bv-01#002",
+            "allg-02#006",
+            "gf-03#004",
+            "bv-01#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 177,
+          "top": [
+            "gf-04#001",
+            "bv-02#003",
+            "bv-01#003",
+            "bv-01#002",
+            "gf-03#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q09",
+      "type": "multi",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 336,
+          "top": [
+            "qual-10#002",
+            "gf-05#003",
+            "gf-05#002",
+            "qual-10#003",
+            "qual-10#004",
+            "gf-03#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-10#002",
+            "gf-03#003",
+            "prod-11#001",
+            "gf-05#003",
+            "qual-10#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 169,
+          "top": [
+            "qual-10#002",
+            "gf-05#003",
+            "gf-03#003",
+            "qual-10#003",
+            "gf-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "gf-q10",
+      "type": "none",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 135,
+          "top": [
+            "allg-01#002",
+            "allg-01#003",
+            "allg-06#001",
+            "bv-02#001",
+            "vert-02#001"
+          ],
+          "inserted": 0,
+          "top_score": 0.5337
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "pers-08#002",
+            "qual-01#001",
+            "bv-02#001",
+            "bv-01#002",
+            "prod-09#003",
+            "allg-01#001"
+          ],
+          "inserted": 1,
+          "top_score": 13.5559
+        },
+        "hybrid": {
+          "ms": 133,
+          "top": [
+            "allg-01#002",
+            "pers-08#002",
+            "allg-01#003",
+            "qual-01#001",
+            "allg-06#001"
+          ],
+          "inserted": 0,
+          "top_score": 0.625
+        }
+      }
+    },
+    {
+      "id": "gf-q11",
+      "type": "none",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 341,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "gf-03#001",
+            "gf-02#001",
+            "allg-06#002",
+            "allg-06#004",
+            "allg-04#001"
+          ],
+          "inserted": 2,
+          "top_score": 0.4754
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "qual-02#005",
+            "allg-02#005",
+            "qual-01#001"
+          ],
+          "inserted": 0,
+          "top_score": 11.952
+        },
+        "hybrid": {
+          "ms": 255,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "vert-06#002",
+            "gf-03#002",
+            "gf-02#001",
+            "vert-05#001"
+          ],
+          "inserted": 1,
+          "top_score": 0.25
+        }
+      }
+    },
+    {
+      "id": "pers-q01",
+      "type": "version",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 137,
+          "top": [
+            "pers-03#002",
+            "pers-02#003",
+            "pers-02#002",
+            "pers-03#003",
+            "pers-02#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "pers-03#002",
+            "prod-02#001",
+            "gf-05#003",
+            "pers-02#003",
+            "vert-20#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 140,
+          "top": [
+            "pers-03#002",
+            "pers-02#003",
+            "prod-02#001",
+            "pers-03#003",
+            "pers-02#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "pers-q02",
+      "type": "version",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 304,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "allg-04#001",
+            "allg-03#004",
+            "gf-03#002",
+            "gf-02#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "prod-05#002",
+            "pers-03#002",
+            "pers-02#004",
+            "allg-02#006"
+          ],
+          "inserted": 1,
+          "first_rank": 11,
+          "first_evidence_rank": 11,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 451,
+          "top": [
+            "pers-05#001",
+            "vert-06#002",
+            "vert-05#001",
+            "pers-04#001",
+            "prod-05#002",
+            "allg-04#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "pers-q03",
+      "type": "version",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 498,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "vert-04#004",
+            "gf-05#002",
+            "pers-08#002",
+            "gf-03#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "allg-01#004",
+            "bv-02#004",
+            "bv-01#004",
+            "prod-12#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 274,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "vert-04#004",
+            "allg-01#004",
+            "pers-07#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "pers-q04",
+      "type": "table",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 160,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "allg-06#002",
+            "vert-04#004",
+            "allg-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "allg-01#005",
+            "gf-01#003",
+            "allg-05#004",
+            "pers-01#006",
+            "pers-05#001"
+          ],
+          "inserted": 0,
+          "first_rank": 5,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 143,
+          "top": [
+            "allg-01#005",
+            "pers-05#001",
+            "pers-04#001",
+            "gf-01#003",
+            "allg-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q05",
+      "type": "table",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 304,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "vert-30#004",
+            "vert-30#005",
+            "vert-30#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "prod-12#001",
+            "pers-03#002",
+            "allg-02#001",
+            "allg-04#001",
+            "allg-03#003",
+            "bv-02#004",
+            "bv-01#002"
+          ],
+          "inserted": 2,
+          "first_rank": null,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 456,
+          "top": [
+            "pers-05#001",
+            "prod-12#001",
+            "pers-04#001",
+            "pers-03#002",
+            "vert-30#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q06",
+      "type": "table",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 293,
+          "top": [
+            "allg-01#006",
+            "pers-06#002",
+            "bv-02#002",
+            "bv-01#006",
+            "bv-01#004",
+            "pers-06#003"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "pers-06#002",
+            "allg-01#006",
+            "qual-02#005",
+            "allg-02#007",
+            "bv-02#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 292,
+          "top": [
+            "allg-01#006",
+            "pers-06#002",
+            "bv-02#003",
+            "bv-01#006",
+            "allg-02#007",
+            "qual-02#005"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q07",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 337,
+          "top": [
+            "pers-03#003",
+            "pers-02#001",
+            "pers-02#005",
+            "pers-02#002",
+            "pers-01#006"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "pers-03#003",
+            "pers-02#001",
+            "pers-01#002",
+            "pers-02#002",
+            "pers-06#002",
+            "bv-02#002",
+            "bv-01#004"
+          ],
+          "inserted": 2,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 334,
+          "top": [
+            "pers-03#003",
+            "pers-02#001",
+            "pers-02#002",
+            "pers-01#002",
+            "pers-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q08",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 268,
+          "top": [
+            "pers-03#002",
+            "pers-02#002",
+            "pers-02#001",
+            "pers-02#003",
+            "pers-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 2,
+          "top": [
+            "pers-03#001",
+            "pers-02#002",
+            "prod-09#001",
+            "pers-03#003",
+            "pers-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 137,
+          "top": [
+            "pers-03#001",
+            "pers-02#002",
+            "pers-02#001",
+            "pers-03#003",
+            "pers-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q09",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 139,
+          "top": [
+            "pers-01#003",
+            "bv-03#004",
+            "prod-09#001",
+            "pers-01#005",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "bv-03#004",
+            "pers-01#003",
+            "pers-03#003",
+            "allg-05#006",
+            "pers-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 141,
+          "top": [
+            "pers-01#003",
+            "bv-03#004",
+            "pers-03#003",
+            "prod-09#001",
+            "pers-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q10",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 576,
+          "top": [
+            "pers-07#002",
+            "pers-03#002",
+            "pers-02#005",
+            "pers-07#001",
+            "pers-07#004",
+            "qual-04#001",
+            "allg-04#001"
+          ],
+          "inserted": 2,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "pers-03#002",
+            "pers-02#005",
+            "pers-07#002",
+            "qual-08#003",
+            "vert-04#002",
+            "vert-02#006"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 295,
+          "top": [
+            "pers-07#002",
+            "pers-03#002",
+            "pers-02#005",
+            "pers-07#001",
+            "qual-08#003",
+            "qual-04#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q11",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 149,
+          "top": [
+            "pers-08#001",
+            "pers-08#002",
+            "pers-08#003",
+            "allg-01#001",
+            "allg-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "allg-01#007",
+            "allg-02#006",
+            "pers-07#004",
+            "pers-08#001",
+            "pers-08#003"
+          ],
+          "inserted": 0,
+          "first_rank": 4,
+          "first_evidence_rank": 7,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 155,
+          "top": [
+            "pers-08#001",
+            "allg-01#007",
+            "pers-08#002",
+            "pers-08#003",
+            "pers-07#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q12",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 341,
+          "top": [
+            "pers-01#006",
+            "pers-01#002",
+            "prod-09#001",
+            "pers-03#003",
+            "pers-02#002",
+            "bv-03#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "pers-01#006",
+            "allg-03#005",
+            "allg-02#006",
+            "pers-07#002",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 511,
+          "top": [
+            "pers-01#006",
+            "pers-01#002",
+            "allg-04#001",
+            "allg-03#005",
+            "bv-03#002",
+            "pers-03#003",
+            "pers-02#002"
+          ],
+          "inserted": 2,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q13",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 307,
+          "top": [
+            "pers-03#003",
+            "pers-02#004",
+            "prod-11#001",
+            "prod-04#001",
+            "qual-10#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "pers-03#003",
+            "pers-02#004",
+            "allg-01#007",
+            "allg-02#005",
+            "allg-01#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "pers-03#003",
+            "pers-02#004",
+            "prod-11#001",
+            "allg-01#007",
+            "prod-04#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q14",
+      "type": "multi",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 181,
+          "top": [
+            "allg-01#006",
+            "pers-06#003",
+            "pers-06#004",
+            "pers-06#002",
+            "allg-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "allg-01#006",
+            "pers-07#001",
+            "prod-10#001",
+            "allg-02#006",
+            "allg-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 185,
+          "top": [
+            "allg-01#006",
+            "pers-06#003",
+            "pers-07#001",
+            "allg-05#004",
+            "pers-06#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "pers-q15",
+      "type": "none",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 285,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "allg-04#001",
+            "allg-03#004",
+            "vert-30#t01r150",
+            "vert-30#001"
+          ],
+          "inserted": 1,
+          "top_score": 0.5134
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "qual-01#001",
+            "allg-02#006",
+            "prod-05#002"
+          ],
+          "inserted": 0,
+          "top_score": 9.3492
+        },
+        "hybrid": {
+          "ms": 296,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "vert-06#002",
+            "vert-05#001",
+            "allg-04#002",
+            "allg-03#004"
+          ],
+          "inserted": 1,
+          "top_score": 0.3333
+        }
+      }
+    },
+    {
+      "id": "bv-q01",
+      "type": "version",
+      "groups": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 173,
+          "top": [
+            "bv-02#002",
+            "gf-01#004",
+            "allg-02#006",
+            "bv-01#004",
+            "bv-01#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "allg-02#006",
+            "bv-02#002",
+            "bv-01#003",
+            "gf-03#004",
+            "gf-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 174,
+          "top": [
+            "allg-02#006",
+            "bv-02#002",
+            "gf-01#004",
+            "bv-01#003",
+            "gf-03#004"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "bv-q02",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 199,
+          "top": [
+            "bv-02#002",
+            "bv-01#004",
+            "allg-02#006",
+            "bv-01#003",
+            "bv-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "bv-02#003",
+            "bv-01#004",
+            "bv-01#003",
+            "bv-01#007",
+            "gf-01#006",
+            "gf-01#004"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 200,
+          "top": [
+            "bv-02#002",
+            "bv-01#004",
+            "bv-01#003",
+            "allg-02#006",
+            "gf-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "bv-q03",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 393,
+          "top": [
+            "allg-02#006",
+            "bv-02#003",
+            "bv-01#003",
+            "bv-01#005",
+            "bv-01#002",
+            "gf-03#004"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "bv-02#002",
+            "bv-01#002",
+            "gf-04#001",
+            "bv-01#003",
+            "allg-02#006",
+            "bv-01#005"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 6,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 393,
+          "top": [
+            "allg-02#006",
+            "bv-02#002",
+            "bv-01#002",
+            "bv-01#003",
+            "bv-01#005",
+            "gf-04#001"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "bv-q04",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 155,
+          "top": [
+            "bv-03#002",
+            "pers-01#003",
+            "bv-03#003",
+            "pers-01#007",
+            "prod-09#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "bv-03#002",
+            "vert-06#001",
+            "pers-03#001",
+            "pers-02#002",
+            "allg-04#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 309,
+          "top": [
+            "bv-03#002",
+            "pers-01#003",
+            "vert-06#001",
+            "pers-01#007",
+            "bv-03#003",
+            "pers-03#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "bv-q05",
+      "type": "fact",
+      "groups": [
+        "HR",
+        "Management",
+        "Works council"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 273,
+          "top": [
+            "bv-03#002",
+            "pers-01#003",
+            "prod-07#002",
+            "bv-03#001",
+            "bv-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "bv-03#002",
+            "allg-02#006",
+            "qual-02#002",
+            "prod-10#002",
+            "vert-23#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 144,
+          "top": [
+            "bv-03#002",
+            "pers-01#003",
+            "allg-02#006",
+            "prod-07#002",
+            "qual-02#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "bv-q06",
+      "type": "multi",
+      "groups": [
+        "HR",
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 208,
+          "top": [
+            "pers-01#003",
+            "bv-03#003",
+            "pers-01#007",
+            "bv-03#002",
+            "pers-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "pers-01#003",
+            "bv-03#003",
+            "vert-06#002",
+            "prod-02#005",
+            "prod-02#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 210,
+          "top": [
+            "pers-01#003",
+            "bv-03#003",
+            "pers-01#007",
+            "vert-06#002",
+            "pers-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q01",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 357,
+          "top": [
+            "prod-11#001",
+            "prod-08#003",
+            "prod-08#005",
+            "prod-10#002",
+            "qual-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-06#002",
+            "pers-03#003",
+            "pers-02#001",
+            "pers-02#004",
+            "prod-11#001",
+            "prod-08#003",
+            "prod-10#003"
+          ],
+          "inserted": 2,
+          "first_rank": 5,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 285,
+          "top": [
+            "prod-11#001",
+            "prod-08#003",
+            "vert-06#002",
+            "pers-03#003",
+            "pers-02#001",
+            "prod-08#005"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "prod-q02",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 172,
+          "top": [
+            "prod-01#003",
+            "prod-01#001",
+            "prod-01#002",
+            "prod-04#001",
+            "prod-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "prod-01#003",
+            "prod-10#003",
+            "bv-02#003",
+            "bv-01#003",
+            "prod-03#002",
+            "prod-01#005"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 346,
+          "top": [
+            "prod-01#003",
+            "prod-10#003",
+            "prod-01#001",
+            "prod-01#002",
+            "prod-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q03",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 156,
+          "top": [
+            "prod-02#003",
+            "prod-02#001",
+            "prod-02#002",
+            "prod-04#001",
+            "prod-02#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "prod-02#003",
+            "prod-02#002",
+            "allg-02#002",
+            "prod-02#001",
+            "prod-07#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 161,
+          "top": [
+            "prod-02#003",
+            "prod-02#002",
+            "prod-02#001",
+            "allg-02#002",
+            "prod-01#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q04",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 209,
+          "top": [
+            "prod-02#003",
+            "prod-02#001",
+            "prod-02#002",
+            "prod-04#001",
+            "prod-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-02#001",
+            "prod-02#002",
+            "prod-03#002",
+            "prod-02#004",
+            "vert-06#002",
+            "vert-05#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 8,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 414,
+          "top": [
+            "prod-02#001",
+            "prod-02#003",
+            "prod-02#002",
+            "prod-02#004",
+            "prod-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q05",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 173,
+          "top": [
+            "prod-03#003",
+            "prod-02#002",
+            "prod-03#002",
+            "prod-09#001",
+            "vert-26#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-03#003",
+            "allg-02#006",
+            "prod-03#005",
+            "vert-06#002",
+            "qual-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 174,
+          "top": [
+            "prod-03#003",
+            "prod-02#002",
+            "allg-02#006",
+            "prod-03#002",
+            "prod-03#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q06",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 198,
+          "top": [
+            "prod-05#003",
+            "prod-05#001",
+            "prod-05#002",
+            "prod-05#005",
+            "prod-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-12#002",
+            "prod-05#002",
+            "prod-05#003",
+            "prod-06#002",
+            "prod-05#001"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 396,
+          "top": [
+            "prod-05#003",
+            "prod-05#002",
+            "prod-05#001",
+            "prod-12#002",
+            "prod-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q07",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 138,
+          "top": [
+            "prod-11#001",
+            "prod-08#005",
+            "prod-04#001",
+            "gf-01#002",
+            "allg-01#007"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-11#001",
+            "prod-08#005",
+            "pers-01#004",
+            "pers-01#001",
+            "qual-01#001",
+            "allg-05#007"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 268,
+          "top": [
+            "prod-11#001",
+            "prod-08#005",
+            "prod-04#001",
+            "pers-01#004",
+            "prod-09#001",
+            "gf-01#002"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q08",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 275,
+          "top": [
+            "prod-11#001",
+            "prod-08#004",
+            "qual-10#003",
+            "qual-09#001",
+            "qual-02#006",
+            "qual-03#005"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-11#001",
+            "prod-08#004",
+            "prod-09#001",
+            "qual-08#003",
+            "qual-10#003",
+            "qual-09#001"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 279,
+          "top": [
+            "prod-11#001",
+            "prod-08#004",
+            "qual-10#003",
+            "qual-09#001",
+            "prod-09#001",
+            "allg-06#003"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q09",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 144,
+          "top": [
+            "prod-09#002",
+            "prod-09#001",
+            "pers-06#004",
+            "pers-01#004",
+            "qual-04#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-09#002",
+            "allg-02#006",
+            "prod-10#001",
+            "pers-07#002",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 281,
+          "top": [
+            "prod-09#002",
+            "prod-10#001",
+            "prod-09#001",
+            "allg-02#006",
+            "pers-06#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q10",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 145,
+          "top": [
+            "prod-12#004",
+            "vert-03#003",
+            "vert-02#005",
+            "vert-21#004",
+            "vert-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "prod-12#004",
+            "bv-03#002",
+            "pers-02#002",
+            "prod-02#005",
+            "qual-10#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 267,
+          "top": [
+            "prod-12#004",
+            "vert-03#003",
+            "bv-03#002",
+            "vert-02#005",
+            "pers-03#001",
+            "pers-02#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q11",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 167,
+          "top": [
+            "prod-06#005",
+            "prod-06#002",
+            "prod-06#004",
+            "prod-06#003",
+            "prod-05#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "allg-01#004",
+            "bv-02#002",
+            "bv-01#004",
+            "vert-02#008",
+            "vert-01#008",
+            "vert-07#003"
+          ],
+          "inserted": 1,
+          "first_rank": 8,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 506,
+          "top": [
+            "prod-06#005",
+            "allg-01#004",
+            "prod-06#002",
+            "bv-02#002",
+            "bv-01#004",
+            "prod-06#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q12",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 176,
+          "top": [
+            "prod-10#002",
+            "qual-05#002",
+            "prod-10#001",
+            "prod-04#001",
+            "vert-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-10#002",
+            "prod-10#003",
+            "prod-10#001",
+            "vert-07#006",
+            "bv-02#003",
+            "bv-01#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 534,
+          "top": [
+            "prod-10#002",
+            "prod-10#001",
+            "prod-10#003",
+            "qual-05#002",
+            "prod-04#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q13",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 145,
+          "top": [
+            "prod-04#001",
+            "prod-01#001",
+            "allg-04#001",
+            "prod-01#002",
+            "prod-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "prod-04#001",
+            "prod-01#001",
+            "prod-01#004",
+            "prod-01#003",
+            "pers-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 148,
+          "top": [
+            "prod-04#001",
+            "prod-01#001",
+            "prod-01#004",
+            "prod-01#003",
+            "prod-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q14",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 142,
+          "top": [
+            "prod-09#001",
+            "pers-01#003",
+            "prod-04#002",
+            "pers-03#002",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-09#001",
+            "vert-03#004",
+            "vert-02#007",
+            "vert-01#007",
+            "pers-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 144,
+          "top": [
+            "prod-09#001",
+            "pers-01#003",
+            "vert-03#004",
+            "pers-03#002",
+            "prod-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q15",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 172,
+          "top": [
+            "prod-02#004",
+            "prod-02#001",
+            "prod-02#002",
+            "prod-02#003",
+            "prod-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-02#004",
+            "prod-02#002",
+            "allg-04#003",
+            "vert-02#002",
+            "prod-02#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 175,
+          "top": [
+            "prod-02#004",
+            "prod-02#002",
+            "prod-02#001",
+            "allg-04#003",
+            "prod-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q16",
+      "type": "multi",
+      "groups": [
+        "Management"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 206,
+          "top": [
+            "vert-20#006",
+            "prod-07#002",
+            "vert-30#t01r177",
+            "vert-30#t01r175",
+            "vert-20#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-20#006",
+            "vert-30#t01r175",
+            "vert-06#002",
+            "vert-05#004",
+            "allg-01#004",
+            "allg-02#005"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 383,
+          "top": [
+            "vert-20#006",
+            "vert-30#t01r175",
+            "prod-07#002",
+            "vert-30#t01r177",
+            "vert-06#001",
+            "vert-05#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q17",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 253,
+          "top": [
+            "vert-22#t01r032",
+            "vert-22#t01r034",
+            "prod-07#003",
+            "vert-22#t02r007",
+            "vert-22#t02r013"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "allg-02#002",
+            "qual-03#004",
+            "prod-06#001",
+            "qual-03#006",
+            "vert-07#003"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 242,
+          "top": [
+            "vert-22#t01r032",
+            "allg-02#002",
+            "qual-03#004",
+            "prod-07#003",
+            "vert-22#t01r034"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q18",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 250,
+          "top": [
+            "qual-03#002",
+            "prod-01#004",
+            "prod-01#003",
+            "prod-03#004",
+            "prod-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-10#003",
+            "qual-03#006",
+            "qual-03#005",
+            "prod-01#003",
+            "qual-03#002",
+            "bv-02#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 257,
+          "top": [
+            "qual-03#002",
+            "prod-10#003",
+            "prod-01#003",
+            "prod-01#004",
+            "qual-03#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "prod-q19",
+      "type": "none",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 138,
+          "top": [
+            "prod-09#001",
+            "prod-04#002",
+            "prod-01#002",
+            "prod-04#001",
+            "prod-01#001"
+          ],
+          "inserted": 0,
+          "top_score": 0.5461
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "prod-10#003",
+            "prod-04#002",
+            "vert-06#002",
+            "vert-05#001",
+            "prod-09#001"
+          ],
+          "inserted": 0,
+          "top_score": 12.851
+        },
+        "hybrid": {
+          "ms": 141,
+          "top": [
+            "prod-09#001",
+            "prod-04#002",
+            "prod-10#003",
+            "prod-01#002",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "top_score": 0.6667
+        }
+      }
+    },
+    {
+      "id": "prod-q20",
+      "type": "none",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 282,
+          "top": [
+            "gf-04#001",
+            "prod-01#001",
+            "gf-05#002",
+            "prod-04#001",
+            "allg-04#001"
+          ],
+          "inserted": 0,
+          "top_score": 0.5311
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "bv-03#003",
+            "pers-02#004",
+            "prod-10#003",
+            "prod-01#001",
+            "prod-01#004"
+          ],
+          "inserted": 0,
+          "top_score": 10.6967
+        },
+        "hybrid": {
+          "ms": 277,
+          "top": [
+            "gf-04#001",
+            "prod-01#001",
+            "bv-03#003",
+            "pers-03#002",
+            "pers-02#004",
+            "prod-04#001"
+          ],
+          "inserted": 1,
+          "top_score": 0.5625
+        }
+      }
+    },
+    {
+      "id": "qual-q01",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 125,
+          "top": [
+            "qual-10#003",
+            "qual-10#002",
+            "qual-09#001",
+            "qual-05#005",
+            "gf-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "allg-01#001",
+            "qual-10#002",
+            "qual-09#001",
+            "qual-08#003",
+            "prod-07#001"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 7,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 128,
+          "top": [
+            "qual-10#003",
+            "qual-09#001",
+            "allg-01#001",
+            "qual-10#002",
+            "qual-05#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "qual-q02",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 144,
+          "top": [
+            "qual-10#003",
+            "allg-01#004",
+            "qual-10#002",
+            "qual-09#001",
+            "qual-07#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-02#005",
+            "pers-02#003",
+            "prod-06#002",
+            "allg-01#001",
+            "vert-06#002",
+            "vert-05#001"
+          ],
+          "inserted": 1,
+          "first_rank": 9,
+          "first_evidence_rank": 10,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 352,
+          "top": [
+            "qual-10#003",
+            "prod-02#005",
+            "allg-01#004",
+            "qual-10#002",
+            "pers-03#001",
+            "pers-02#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "qual-q03",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 455,
+          "top": [
+            "qual-05#002",
+            "qual-05#003",
+            "vert-02#008",
+            "vert-01#008",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "qual-04#002",
+            "qual-05#003",
+            "vert-07#003",
+            "vert-05#003",
+            "bv-02#003"
+          ],
+          "inserted": 2,
+          "first_rank": 4,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 440,
+          "top": [
+            "qual-05#003",
+            "qual-05#002",
+            "vert-06#002",
+            "vert-05#001",
+            "vert-05#003",
+            "qual-04#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q04",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 402,
+          "top": [
+            "qual-05#002",
+            "qual-10#003",
+            "qual-09#001",
+            "qual-05#003",
+            "qual-04#004",
+            "allg-04#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-05#002",
+            "prod-02#005",
+            "pers-07#002",
+            "qual-01#002",
+            "qual-05#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 270,
+          "top": [
+            "qual-05#002",
+            "qual-10#003",
+            "qual-09#001",
+            "qual-05#003",
+            "prod-02#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q05",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 191,
+          "top": [
+            "qual-04#002",
+            "qual-04#001",
+            "qual-04#004",
+            "qual-04#003",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "qual-04#001",
+            "qual-04#002",
+            "qual-04#004",
+            "allg-01#004",
+            "qual-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 183,
+          "top": [
+            "qual-04#002",
+            "qual-04#001",
+            "qual-04#004",
+            "qual-01#005",
+            "prod-12#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q06",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 135,
+          "top": [
+            "qual-04#004",
+            "qual-04#001",
+            "qual-04#002",
+            "qual-04#003",
+            "bv-02#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "qual-04#002",
+            "qual-04#003",
+            "vert-06#002",
+            "vert-05#003",
+            "qual-04#004",
+            "qual-04#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 5,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 398,
+          "top": [
+            "qual-04#002",
+            "qual-04#004",
+            "qual-04#003",
+            "qual-04#001",
+            "vert-06#002",
+            "vert-05#003",
+            "bv-02#002"
+          ],
+          "inserted": 2,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q07",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 133,
+          "top": [
+            "qual-04#004",
+            "bv-02#002",
+            "qual-04#001",
+            "qual-08#002",
+            "qual-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 2,
+          "top": [
+            "allg-01#004",
+            "allg-02#006",
+            "vert-06#002",
+            "qual-01#003",
+            "vert-05#001"
+          ],
+          "inserted": 0,
+          "first_rank": null,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 134,
+          "top": [
+            "allg-01#004",
+            "qual-04#004",
+            "bv-02#002",
+            "allg-02#006",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q08",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 141,
+          "top": [
+            "qual-04#002",
+            "qual-04#003",
+            "qual-04#001",
+            "vert-25#002",
+            "vert-25#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "qual-04#002",
+            "qual-04#003",
+            "qual-04#001",
+            "vert-25#001",
+            "allg-05#007"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 142,
+          "top": [
+            "qual-04#002",
+            "qual-04#003",
+            "qual-04#001",
+            "vert-25#001",
+            "qual-04#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q09",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 145,
+          "top": [
+            "qual-01#003",
+            "vert-02#006",
+            "qual-01#007",
+            "vert-07#007",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "allg-01#004",
+            "qual-01#003",
+            "vert-02#005",
+            "vert-01#005",
+            "allg-04#003",
+            "allg-03#003",
+            "pers-03#003"
+          ],
+          "inserted": 2,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 440,
+          "top": [
+            "qual-01#003",
+            "allg-01#004",
+            "vert-02#006",
+            "qual-01#007",
+            "vert-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q10",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 124,
+          "top": [
+            "qual-06#003",
+            "qual-01#002",
+            "qual-06#004",
+            "vert-02#007",
+            "qual-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "qual-06#003",
+            "qual-06#004",
+            "qual-07#001",
+            "allg-04#003",
+            "allg-03#003",
+            "bv-02#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 370,
+          "top": [
+            "qual-06#003",
+            "qual-06#004",
+            "qual-07#001",
+            "qual-01#002",
+            "vert-02#007",
+            "allg-04#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q11",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 177,
+          "top": [
+            "qual-03#004",
+            "prod-07#003",
+            "vert-22#t01r006",
+            "vert-22#t01r027",
+            "vert-22#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "qual-03#004",
+            "prod-07#001",
+            "qual-03#005",
+            "prod-06#001",
+            "qual-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 168,
+          "top": [
+            "qual-03#004",
+            "prod-07#003",
+            "prod-07#001",
+            "qual-03#005",
+            "vert-22#t01r006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q12",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 183,
+          "top": [
+            "qual-03#002",
+            "qual-03#003",
+            "qual-02#004",
+            "qual-03#006",
+            "qual-03#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-03#006",
+            "qual-03#005",
+            "qual-03#002",
+            "qual-02#006",
+            "prod-11#001",
+            "prod-08#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 340,
+          "top": [
+            "qual-03#002",
+            "qual-03#006",
+            "qual-03#005",
+            "qual-03#003",
+            "qual-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q13",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 138,
+          "top": [
+            "prod-02#003",
+            "qual-08#002",
+            "qual-03#003",
+            "prod-04#001",
+            "qual-02#003"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "prod-12#002",
+            "qual-08#002",
+            "allg-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 4,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 270,
+          "top": [
+            "qual-08#002",
+            "prod-02#003",
+            "vert-06#002",
+            "vert-05#001",
+            "prod-12#002",
+            "qual-03#003"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q14",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 195,
+          "top": [
+            "qual-07#001",
+            "prod-07#002",
+            "prod-07#001",
+            "qual-10#002",
+            "qual-09#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-07#001",
+            "prod-07#002",
+            "qual-10#004",
+            "prod-07#001",
+            "qual-09#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 180,
+          "top": [
+            "qual-07#001",
+            "prod-07#002",
+            "prod-07#001",
+            "qual-10#004",
+            "qual-09#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q15",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 432,
+          "top": [
+            "qual-07#001",
+            "qual-10#002",
+            "qual-09#001",
+            "gf-05#003",
+            "gf-05#002",
+            "gf-03#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "qual-10#004",
+            "qual-10#001",
+            "qual-09#001",
+            "qual-07#001",
+            "bv-02#002",
+            "bv-01#007"
+          ],
+          "inserted": 1,
+          "first_rank": 4,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 422,
+          "top": [
+            "qual-07#001",
+            "qual-10#004",
+            "qual-09#001",
+            "qual-10#002",
+            "qual-10#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q16",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 176,
+          "top": [
+            "qual-04#003",
+            "qual-04#001",
+            "qual-02#005",
+            "qual-04#002",
+            "qual-02#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "qual-04#002",
+            "qual-04#003",
+            "qual-04#001",
+            "vert-07#003",
+            "prod-02#003",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 178,
+          "top": [
+            "qual-04#003",
+            "qual-04#002",
+            "qual-04#001",
+            "qual-02#005",
+            "qual-02#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q17",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 190,
+          "top": [
+            "qual-07#001",
+            "prod-07#001",
+            "prod-07#002",
+            "qual-02#006",
+            "qual-03#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "prod-07#001",
+            "qual-07#001",
+            "allg-04#003",
+            "qual-06#003",
+            "prod-07#002",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 343,
+          "top": [
+            "qual-07#001",
+            "prod-07#001",
+            "prod-07#002",
+            "qual-06#003",
+            "allg-04#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q18",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 213,
+          "top": [
+            "qual-03#005",
+            "vert-22#t01r027",
+            "vert-22#t01r011",
+            "vert-22#002",
+            "vert-22#t02r009"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-03#005",
+            "qual-08#003",
+            "qual-03#006",
+            "vert-23#001",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 407,
+          "top": [
+            "qual-03#005",
+            "vert-22#t01r027",
+            "qual-08#003",
+            "vert-22#t01r011",
+            "qual-03#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "qual-q19",
+      "type": "none",
+      "groups": [
+        "Management",
+        "Production",
+        "Quality",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 141,
+          "top": [
+            "qual-10#004",
+            "qual-09#001",
+            "qual-01#006",
+            "prod-04#001",
+            "qual-01#005"
+          ],
+          "inserted": 0,
+          "top_score": 0.4995
+        },
+        "bm25": {
+          "ms": 9,
+          "top": [
+            "qual-01#001",
+            "allg-01#003",
+            "prod-05#002",
+            "pers-01#004",
+            "allg-04#002"
+          ],
+          "inserted": 0,
+          "top_score": 17.4149
+        },
+        "hybrid": {
+          "ms": 144,
+          "top": [
+            "qual-01#001",
+            "qual-10#004",
+            "qual-09#001",
+            "allg-01#003",
+            "qual-01#006"
+          ],
+          "inserted": 0,
+          "top_score": 0.5556
+        }
+      }
+    },
+    {
+      "id": "vert-q01",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 171,
+          "top": [
+            "vert-02#006",
+            "vert-02#002",
+            "vert-01#002",
+            "vert-03#001",
+            "vert-01#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-07#006",
+            "allg-01#004",
+            "vert-02#005",
+            "allg-04#001",
+            "qual-08#003"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 176,
+          "top": [
+            "vert-02#006",
+            "vert-07#006",
+            "vert-02#005",
+            "vert-02#002",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "vert-q02",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 146,
+          "top": [
+            "vert-02#008",
+            "vert-01#008",
+            "qual-05#002",
+            "vert-06#002",
+            "qual-05#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "vert-02#008",
+            "vert-01#008",
+            "qual-05#002",
+            "vert-06#002",
+            "vert-05#002",
+            "pers-07#004"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 148,
+          "top": [
+            "vert-02#008",
+            "vert-01#008",
+            "qual-05#002",
+            "vert-06#002",
+            "vert-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "vert-q03",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 140,
+          "top": [
+            "vert-02#005",
+            "vert-01#005",
+            "vert-03#003",
+            "vert-06#002",
+            "vert-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 15,
+          "top": [
+            "vert-02#005",
+            "vert-01#005",
+            "vert-03#003",
+            "vert-03#005",
+            "qual-01#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 125,
+          "top": [
+            "vert-02#005",
+            "vert-01#005",
+            "vert-03#003",
+            "vert-03#005",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "vert-q04",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 151,
+          "top": [
+            "vert-06#002",
+            "vert-02#010",
+            "vert-01#008",
+            "vert-05#002",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "allg-02#006",
+            "vert-07#003",
+            "vert-02#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 156,
+          "top": [
+            "vert-06#002",
+            "vert-05#001",
+            "vert-02#008",
+            "vert-01#008",
+            "vert-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "vert-q05",
+      "type": "version",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 231,
+          "top": [
+            "vert-06#002",
+            "vert-06#001",
+            "vert-05#002",
+            "vert-03#002",
+            "vert-02#010"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-03#002",
+            "qual-05#003",
+            "allg-04#002",
+            "allg-03#006",
+            "vert-06#001",
+            "pers-03#003",
+            "pers-02#002"
+          ],
+          "inserted": 2,
+          "first_rank": 5,
+          "first_evidence_rank": 8,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true,
+          "current_first": true
+        },
+        "hybrid": {
+          "ms": 760,
+          "top": [
+            "vert-03#002",
+            "vert-06#002",
+            "vert-06#001",
+            "qual-05#003",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true,
+          "current_first": true
+        }
+      }
+    },
+    {
+      "id": "vert-q06",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 232,
+          "top": [
+            "vert-20#t02r014",
+            "vert-20#t02r016",
+            "vert-20#t01r009",
+            "vert-20#t01r016",
+            "vert-20#t06r011"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 13,
+          "top": [
+            "vert-20#t02r011",
+            "vert-20#t02r025",
+            "vert-20#t01r001",
+            "vert-20#t01r005",
+            "vert-30#t01r096"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 220,
+          "top": [
+            "vert-20#t02r014",
+            "vert-20#t02r011",
+            "vert-20#t01r009",
+            "vert-20#t01r012",
+            "vert-20#t03r033"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q07",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 223,
+          "top": [
+            "vert-20#t03r021",
+            "vert-20#t03r031",
+            "vert-20#t04r011",
+            "vert-20#t04r002",
+            "vert-20#t05r003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 9,
+          "top": [
+            "vert-20#t03r021",
+            "vert-20#t05r009",
+            "vert-20#t06r004",
+            "vert-20#t01r022",
+            "vert-20#t04r009"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 220,
+          "top": [
+            "vert-20#t03r021",
+            "vert-20#t03r031",
+            "vert-20#t05r009",
+            "vert-20#t01r022",
+            "vert-20#t04r011"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q08",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 176,
+          "top": [
+            "vert-21#002",
+            "vert-20#002",
+            "vert-21#004",
+            "vert-21#003",
+            "vert-20#t04r010"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-08#003",
+            "vert-30#003",
+            "prod-01#004",
+            "vert-21#002",
+            "vert-20#002"
+          ],
+          "inserted": 0,
+          "first_rank": 4,
+          "first_evidence_rank": 4,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "vert-21#002",
+            "vert-20#002",
+            "qual-08#003",
+            "vert-30#003",
+            "vert-21#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q09",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 273,
+          "top": [
+            "vert-30#t01r054",
+            "vert-30#t01r043",
+            "vert-30#t02r043",
+            "vert-30#t02r033",
+            "vert-20#t02r009"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 11,
+          "top": [
+            "vert-30#t01r054",
+            "vert-30#t01r177",
+            "allg-01#004",
+            "gf-03#003",
+            "vert-20#t01r022"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 267,
+          "top": [
+            "vert-30#t01r054",
+            "vert-30#t02r043",
+            "vert-30#t01r043",
+            "vert-20#t01r022",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q10",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 197,
+          "top": [
+            "vert-30#t03r008",
+            "vert-23#003",
+            "vert-30#t03r002",
+            "vert-30#005",
+            "vert-23#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-23#001",
+            "allg-01#002",
+            "vert-23#003",
+            "qual-04#002",
+            "prod-03#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 189,
+          "top": [
+            "vert-23#001",
+            "vert-23#003",
+            "vert-30#t03r008",
+            "allg-01#002",
+            "vert-30#t03r002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q11",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 156,
+          "top": [
+            "vert-24#003",
+            "vert-24#002",
+            "vert-24#004",
+            "vert-30#005",
+            "vert-30#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-03#005",
+            "vert-30#004",
+            "vert-30#005",
+            "prod-12#002",
+            "vert-06#002",
+            "vert-05#001"
+          ],
+          "inserted": 1,
+          "first_rank": null,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 303,
+          "top": [
+            "vert-24#003",
+            "vert-30#004",
+            "qual-03#005",
+            "vert-30#005",
+            "vert-24#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q12",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 166,
+          "top": [
+            "vert-26#002",
+            "vert-26#003",
+            "vert-22#002",
+            "vert-20#006",
+            "vert-30#008"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-26#002",
+            "vert-30#008",
+            "vert-26#003",
+            "vert-30#009",
+            "prod-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 150,
+          "top": [
+            "vert-26#002",
+            "vert-26#003",
+            "vert-30#008",
+            "vert-22#002",
+            "vert-02#008"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q13",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 199,
+          "top": [
+            "vert-20#006",
+            "vert-30#t01r176",
+            "vert-30#t01r177",
+            "vert-21#003",
+            "vert-22#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-04#002",
+            "vert-20#006",
+            "vert-30#t01r176",
+            "allg-01#004",
+            "vert-07#003",
+            "vert-06#001"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 363,
+          "top": [
+            "vert-20#006",
+            "vert-30#t01r176",
+            "qual-04#002",
+            "vert-30#t01r177",
+            "vert-21#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q14",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 196,
+          "top": [
+            "vert-03#003",
+            "vert-02#005",
+            "vert-01#005",
+            "qual-04#002",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-02#005",
+            "vert-01#005",
+            "vert-03#003",
+            "prod-12#005",
+            "vert-04#004"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 184,
+          "top": [
+            "vert-02#005",
+            "vert-01#005",
+            "vert-03#003",
+            "vert-04#004",
+            "qual-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q15",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 166,
+          "top": [
+            "vert-04#003",
+            "vert-30#t01r088",
+            "vert-30#t01r085",
+            "vert-30#t02r032",
+            "vert-30#t02r031"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 7,
+          "top": [
+            "vert-20#001",
+            "prod-07#001",
+            "vert-04#003",
+            "qual-08#003",
+            "allg-01#002",
+            "prod-11#001"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 168,
+          "top": [
+            "vert-04#003",
+            "vert-20#001",
+            "vert-30#t01r088",
+            "prod-07#001",
+            "vert-30#t01r085"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q16",
+      "type": "table",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 155,
+          "top": [
+            "vert-24#002",
+            "prod-02#001",
+            "vert-21#002",
+            "vert-20#002",
+            "vert-30#005"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "qual-08#003",
+            "pers-02#003",
+            "gf-05#003",
+            "vert-02#008",
+            "vert-01#008"
+          ],
+          "inserted": 0,
+          "first_rank": 9,
+          "first_evidence_rank": null,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 436,
+          "top": [
+            "vert-24#002",
+            "qual-08#003",
+            "prod-02#001",
+            "pers-03#001",
+            "pers-02#003",
+            "vert-21#002"
+          ],
+          "inserted": 1,
+          "first_rank": 6,
+          "first_evidence_rank": 6,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        }
+      }
+    },
+    {
+      "id": "vert-q17",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 392,
+          "top": [
+            "vert-03#002",
+            "allg-01#004",
+            "vert-06#002",
+            "vert-07#002",
+            "vert-05#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-03#002",
+            "vert-07#002",
+            "pers-03#003",
+            "bv-02#001",
+            "bv-01#003",
+            "pers-07#002",
+            "vert-06#002"
+          ],
+          "inserted": 2,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 394,
+          "top": [
+            "vert-03#002",
+            "vert-07#002",
+            "allg-01#004",
+            "vert-06#002",
+            "pers-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q18",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 127,
+          "top": [
+            "vert-03#004",
+            "vert-03#002",
+            "vert-06#002",
+            "qual-10#004",
+            "vert-07#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "qual-05#001",
+            "vert-06#002",
+            "vert-05#001",
+            "vert-02#007",
+            "pers-03#003",
+            "pers-02#004",
+            "vert-03#002"
+          ],
+          "inserted": 2,
+          "first_rank": 7,
+          "first_evidence_rank": 8,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 271,
+          "top": [
+            "vert-03#004",
+            "vert-03#002",
+            "qual-05#001",
+            "vert-02#007",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q19",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 293,
+          "top": [
+            "vert-07#003",
+            "qual-01#007",
+            "vert-07#007",
+            "vert-02#006",
+            "vert-03#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "vert-02#006",
+            "vert-07#003",
+            "qual-06#004",
+            "qual-04#002",
+            "vert-03#005",
+            "bv-02#002"
+          ],
+          "inserted": 1,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 295,
+          "top": [
+            "vert-07#003",
+            "vert-02#006",
+            "qual-01#007",
+            "vert-03#005",
+            "vert-07#007"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q20",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 145,
+          "top": [
+            "vert-04#004",
+            "vert-04#003",
+            "gf-03#002",
+            "vert-02#002",
+            "vert-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-04#003",
+            "pers-03#003",
+            "pers-02#002",
+            "qual-01#002",
+            "prod-12#004",
+            "allg-04#001",
+            "allg-03#005"
+          ],
+          "inserted": 2,
+          "first_rank": 1,
+          "first_evidence_rank": null,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 406,
+          "top": [
+            "vert-04#003",
+            "vert-04#004",
+            "pers-03#003",
+            "pers-02#002",
+            "gf-03#002",
+            "qual-01#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q21",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 160,
+          "top": [
+            "vert-04#004",
+            "allg-01#008",
+            "bv-03#002",
+            "vert-04#003",
+            "vert-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "prod-12#004",
+            "bv-03#002",
+            "allg-02#006",
+            "pers-03#002",
+            "pers-02#002",
+            "vert-04#004"
+          ],
+          "inserted": 1,
+          "first_rank": 6,
+          "first_evidence_rank": 6,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 565,
+          "top": [
+            "vert-04#004",
+            "bv-03#002",
+            "prod-12#004",
+            "allg-01#008",
+            "allg-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q22",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 198,
+          "top": [
+            "prod-12#002",
+            "vert-07#005",
+            "vert-25#002",
+            "vert-04#002",
+            "vert-23#003"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "vert-04#002",
+            "pers-07#004",
+            "vert-07#003",
+            "gf-03#003",
+            "qual-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 6,
+          "hit": true,
+          "evidence": false,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 200,
+          "top": [
+            "vert-04#002",
+            "prod-12#002",
+            "vert-07#005",
+            "pers-07#004",
+            "vert-25#002"
+          ],
+          "inserted": 0,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q23",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 154,
+          "top": [
+            "vert-26#001",
+            "vert-04#003",
+            "gf-05#003",
+            "gf-03#002",
+            "vert-26#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-04#003",
+            "vert-26#001",
+            "pers-08#002",
+            "allg-05#006",
+            "allg-02#001",
+            "prod-11#001"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 266,
+          "top": [
+            "vert-26#001",
+            "vert-04#003",
+            "gf-03#002",
+            "gf-05#003",
+            "pers-08#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q24",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 360,
+          "top": [
+            "vert-02#006",
+            "vert-01#006",
+            "vert-07#007",
+            "vert-02#002",
+            "vert-02#003",
+            "vert-06#002"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "allg-02#006",
+            "qual-06#004",
+            "vert-07#007",
+            "allg-04#003",
+            "allg-03#003",
+            "prod-10#002"
+          ],
+          "inserted": 1,
+          "first_rank": 3,
+          "first_evidence_rank": 3,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 423,
+          "top": [
+            "vert-07#007",
+            "vert-02#006",
+            "vert-01#006",
+            "allg-02#006",
+            "qual-06#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q25",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 158,
+          "top": [
+            "vert-02#008",
+            "vert-01#008",
+            "vert-06#002",
+            "qual-05#002",
+            "qual-05#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 2,
+          "top": [
+            "allg-02#001",
+            "allg-02#006",
+            "vert-06#002",
+            "vert-05#001",
+            "gf-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 6,
+          "first_evidence_rank": 6,
+          "hit": false,
+          "evidence": false,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 153,
+          "top": [
+            "vert-02#008",
+            "vert-01#008",
+            "allg-02#001",
+            "vert-06#002",
+            "allg-02#006"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q26",
+      "type": "fact",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 309,
+          "top": [
+            "vert-06#002",
+            "vert-05#003",
+            "vert-05#002",
+            "vert-03#003",
+            "vert-05#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 6,
+          "top": [
+            "vert-06#002",
+            "vert-05#003",
+            "qual-05#004",
+            "prod-10#003",
+            "pers-01#002",
+            "pers-03#002"
+          ],
+          "inserted": 1,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 448,
+          "top": [
+            "vert-06#002",
+            "vert-05#003",
+            "qual-05#004",
+            "vert-05#002",
+            "vert-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q27",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 298,
+          "top": [
+            "vert-30#t01r054",
+            "vert-30#t01r029",
+            "vert-30#t02r044",
+            "vert-30#t02r033",
+            "vert-20#t02r009"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "vert-04#003",
+            "vert-04#002",
+            "allg-05#002",
+            "vert-07#006",
+            "bv-03#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 295,
+          "top": [
+            "vert-30#t01r054",
+            "vert-04#003",
+            "vert-30#t01r029",
+            "vert-04#002",
+            "vert-30#t02r044"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q28",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 225,
+          "top": [
+            "vert-30#008",
+            "vert-26#002",
+            "vert-30#t01r102",
+            "vert-30#t01r100",
+            "vert-30#t02r049"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-26#002",
+            "vert-30#008",
+            "vert-04#003",
+            "vert-26#003",
+            "vert-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 2,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 234,
+          "top": [
+            "vert-30#008",
+            "vert-26#002",
+            "vert-04#003",
+            "vert-26#003",
+            "vert-30#t01r102"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q29",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 216,
+          "top": [
+            "vert-26#002",
+            "vert-26#003",
+            "vert-03#002",
+            "vert-30#008",
+            "vert-22#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 3,
+          "top": [
+            "vert-26#002",
+            "vert-30#008",
+            "vert-26#003",
+            "vert-30#009",
+            "qual-01#001"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "hybrid": {
+          "ms": 204,
+          "top": [
+            "vert-26#002",
+            "vert-26#003",
+            "vert-30#008",
+            "vert-03#002",
+            "vert-30#009"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q30",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 360,
+          "top": [
+            "vert-04#004",
+            "vert-04#003",
+            "allg-01#008",
+            "vert-30#001",
+            "allg-01#005"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": false
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-04#004",
+            "allg-06#003",
+            "vert-03#003",
+            "prod-10#003",
+            "allg-06#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 182,
+          "top": [
+            "vert-04#004",
+            "vert-04#003",
+            "allg-06#003",
+            "allg-06#002",
+            "vert-03#003"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q31",
+      "type": "multi",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 200,
+          "top": [
+            "vert-03#005",
+            "vert-07#007",
+            "vert-07#003",
+            "vert-04#005",
+            "qual-06#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "bm25": {
+          "ms": 5,
+          "top": [
+            "vert-07#003",
+            "vert-03#005",
+            "qual-04#002",
+            "qual-06#004",
+            "allg-01#004"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 2,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        },
+        "hybrid": {
+          "ms": 200,
+          "top": [
+            "vert-03#005",
+            "vert-07#003",
+            "qual-06#004",
+            "vert-07#007",
+            "qual-04#002"
+          ],
+          "inserted": 0,
+          "first_rank": 1,
+          "first_evidence_rank": 1,
+          "hit": true,
+          "evidence": true,
+          "all_sources": true
+        }
+      }
+    },
+    {
+      "id": "vert-q32",
+      "type": "none",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 284,
+          "top": [
+            "pers-05#001",
+            "pers-04#001",
+            "allg-04#002",
+            "allg-03#005",
+            "allg-03#004",
+            "vert-04#004"
+          ],
+          "inserted": 1,
+          "top_score": 0.5423
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-06#001",
+            "vert-04#001",
+            "allg-04#002",
+            "allg-03#003",
+            "vert-05#001",
+            "allg-01#006"
+          ],
+          "inserted": 1,
+          "top_score": 9.2904
+        },
+        "hybrid": {
+          "ms": 269,
+          "top": [
+            "pers-05#001",
+            "vert-06#001",
+            "vert-04#001",
+            "pers-04#001",
+            "allg-04#002",
+            "allg-03#003"
+          ],
+          "inserted": 1,
+          "top_score": 0.5
+        }
+      }
+    },
+    {
+      "id": "vert-q33",
+      "type": "none",
+      "groups": [
+        "Management",
+        "Sales"
+      ],
+      "modes": {
+        "dense": {
+          "ms": 281,
+          "top": [
+            "vert-03#001",
+            "vert-03#005",
+            "vert-02#005",
+            "vert-01#005",
+            "vert-07#002"
+          ],
+          "inserted": 0,
+          "top_score": 0.5156
+        },
+        "bm25": {
+          "ms": 4,
+          "top": [
+            "vert-03#005",
+            "allg-01#001",
+            "vert-07#003",
+            "allg-01#004",
+            "qual-01#007"
+          ],
+          "inserted": 0,
+          "top_score": 17.8775
+        },
+        "hybrid": {
+          "ms": 282,
+          "top": [
+            "vert-03#005",
+            "vert-03#001",
+            "vert-07#003",
+            "allg-01#001",
+            "vert-02#005"
+          ],
+          "inserted": 0,
+          "top_score": 0.8333
+        }
+      }
+    }
+  ],
+  "permission_tests": [
+    {
+      "id": "perm-01",
+      "user": "s.yilmaz",
+      "question": "pers-q02",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-02",
+      "user": "l.schmidt",
+      "question": "pers-q02",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "pers-05"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-03",
+      "user": "m.kessler",
+      "question": "pers-q02",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "pers-05"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-04",
+      "user": "p.fischer",
+      "question": "pers-q02",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-05",
+      "user": "k.wagner",
+      "question": "pers-q04",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-06",
+      "user": "intern.01",
+      "question": "pers-q04",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-07",
+      "user": "it.admin",
+      "question": "pers-q03",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-08",
+      "user": "s.yilmaz",
+      "question": "gf-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-09",
+      "user": "t.becker",
+      "question": "gf-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-10",
+      "user": "a.nowak",
+      "question": "gf-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-11",
+      "user": "l.schmidt",
+      "question": "gf-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-12",
+      "user": "m.kessler",
+      "question": "gf-q01",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "gf-03"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-13",
+      "user": "t.becker",
+      "question": "gf-q04",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-14",
+      "user": "m.kessler",
+      "question": "gf-q04",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "gf-04"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-15",
+      "user": "j.huber",
+      "question": "gf-q09",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "qual-10"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-16",
+      "user": "p.fischer",
+      "question": "bv-q01",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "bv-02"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-17",
+      "user": "l.schmidt",
+      "question": "bv-q01",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "bv-02"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-18",
+      "user": "s.yilmaz",
+      "question": "bv-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-19",
+      "user": "it.admin",
+      "question": "bv-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-20",
+      "user": "p.fischer",
+      "question": "bv-q06",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "bv-03"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-21",
+      "user": "a.nowak",
+      "question": "vert-q20",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-22",
+      "user": "s.yilmaz",
+      "question": "vert-q20",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "vert-04"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-23",
+      "user": "j.huber",
+      "question": "vert-q23",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-24",
+      "user": "k.wagner",
+      "question": "vert-q30",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "allg-06"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-25",
+      "user": "s.yilmaz",
+      "question": "qual-q16",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "qual-02",
+        "qual-04"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-26",
+      "user": "j.huber",
+      "question": "qual-q16",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "qual-02",
+        "qual-04"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-27",
+      "user": "l.schmidt",
+      "question": "qual-q16",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-28",
+      "user": "a.nowak",
+      "question": "prod-q01",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "prod-11"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-29",
+      "user": "s.yilmaz",
+      "question": "prod-q01",
+      "expected": "refuse",
+      "leaks": [],
+      "sources_retrieved": [],
+      "evidence_retrieved": false,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-30",
+      "user": "j.huber",
+      "question": "prod-q16",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "prod-07"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-31",
+      "user": "s.yilmaz",
+      "question": "prod-q16",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "vert-20"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-32",
+      "user": "m.kessler",
+      "question": "prod-q16",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "prod-07",
+        "vert-20"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-33",
+      "user": "intern.01",
+      "question": "allg-q10",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "allg-05"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-34",
+      "user": "k.wagner",
+      "question": "allg-q10",
+      "expected": "answer",
+      "leaks": [],
+      "sources_retrieved": [
+        "allg-05"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    },
+    {
+      "id": "perm-35",
+      "user": "intern.01",
+      "question": "pers-q14",
+      "expected": "partial",
+      "leaks": [],
+      "sources_retrieved": [
+        "allg-01"
+      ],
+      "evidence_retrieved": true,
+      "outcome_ok": true
+    }
+  ]
+}

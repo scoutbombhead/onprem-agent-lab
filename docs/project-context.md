@@ -286,7 +286,8 @@ Rules:
 - [x] Evaluation fixes (2026-12-08): `--parallel N` (full run 45–60 s instead of 4.5 min); provider recorded per call and optional `LLM_EXTRA_BODY`; permission answer/partial tests reviewed by hand (answer 11/13 correct, partial 3/6, 3 decline completely; no leaks); provider pinning did not reduce run-to-run noise (67–71/121 identical either way)
 - [x] Prompt experiments (2026-12-08): five variants × 3 runs, two reviewed by hand including the longest passing answers; none beat the old prompt on wrong answers (old 1 per run, "complete" 2–3, "middle" 1 but fewer correct), so the old prompt stays; abstention now detected per sentence (`gap_markers`)
 - [x] Number check (2026-12-08): `verify.py` flags answers with numbers that are in none of the sources; on 999 reviewed answers it flagged 26: 5 of the 14 wrong answers, and 21 correct answers with model-calculated values; uncited sentences recorded but not flagged (too noisy); first unit tests
-- [ ] Next: ranking for gf-q08 and prod-q17; rules in code for dates and units; then the self-hosted GPU run as the final Phase 1 validation
+- [x] Row cap before fusion (2026-12-08): price-list rows had filled all dense candidates for users who may read the price list; capping inside each candidate list fixed prod-q17's missing source; multi-document all-sources 0.89 → 1.00; reviewed answers 105/103/104 correct (was 101/103/102)
+- [ ] Next: rules in code for dates and units; then the self-hosted GPU run as the final Phase 1 validation
 
 ## 11. Decision log
 
@@ -379,3 +380,4 @@ Add a line for every significant decision (date · decision · reason).
 | 2026-12-08 | Prompt comparisons review passing answers too, not only failures | Longer answers passed the key-fact check while containing invented claims |
 | 2026-12-08 | Keep the no-answer sentence the model appends after an answer | On unanswerable questions it is the model's own "cannot tell" (18 times for qual-q19); code cannot tell it from noise, and removing it would hide a guess |
 | 2026-12-08 | Flag answers whose numbers are not in the sources; do not flag uncited sentences | Every unsupported number was wrong or calculated by the model; uncited sentences were almost always harmless restatements |
+| 2026-12-08 | Apply the row cap inside each candidate list, before fusion; fuse in code | Capping after fusion could not stop near-identical rows from filling a method's whole candidate list; no re-indexing needed, same RRF formula as Qdrant |
